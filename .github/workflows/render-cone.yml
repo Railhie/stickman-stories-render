@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       entry:
-        description: Remotion entry point
+        description: Remotion entry point (relative to whatif/)
         required: true
-        default: whatif/src/index.ts
+        default: src/index.ts
         type: string
       composition:
         description: Composition id
@@ -24,6 +24,9 @@ jobs:
     name: cone chunk ${{ matrix.chunk }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: whatif
     strategy:
       fail-fast: false
       matrix:
@@ -37,40 +40,36 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
-      - name: Install Chrome system deps
+          cache-dependency-path: whatif/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Decode cast art
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libxext6 libxi6 libxtst6 libcups2 libdrm2 libxcb1 libxshmfence1
-      - run: npm ci
-      - name: Install whatif deps if present
-        run: |
-          if [ -f whatif/package-lock.json ]; then npm --prefix whatif ci; fi
+          for f in assets/cast/*.png.b64; do base64 -d "$f" > "${f%.b64}"; done
+          ls -la assets/cast/
       - name: Render chunk
         run: |
-          per=$(( (TOTAL_FRAMES + 11) / 12 ))
-          start=$(( CHUNK * per ))
-          end=$(( start + per - 1 ))
-          last=$(( TOTAL_FRAMES - 1 ))
-          if [ "$end" -gt "$last" ]; then end=$last; fi
-          printf -v padded '%02d' "$CHUNK"
-          echo "chunk $padded: frames $start-$end"
+          CHUNKS=12
+          SIZE=$(( (TOTAL_FRAMES + CHUNKS - 1) / CHUNKS ))
+          START=$(( CHUNK * SIZE ))
+          END=$(( START + SIZE - 1 ))
+          if [ "$END" -ge "$TOTAL_FRAMES" ]; then END=$(( TOTAL_FRAMES - 1 )); fi
+          echo "chunk $CHUNK frames $START-$END of $TOTAL_FRAMES"
           mkdir -p out
-          npx remotion render "$ENTRY" "$COMPOSITION" "out/chunk-$padded.mp4" --scale=0.5 --frames=$start-$end --concurrency=2 --timeout=180000 --overwrite
-          ls -la out/
+          npx remotion render "$ENTRY" "$COMPOSITION" "out/chunk_${CHUNK}.mp4" --frames="${START}-${END}" --scale=0.5 --concurrency=4 --timeout=120000
       - uses: actions/upload-artifact@v4
         with:
           name: cone-chunk-${{ matrix.chunk }}
-          path: out/*.mp4
-          retention-days: 7
+          path: whatif/out/chunk_${{ matrix.chunk }}.mp4
           if-no-files-found: error
+          retention-days: 14
 
   assemble:
-    name: assemble cone full
+    name: assemble final video
     needs: render
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -79,16 +78,17 @@ jobs:
           merge-multiple: true
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: Concat chunks
+      - name: Concatenate chunks
         run: |
           ls -la chunks/
-          for f in $(ls chunks/*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
+          : > list.txt
+          for i in $(seq 0 11); do echo "file 'chunks/chunk_${i}.mp4'" >> list.txt; done
           cat list.txt
-          ffmpeg -y -f concat -safe 0 -i list.txt -c copy cone-full-540.mp4
-          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate,nb_frames -of default=noprint_wrappers=1 cone-full-540.mp4
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy cone.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 cone.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: cone-full-540
-          path: cone-full-540.mp4
-          retention-days: 7
+          name: cone-video
+          path: cone.mp4
           if-no-files-found: error
+          retention-days: 14
