@@ -3,6 +3,12 @@ name: Moon cloud render
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'blender/**'
+      - 'whatif/**'
+      - '.github/workflows/render.yml'
+      - '.github/workflows/render-blender.yml'
+      - '.github/workflows/render-cone.yml'
   workflow_dispatch:
 
 jobs:
