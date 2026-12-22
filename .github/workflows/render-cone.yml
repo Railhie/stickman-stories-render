@@ -57,7 +57,7 @@ jobs:
           if [ "$END" -ge "$TOTAL_FRAMES" ]; then END=$(( TOTAL_FRAMES - 1 )); fi
           echo "chunk $CHUNK frames $START-$END of $TOTAL_FRAMES"
           mkdir -p out
-          npx remotion render "$ENTRY" "$COMPOSITION" "out/chunk_${CHUNK}.mp4" --frames="${START}-${END}" --scale=0.5 --concurrency=4 --timeout=120000
+          npx remotion render "$ENTRY" "$COMPOSITION" "out/chunk_${CHUNK}.mp4" --frames="${START}-${END}" --scale=0.5 --concurrency=2 --timeout=120000
       - uses: actions/upload-artifact@v4
         with:
           name: cone-chunk-${{ matrix.chunk }}
