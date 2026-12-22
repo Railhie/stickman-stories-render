@@ -1,12 +1,12 @@
-name: Blender render
+name: Blender cloud render
 
 on:
   workflow_dispatch:
     inputs:
       scene:
-        description: Path to .blend file
+        description: Scene Python script
         required: true
-        default: blender/scene.blend
+        default: blender/scenes/demo_2d3d.py
         type: string
       start:
         description: Start frame
@@ -16,29 +16,29 @@ on:
       end:
         description: End frame
         required: true
-        default: '240'
+        default: '1'
         type: string
       width:
         description: Render width (px)
         required: true
-        default: '1920'
+        default: '540'
         type: string
       height:
         description: Render height (px)
         required: true
-        default: '1080'
+        default: '960'
         type: string
       samples:
         description: Cycles samples
         required: true
-        default: '128'
+        default: '16'
         type: string
 
 jobs:
   render:
     name: blender chunk ${{ matrix.chunk }}
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -53,45 +53,75 @@ jobs:
       CHUNK: ${{ matrix.chunk }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install Blender
+      - name: Install Blender and Pillow
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq blender
+          sudo apt-get update
+          sudo apt-get install -y blender python3-pil
           blender --version
-      - name: Render chunk
+      - name: Generate character art
         run: |
-          per=$(( (END - START + 1 + 5) / 6 ))
-          export CHUNK_START=$(( START + CHUNK * per ))
-          export CHUNK_END=$(( CHUNK_START + per - 1 ))
-          if [ "$CHUNK_END" -gt "$END" ]; then export CHUNK_END=$END; fi
-          echo "chunk $CHUNK: frames $CHUNK_START-$CHUNK_END"
-          mkdir -p out
-          if [ "$CHUNK_START" -gt "$END" ]; then echo 'Nothing to render in this chunk'; exit 0; fi
-          blender -b "$SCENE" --python-expr "import bpy, os; s=bpy.context.scene; s.render.resolution_x=int(os.environ['WIDTH']); s.render.resolution_y=int(os.environ['HEIGHT']); s.render.resolution_percentage=100; s.frame_start=int(os.environ['CHUNK_START']); s.frame_end=int(os.environ['CHUNK_END']); s.cycles.samples=int(os.environ['SAMPLES']) if hasattr(s, 'cycles') else None" -o "$PWD/out/frame_" -F PNG -a
-          ls -la out/
+          mkdir -p blender/assets blender/out
+          python3 blender/scripts/make_character.py blender/assets/character2d.png
+      - name: Render chunk frames
+        run: |
+          TOTAL=$(( END - START + 1 ))
+          SIZE=$(( (TOTAL + 5) / 6 ))
+          CHUNK_START=$(( START + CHUNK * SIZE ))
+          CHUNK_END=$(( CHUNK_START + SIZE - 1 ))
+          if [ "$CHUNK_END" -gt "$END" ]; then CHUNK_END=$END; fi
+          if [ "$CHUNK_START" -gt "$END" ]; then echo "chunk $CHUNK empty, skipping"; exit 0; fi
+          echo "chunk $CHUNK frames $CHUNK_START-$CHUNK_END of $START-$END"
+          blender -b --factory-startup -noaudio --python "$SCENE" --python blender/scripts/render_frames.py -- --start "$CHUNK_START" --end "$CHUNK_END" --out-dir blender/out --width "$WIDTH" --height "$HEIGHT" --samples "$SAMPLES"
+          ls -la blender/out/
       - uses: actions/upload-artifact@v4
         with:
           name: blender-chunk-${{ matrix.chunk }}
-          path: out/
-          retention-days: 7
-          if-no-files-found: warn
+          path: blender/out/frame_*.png
+          if-no-files-found: ignore
+          retention-days: 14
 
   assemble:
-    name: assemble blender frames
+    name: assemble frames, video and contact sheet
     needs: render
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    env:
+      START: ${{ inputs.start }}
     steps:
       - uses: actions/download-artifact@v4
         with:
           pattern: blender-chunk-*
-          path: blender-render
+          path: chunks
           merge-multiple: true
-      - name: List frames
-        run: ls -la blender-render/
+      - name: Install ffmpeg and Pillow
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg python3-pil
+      - name: Collect frames, encode video, build contact sheet
+        run: |
+          mkdir -p blender/out
+          cp chunks/frame_*.png blender/out/
+          ls -la blender/out/
+          ffmpeg -y -framerate 30 -start_number "$START" -i blender/out/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -r 30 blender/out/render.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 blender/out/render.mp4
+          python3 - <<'PYEOF'
+          import glob, math
+          from PIL import Image
+          files = sorted(glob.glob('blender/out/frame_*.png'))
+          imgs = [Image.open(f).convert('RGB') for f in files]
+          cols = min(6, len(imgs))
+          rows = math.ceil(len(imgs) / cols)
+          tw = 270
+          th = round(imgs[0].height * tw / imgs[0].width)
+          sheet = Image.new('RGB', (cols * tw, rows * th), 'white')
+          for i, im in enumerate(imgs):
+              sheet.paste(im.resize((tw, th)), ((i % cols) * tw, (i // cols) * th))
+          sheet.save('blender/out/contact_sheet.png')
+          print('contact sheet', len(imgs), 'frames')
+          PYEOF
       - uses: actions/upload-artifact@v4
         with:
           name: blender-render
-          path: blender-render/
-          retention-days: 7
+          path: |
+            blender/out/*.png
+            blender/out/render.mp4
           if-no-files-found: error
+          retention-days: 14
