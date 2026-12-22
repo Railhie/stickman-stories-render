@@ -240,6 +240,42 @@ export function buildStation(scene: THREE.Scene) {
     const s = sph(g, 0.05 + hash(i) * 0.07, new THREE.MeshBasicMaterial({ color: "#ffffff" }), -42 + hash(i * 3) * 84, 7 + hash(i * 5) * 26, -46 - hash(i * 7) * 18);
     s.castShadow = s.receiveShadow = false;
   }
+  // --- Behind-train backdrop (+z, camera looks this way in ticket shots):
+  // Railhie: sky must not be empty + no black band at set edge (17s flaw).
+  // Layered hills, lit town houses, trees, detailed clouds, stars, moon.
+  const hillM = std("#223d5e", 1);
+  for (let i = 0; i < 7; i++) {
+    const h = sph(g, 6 + hash(i*3) * 4, hillM, -24 + i * 8, -2.5, 24 + (i % 2) * 4, 1.4, 0.55, 0.7);
+    h.castShadow = h.receiveShadow = false;
+  }
+  for (let i = 0; i < 11; i++) {
+    const x = -22 + i * 4.4 + hash(i) * 1.4, hh = 2.6 + hash(i * 3) * 2.6, z = 15.5 + (i % 3) * 1.8;
+    box(g, 3.0, hh, 2.6, std(["#5a4a72", "#42597a", "#6e5540", "#3d6b62"][i % 4], 0.95), x, hh / 2 - 0.4, z);
+    const r = cyl(g, 0.01, 2.2, 1.2, std("#2e2638", 0.9), x, hh + 0.15, z, 4); r.rotation.y = Math.PI / 4;
+    for (let w = 0; w < 4; w++) if (hash(i * 9 + w) > 0.3)
+      box(g, 0.36, 0.48, 0.08, new THREE.MeshStandardMaterial({ color: "#ffd98f", emissive: "#ffab4a", emissiveIntensity: 1.6 }), x - 0.8 + (w % 2) * 1.6, 0.7 + Math.floor(w / 2) * 1.3, z - 1.34, false);
+  }
+  for (let i = 0; i < 12; i++) {
+    const x = -23 + i * 4.2, z = 12.8 + (i % 3) * 1.4;
+    cyl(g, 0.13, 0.19, 1.7, texMat(woodT, 0.4, 1), x, 0.35, z, 10);
+    sph(g, 1.05, std("#1f5c40", 1), x, 2.0, z); sph(g, 0.78, std("#2a7a52", 1), x + 0.55, 2.55, z + 0.2);
+  }
+  // detailed puff clouds with lit undersides across the whole sky
+  const cloudM = new THREE.MeshStandardMaterial({ color: "#cdd9f2", emissive: "#7d92c4", emissiveIntensity: 0.35, roughness: 1 });
+  const cloudWarm = new THREE.MeshStandardMaterial({ color: "#e8e2f2", emissive: "#9a8fc4", emissiveIntensity: 0.25, roughness: 1 });
+  for (let i = 0; i < 14; i++) {
+    const cx = -30 + i * 4.8 + hash(i*7) * 2, cy = 8.5 + hash(i*3) * 6, cz = 20 + hash(i*5) * 14;
+    for (let k = 0; k < 5; k++) {
+      const c = sph(g, 0.9 + hash(i*11+k) * 0.9, k % 2 ? cloudM : cloudWarm, cx + (k-2)*0.95, cy + Math.sin(k*1.7)*0.28, cz, 1.35, 0.55, 0.8);
+      c.castShadow = c.receiveShadow = false;
+    }
+  }
+  for (let i = 0; i < 320; i++) {
+    const st = sph(g, 0.04 + hash(i+500) * 0.08, new THREE.MeshBasicMaterial({ color: i % 5 ? "#ffffff" : "#ffe9a8" }) as never, -40 + hash(i*3+500) * 80, 6 + hash(i*5+500) * 24, 26 + hash(i*7+500) * 18);
+    st.castShadow = st.receiveShadow = false;
+  }
+  const moon2 = sph(g, 3.4, new THREE.MeshStandardMaterial({ color: "#f6ecd2", emissive: "#e8d9ae", emissiveIntensity: 0.95 }), 16, 13.5, 34);
+  moon2.castShadow = false; halo(g, 16, 13.5, 33, 13, "240,225,180");
   return g;
 }
 

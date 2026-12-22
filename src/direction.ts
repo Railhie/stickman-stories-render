@@ -40,15 +40,50 @@ function ikArm(sh: [number, number], tg: [number, number], elbowSign: number, sc
   const aL = Math.atan2(sh[0] + dx - ex, -(sh[1] + dy - ey));
   return [aU, aL - aU];
 }
+// Straight shoulder-to-hand arm (elbow 0) aimed at a target: Railhie review —
+// hands/arms must not stay bent; bend is only for a real grip (broom/flower).
+function straightArm(sh: [number, number], tg: [number, number]): [number, number] {
+  return [Math.atan2(tg[0] - sh[0], -(tg[1] - sh[1])), 0];
+}
+// Alternating walk pose: straight legs left/right opposite, straight arms
+// swinging opposite, alive bob. phase = frame-based walk cycle.
+// Natural walk cycle: ~24-frame stride (0.8s), legs stride forward/back
+// alternating, arms swing small and opposite, slight head sway. Feet plant
+// apart, never cross. walkBob peaks as legs pass (mid-stance), synced.
+export const WALK_W = 0.26;
+export function walkBob(f: number, seed = 3) {
+  return (0.5 - 0.5 * Math.cos(2 * (f * WALK_W + seed))) * 0.035;
+}
+function walkPose(f: number, seed: number, holdArmR?: [number, number]): Pose {
+  const sw = Math.sin(f * WALK_W + seed);
+  return { blink: blinkAt(f, seed), legL: sw * 0.42, legR: -sw * 0.42,
+    armL: [-0.18 + sw * 0.2, 0], armR: holdArmR ?? [0.18 - sw * 0.2, 0],
+    lean: 0.04, headTilt: sw * 0.03 };
+}
 function ticket() {
+  // GOLDEN TICKET (Railhie: more lighting/glow/detail, card straight + fully
+  // visible): layered gold foil, glowing moon, perforation, halo + real point
+  // light so it spills warm light on hands/platform. Upright (rotation.z=0).
   const g = new THREE.Group();
-  box(g, 0.66, 0.44, 0.035, new THREE.MeshStandardMaterial({ color: "#e0aa3e", emissive: "#b97e1e", emissiveIntensity: 0.5, metalness: 0.7, roughness: 0.3 }), 0, 0, 0);
-  box(g, 0.58, 0.36, 0.045, new THREE.MeshStandardMaterial({ color: "#dfeaf8", emissive: "#bcd2ff", emissiveIntensity: 0.8, metalness: 0.4, roughness: 0.3 }), 0, 0, 0.005, false);
-  const m = sph(g, 0.13, new THREE.MeshStandardMaterial({ color: "#ffd166", emissive: "#ffb84d", emissiveIntensity: 1.9 }), -0.13, 0.02, 0.045, 1, 1, 0.35);
-  const bite = sph(g, 0.11, new THREE.MeshStandardMaterial({ color: "#dfeaf8", emissive: "#bcd2ff", emissiveIntensity: 0.8 }), -0.06, 0.07, 0.055, 1, 1, 0.35);
+  const halo = sph(g, 0.62, new THREE.MeshBasicMaterial({ color: "#ffcf6e", transparent: true, opacity: 0.28, depthWrite: false }) as never, 0, 0, -0.06, 1.25, 0.85, 0.12);
+  halo.castShadow = false; halo.name = "ticketHalo";
+  const halo2 = sph(g, 0.45, new THREE.MeshBasicMaterial({ color: "#ffe9a8", transparent: true, opacity: 0.35, depthWrite: false }) as never, 0, 0, -0.03, 1.25, 0.85, 0.12);
+  halo2.castShadow = false; halo2.name = "ticketHalo2";
+  box(g, 0.7, 0.48, 0.035, new THREE.MeshStandardMaterial({ color: "#f0b93e", emissive: "#d98a12", emissiveIntensity: 1.1, metalness: 0.85, roughness: 0.22 }), 0, 0, 0);
+  box(g, 0.62, 0.4, 0.045, new THREE.MeshStandardMaterial({ color: "#fff3cf", emissive: "#ffcf7d", emissiveIntensity: 0.65, metalness: 0.35, roughness: 0.25 }), 0, 0, 0.005, false);
+  // gold inner border strips
+  const borderM = new THREE.MeshStandardMaterial({ color: "#c9821a", emissive: "#a86408", emissiveIntensity: 0.9, metalness: 0.8, roughness: 0.3 });
+  box(g, 0.62, 0.035, 0.05, borderM, 0, 0.185, 0.008, false); box(g, 0.62, 0.035, 0.05, borderM, 0, -0.185, 0.008, false);
+  box(g, 0.035, 0.4, 0.05, borderM, -0.295, 0, 0.008, false); box(g, 0.035, 0.4, 0.05, borderM, 0.295, 0, 0.008, false);
+  const m = sph(g, 0.14, new THREE.MeshStandardMaterial({ color: "#ffd166", emissive: "#ffb84d", emissiveIntensity: 2.6 }), -0.14, 0.03, 0.05, 1, 1, 0.35);
+  const bite = sph(g, 0.115, new THREE.MeshStandardMaterial({ color: "#fff3cf", emissive: "#ffd98f", emissiveIntensity: 1.25 }), -0.065, 0.08, 0.06, 1, 1, 0.35);
   void m; void bite;
-  for (let i = 0; i < 3; i++) box(g, 0.2 - i * 0.04, 0.035, 0.02, new THREE.MeshStandardMaterial({ color: "#31556b" }), 0.14, 0.09 - i * 0.09, 0.045, false);
-  const star = sph(g, 0.045, new THREE.MeshStandardMaterial({ color: "#ffd166", emissive: "#ffb84d", emissiveIntensity: 2 }), 0.2, -0.13, 0.045, 1, 1, 0.4); void star;
+  for (let i = 0; i < 3; i++) box(g, 0.2 - i * 0.04, 0.035, 0.02, new THREE.MeshStandardMaterial({ color: "#31556b", emissive: "#1d3a4d", emissiveIntensity: 0.4 }), 0.14, 0.1 - i * 0.09, 0.05, false);
+  const star = sph(g, 0.05, new THREE.MeshStandardMaterial({ color: "#ffd166", emissive: "#ffb84d", emissiveIntensity: 2.8 }), 0.21, -0.13, 0.05, 1, 1, 0.4); void star;
+  // perforation dots down the stub edge
+  for (let i = 0; i < 5; i++) sph(g, 0.016, new THREE.MeshStandardMaterial({ color: "#8a5a10", emissive: "#6e4508", emissiveIntensity: 0.6 }), 0.26, 0.16 - i * 0.08, 0.05, 1, 1, 0.4);
+  const glow = new THREE.PointLight("#ffb84d", 6, 3.2, 1.6);
+  glow.position.set(0, 0.05, 0.35); glow.name = "ticketGlow"; g.add(glow);
   return g;
 }
 function flowerProp() {
@@ -130,32 +165,33 @@ export type World = ReturnType<typeof makeWorld>;
 
 type Actor = { p: [number, number, number]; face: Face; pose?: Pose; hide?: boolean };
 type Shot = {
-  t: number; cam: [number, number, number]; look: [number, number, number]; push?: number;
+  t: number; cam: [number, number, number]; look: [number, number, number]; push?: number; fov?: number;
   milo: Actor; con?: Actor; girl?: Actor; young?: Actor;
   train: [number, number, number]; trainRy?: number; broom?: boolean; ticket?: [number, number, number] | "milo" | "girl";
   flower?: boolean; tea?: boolean; pot?: boolean; dawn?: number; clouds?: boolean;
 };
 const HIDE: Actor = { p: [0, -10, 0], face: "calm", hide: true };
-const sweep: Pose = { armR: [0.55, 0.5], armL: [-0.45, -0.7], lean: 0.08 };
-const wave: Pose = { armR: [2.75, 0.35], armL: [-0.25, -0.15] };
-const armsUp: Pose = { armR: [2.6, 0.25], armL: [-2.6, -0.25] };
-const hold: Pose = { armR: [0.75, 0.9], armL: [-0.3, -0.2] };
-const sit: Pose = { armR: [0.5, 1.15], armL: [-0.5, -1.15] };
-const gesture: Pose = { armR: [1.15, 0.35], armL: [-0.35, -0.3] };
+const sweep: Pose = { armR: [0.55, 0], armL: [-0.45, 0], lean: 0.08 }; // grip IK overrides while sweeping
+const wave: Pose = { armR: [2.75, 0], armL: [-0.25, 0] };
+const armsUp: Pose = { armR: [2.6, 0], armL: [-2.6, 0] };
+const hold: Pose = { armR: [0.95, 0], armL: [-0.3, 0] }; // straight arm holding ticket/card out
+const sit: Pose = { armR: [0.45, 0], armL: [-0.45, 0], legL: 0.35, legR: -0.35 };
+const gesture: Pose = { armR: [1.15, 0], armL: [-0.35, 0] }; // straight pointing/gesture arm
 
 const S: Shot[] = [
   { t: 0, cam: [-1.9, 1.75, 4.6], look: [-0.45, 1.15, -0.3], push: 0.88, milo: { p: [-0.7, 0, -0.3], face: "chew", pose: sweep }, train: [34, 0, 4.6], broom: true },
   { t: 2.2, cam: [-2.8, 2.0, 5.2], look: [-0.45, 1.1, -0.3], push: 0.9, milo: { p: [-0.7, 0, -0.3], face: "chew", pose: sweep }, train: [34, 0, 4.6], broom: true },
   { t: 4.4, cam: [-2.3, 1.6, 3.4], look: [-0.7, 1.35, -0.3], push: 0.8, milo: { p: [-0.7, 0, -0.3], face: "chew", pose: { ...sweep, headTilt: 0.14 } }, train: [30, 0, 4.6], broom: true },
-  { t: 6.6, cam: [-2.5, 1.85, 4.4], look: [-0.55, 1.45, -0.3], push: 0.85, milo: { p: [-0.7, 0, -0.3], face: "calm", pose: { armR: [0.3, 0.3], armL: [-0.3, -0.3], headTilt: -0.18 } }, train: [24, 0, 4.6], broom: true },
+  { t: 6.6, cam: [-2.5, 1.85, 4.4], look: [-0.55, 1.45, -0.3], push: 0.85, milo: { p: [-0.7, 0, -0.3], face: "calm", pose: { armR: [0.3, 0], armL: [-0.3, 0], headTilt: -0.18 } }, train: [24, 0, 4.6], broom: true },
   { t: 8.7, cam: [-2.9, 2.1, 5.0], look: [-0.35, 1.2, 0.2], push: 0.9, milo: { p: [-0.7, 0, -0.3], face: "calm", pose: wave }, train: [18, 0, 4.6], broom: true },
   { t: 10.7, cam: [-3.1, 2.0, -1.7], look: [1.6, 1.35, 3.1], push: 0.92, milo: { p: [0.0, 0, 0.7], face: "shock", pose: wave }, train: [8.6, 0, 4.6], broom: true },
-  { t: 12.9, cam: [-2.7, 1.95, -1.5], look: [2.0, 1.45, 3.3], push: 0.94, milo: { p: [0.35, 0, 0.85], face: "shock", pose: { armR: [0.4, 0.4], armL: [-0.4, -0.4] } }, train: [2.2, 0, 4.6], broom: true },
-  { t: 15.1, cam: [0.0, 1.9, -1.6], look: [3.4, 1.55, 3.0], push: 0.92, milo: { p: [1.45, 0, 1.45], face: "shock", pose: { armR: [0.9, 0.2], armL: [-0.5, -0.5] } }, con: { p: [4.3, 0.5, 2.82], face: "calm", pose: gesture }, train: [2.2, 0, 4.6], broom: true },
-  { t: 17.1, cam: [-0.6, 1.85, -2.6], look: [3.2, 1.5, 2.95], push: 0.86, milo: { p: [1.5, 0, 1.7], face: "shock", pose: hold }, con: { p: [4.3, 0.5, 2.82], face: "grin", pose: gesture }, train: [2.2, 0, 4.6], broom: true, ticket: [3.1, 1.75, 2.6] },
-  { t: 19.1, cam: [-0.4, 1.8, -2.5], look: [3.2, 1.5, 2.95], push: 0.84, milo: { p: [1.85, 0, 1.7], face: "grin", pose: hold }, con: { p: [4.3, 0.5, 2.82], face: "calm", pose: gesture }, train: [2.2, 0, 4.6], broom: true, ticket: "milo" },
-  { t: 21.1, cam: [1.2, 1.8, -0.4], look: [3.7, 1.5, 2.9], push: 0.86, milo: { p: [2.8, 0.28, 2.4], face: "calm", pose: hold }, con: { p: [4.62, 0.5, 2.9], face: "calm", pose: gesture }, train: [2.2, 0, 4.6], ticket: "milo" },
-  { t: 23.1, cam: [0.4, 2.0, -1.2], look: [4.1, 1.7, 3.1], push: 0.94, milo: { p: [4.05, 0.55, 2.95], face: "grin", pose: wave }, con: { p: [4.72, 0.5, 2.92], face: "grin", pose: wave }, train: [2.2, 0, 4.6], ticket: "milo" },
+  { t: 12.9, cam: [2.5, 2.05, -1.9], look: [2.5, 1.35, 2.4], push: 0.97, fov: 72, milo: { p: [1.9, 0, 1.1], face: "shock", pose: { armR: [0.4, 0], armL: [-0.4, 0] } }, con: { p: [3.7, 0, 1.95], face: "calm", pose: gesture }, train: [2.2, 0, 4.6], broom: true }, // conductor ON PLATFORM (flat, feet y=0)
+  { t: 15.1, cam: [1.4, 2.05, -1.9], look: [2.7, 1.35, 2.4], push: 0.97, fov: 64, milo: { p: [2.1, 0, 1.45], face: "shock", pose: { armR: [0.9, 0], armL: [-0.5, 0] } }, con: { p: [3.7, 0, 1.95], face: "calm", pose: gesture }, train: [2.2, 0, 4.6], broom: true },
+  { t: 17.1, cam: [1.4, 2.05, -1.9], look: [2.75, 1.35, 2.4], push: 0.97, fov: 64, milo: // reframed: no black band at set edge (17s flaw)
+     { p: [2.2, 0, 1.7], face: "shock", pose: hold }, con: { p: [3.7, 0, 1.95], face: "grin", pose: gesture }, train: [2.2, 0, 4.6], broom: true, ticket: [3.1, 1.75, 2.6] },
+  { t: 19.1, cam: [1.5, 2.05, -1.9], look: [2.8, 1.35, 2.4], push: 0.97, fov: 64, milo: { p: [2.4, 0, 1.7], face: "grin", pose: hold }, con: { p: [3.7, 0, 1.95], face: "calm", pose: gesture }, train: [2.2, 0, 4.6], broom: true, ticket: "milo" },
+  { t: 21.1, cam: [2.2, 2.05, -1.9], look: [3.5, 1.35, 2.4], push: 0.97, fov: 64, milo: { p: [2.8, 0.28, 2.4], face: "calm", pose: hold }, con: { p: [4.95, 0, 1.8], face: "calm", pose: gesture }, train: [2.2, 0, 4.6], ticket: "milo" },
+  { t: 23.1, cam: [2.4, 2.1, -3.8], look: [3.9, 1.45, 2.8], push: 0.96, fov: 60, milo: { p: [4.05, 0.55, 2.95], face: "grin", pose: wave }, con: { p: [4.95, 0, 1.8], face: "grin", pose: wave }, train: [2.2, 0, 4.6], ticket: "milo" },
   { t: 25.1, cam: [-8.2, 3.4, 11.5], look: [2.6, 2.0, 4.2], push: 0.94, milo: HIDE, train: [0.8, 0.66, 4.6] },
   { t: 27.3, cam: [-9.5, 4.4, 13.5], look: [1.5, 1.8, 4.0], push: 0.95, milo: HIDE, train: [-2.15, 2.59, 4.45], clouds: true },
   { t: 29.7, cam: [-12.5, 7.6, 20], look: [-2.0, 4.6, 3.0], push: 0.96, milo: HIDE, train: [-5.07, 4.54, 4.05], clouds: true },
@@ -167,7 +203,7 @@ const S: Shot[] = [
   { t: 42.5, cam: [-54.6, 2.0, 6.4], look: [-51.8, 1.4, 0.2], push: 0.85, milo: { p: [-51.8, 0.55, 0.2], face: "grin", pose: armsUp }, con: { p: [-49.9, 0, -0.8], face: "grin", pose: gesture }, train: [-45.5, 0, -7.5], trainRy: 0.5 },
   { t: 44.5, cam: [-54.4, 1.9, 5.6], look: [-51.9, 1.4, 0.2], push: 0.9, milo: { p: [-51.9, 0.35, 0.2], face: "grin", pose: armsUp }, train: [-45.5, 0, -7.5], trainRy: 0.5 },
   { t: 46.6, cam: [-54.2, 2.1, 6.2], look: [-51.6, 1.1, -0.2], push: 0.9, milo: { p: [-51.4, 0, -0.2], face: "calm", pose: hold }, con: { p: [-49.4, 0, -2.2], face: "calm", pose: wave }, train: [-45.5, 0, -7.5], trainRy: 0.5, flower: true },
-  { t: 48.7, cam: [-54.2, 1.8, 5.2], look: [-51.9, 1.35, 0.1], push: 0.88, milo: { p: [-51.9, 0, 0.1], face: "grin", pose: { armL: [-0.85, -0.9], armR: [0.4, 0.3], headTilt: 0.1 } }, train: [-45.5, 0, -7.5], trainRy: 0.5, flower: true },
+  { t: 48.7, cam: [-54.2, 1.8, 5.2], look: [-51.9, 1.35, 0.1], push: 0.88, milo: { p: [-51.9, 0, 0.1], face: "grin", pose: { armL: [-1.05, 0], armR: [0.4, 0], headTilt: 0.1 } }, train: [-45.5, 0, -7.5], trainRy: 0.5, flower: true },
   { t: 50.6, cam: [-55.2, 2.7, 8.2], look: [-51.8, 1.2, -0.6], push: 0.94, milo: { p: [-51.8, 0, -0.4], face: "grin", pose: wave }, con: { p: [-49.8, 0, -1.4], face: "calm", pose: wave }, train: [-45.5, 0, -7.5], trainRy: 0.5, flower: true },
   { t: 52.5, cam: [-3.8, 2.9, -4.4], look: [2.5, 2.2, 4.2], push: 0.94, milo: HIDE, girl: { p: [0.6, 0, 0.8], face: "shock", pose: hold }, train: [2.2, 0, 4.6], dawn: 0.65 },
   { t: 54.6, cam: [-1.9, 2.15, -3.1], look: [2.6, 1.3, 2.0], push: 0.86, milo: { p: [1.9, 0, 1.75], face: "grin", pose: hold }, girl: { p: [3.05, 0, 1.5], face: "shock", pose: hold }, train: [2.2, 0, 4.6], ticket: "girl", flower: true, pot: true, dawn: 1 },
@@ -191,7 +227,7 @@ export function cameraAt(f: number, cam: THREE.PerspectiveCamera, p: ShotProps =
   pos.x += Math.sin(f * 0.021) * 0.05; pos.y += Math.sin(f * 0.017 + 2) * 0.035;
   if (p.cameraAngle) pos.sub(look).applyAxisAngle(new THREE.Vector3(0, 1, 0), (p.cameraAngle * Math.PI) / 180).add(look);
   cam.position.copy(pos); cam.lookAt(look);
-  cam.fov = 46; cam.updateProjectionMatrix();
+  cam.fov = shot.fov ?? 46; cam.updateProjectionMatrix();
 }
 
 export function blinkAt(f: number, seed: number) {
@@ -211,6 +247,7 @@ function place(pup: Puppet, a: Actor | undefined, cam: THREE.Camera, f: number, 
   pose.gaze = Math.sin(f * 0.021 + seed * 2.1) * 0.8;
   pose.brow = face === "shock" ? 0.9 + Math.sin(f * 0.3) * 0.15 : face === "grin" ? 0.45 : face === "chew" ? -0.5 : 0.1;
   pose.headPop = 1 + Math.sin(f * 0.11 + seed) * 0.012;
+  pose.talk = pose.talk ?? 0; // mouth overlay ONLY in explicit talk beats (always-on read as red dot)
   pose.headTilt = (pose.headTilt ?? 0) + Math.sin(f * 0.045 + seed * 1.3) * 0.035;
   pose.sy = (pose.sy ?? 1) + idle(f, seed + 4, 0.008);
   pup.update(cam, pose);
@@ -224,8 +261,8 @@ export function doorAmountAt(t: number) {
     const x = Math.max(0, Math.min(1, (t - a) / (b - a)));
     return x * x * x * (x * (x * 6 - 15) + 10); // smootherstep: gentle start + settle
   };
-  if (t < 15.3) return 0;
-  if (t < 16.7) return ease(15.3, 16.7);
+  if (t < 13.2) return 0;
+  if (t < 14.4) return ease(13.2, 14.4); // opens as train stops; conductor steps onto platform
   if (t < 24.2) return 1;
   if (t < 25.0) return 1 - ease(24.2, 25.0);
   if (t < 54.65) return 0;
@@ -339,7 +376,7 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
   W.skyTrack.group.position.copy(tp);
   W.skyTrack.group.quaternion.copy(pose.quat);
   setSkyTrack(W.skyTrack, pose.visible ? pose.trackAmt : 0, pose.phase);
-  W.clouds.visible = !!shot.clouds || (shot.t >= 25 && shot.t <= 34) || i === 25;
+  W.clouds.visible = true; // detailed clouds/stars sky in every shot, never empty
   W.clouds.position.x = -((tSec * 0.45) % 3.2); // parallax drift past the train
   W.clouds.position.y = Math.sin(tSec * 0.35) * 0.18;
   // gradual dawn: sky + fog + dawn light blend from 50s to 57s, never a hard switch
@@ -392,15 +429,25 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
   void doorAmt; // conductor stands fully visible on steps in front of lit doorway (shot table)
   // --- Boarding: Milo walks to the steps (shot 10), steps up through the lit
   // doorway beside the conductor (shot 11), panels slide shut in front of him.
+  // Milo WALK (Railhie): legs alternate left/right, straight arms swing
+  // opposite, while approaching (shots 6-7), boarding through the train door
+  // (10-11) — never gliding with static legs.
+  if ((i === 6 || i === 7) && W.milo.group.visible) {
+    const e = span(Math.round(local * 100), 0, 100);
+    const from = i === 6 ? [1.55, 0, 0.9] : [1.9, 0, 1.1];
+    const to = i === 6 ? [1.9, 0, 1.1] : [2.1, 0, 1.45];
+    W.milo.group.position.set(from[0] + (to[0]-from[0])*e, walkBob(f, 3), from[2] + (to[2]-from[2])*e);
+    W.milo.update(cam, walkPose(f, 3));
+  }
   if (i === 10 && W.milo.group.visible) {
     const e = span(Math.round(local * 100), 0, 100);
-    W.milo.group.position.set(2.8 + e * 1.35, Math.abs(Math.sin(f * 0.3)) * 0.05 + e * 0.3, 2.4 + e * 0.5);
-    W.milo.update(cam, { blink: blinkAt(f, 3), armR: [0.75, 0.9], armL: [-0.3 - Math.sin(f * 0.3) * 0.25, -0.2], lean: 0.06 });
+    W.milo.group.position.set(2.8 + e * 1.35, walkBob(f, 3) + e * 0.3, 2.4 + e * 0.5);
+    W.milo.update(cam, walkPose(f, 3, [0.95, 0])); // right arm straight, ticket held out
   }
   if (i === 11 && W.milo.group.visible) {
     const e = span(Math.round(Math.min(1, local / 0.62) * 100), 0, 100);
-    W.milo.group.position.set(4.05 + e * 0.1, 0.55 + e * 0.17 + Math.abs(Math.sin(e * Math.PI * 2)) * 0.05, 2.95 + e * 0.18);
-    W.milo.update(cam, { blink: blinkAt(f, 3), armR: [0.75, 0.9], armL: [-0.45, -0.3], lean: 0.08 });
+    W.milo.group.position.set(4.05 + e * 0.1, 0.55 + e * 0.17 + walkBob(f, 3), 2.95 + e * 0.18);
+    W.milo.update(cam, e < 1 ? walkPose(f, 3, [0.95, 0]) : { blink: blinkAt(f, 3), armR: [2.75, 0], armL: [-0.25, 0] });
   }
   place(W.girl, shot.girl, cam, f, 11, 0, exprAt(i, local, "girl"));
   place(W.young, shot.young, cam, f, 13, 0.03);
@@ -418,7 +465,7 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
   if (i === 21 && W.milo.group.visible) { // two clear bounces, arms up
     const b = Math.abs(Math.sin(local * Math.PI * 2));
     W.milo.group.position.y = shot.milo.p[1] + b * 0.34;
-    W.milo.update(cam, { blink: blinkAt(f, 3), armR: [2.6, 0.25], armL: [-2.6, -0.25], sy: 1 - (1 - b) * 0.06 });
+    W.milo.update(cam, { blink: blinkAt(f, 3), armR: [2.6, 0], armL: [-2.6, 0], sy: 1 - (1 - b) * 0.06 });
   }
   if ((i === 22 || i === 23) && W.milo.group.visible) {
     const mp = shot.milo.p;
@@ -426,8 +473,8 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
     // point, closes on it, and the flower follows that same grip trajectory up.
     // Grip target in Milo card coords; hero flower world pos = same point.
     const SH: [number, number] = [-0.164, 1.068];
-    const gripGround: [number, number] = [-0.40, 0.55];   // hand on stem, crouched
-    const gripUp: [number, number] = [-0.62, 1.28];       // held up, stem in hand
+    const gripGround: [number, number] = [-0.48, 0.52];   // hand on stem, crouched
+    const gripUp: [number, number] = [-0.72, 1.35];       // held up, stem in hand
     if (i === 22) {
       // bend+crouch+reach (0-45%), grasp pause, lift (50-85%), straighten
       const bend = local < 0.45 ? span(Math.round((local / 0.45) * 100), 0, 100)
@@ -440,7 +487,7 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
         : [-0.34 + (gripGround[0] + 0.34) * reach, 0.58 + (gripGround[1] - 0.58) * reach];
       W.milo.group.position.y = mp[1] - bend * 0.30;
       W.milo.update(cam, { blink: blinkAt(f, 3),
-        armL: ikArm(SH, handT, -1), armR: [0.4, 0.3],
+        armL: ikArm(SH, handT, -1), armR: [0.4, 0],
         lean: bend * 0.32, headTilt: bend * 0.16, sy: 1 - bend * 0.05,
       });
       // hero flower grip point = hand target (ground grip until lift, then in hand)
@@ -464,7 +511,7 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
       });
     } else {
       // holds flower UP by the stem: same grip target as lift end, no jump
-      W.milo.update(cam, { blink: blinkAt(f, 3), armL: ikArm(SH, gripUp, -1), armR: [0.4, 0.3], headTilt: 0.1 });
+      W.milo.update(cam, { blink: blinkAt(f, 3), armL: ikArm(SH, gripUp, -1), armR: [0.4, 0], headTilt: 0.1 });
     }
   }
   W.pot.visible = !!shot.pot; if (shot.pot) { W.pot.position.set(-0.7, 0, 0.1); W.pot.scale.setScalar(0.62); }
@@ -481,24 +528,33 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
       const a = shot.ticket;
       W.ticket.position.set(a[0] + Math.sin(f * 0.05) * 0.14, a[1] + Math.sin(f * 0.09) * 0.1, a[2]);
     }
-    W.ticket.rotation.y = Math.sin(f * 0.04) * 0.35;
-    W.ticket.lookAt(cam.position);
+    // Card STRAIGHT + fully visible: upright (z=0), yaw to camera only, glow pulses.
+    W.ticket.rotation.set(0, Math.atan2(cam.position.x - W.ticket.position.x, cam.position.z - W.ticket.position.z), 0);
+    const pulse = 1 + Math.sin(f * 0.18) * 0.06;
+    W.ticket.scale.setScalar(0.85 * pulse);
+    const halo = W.ticket.getObjectByName("ticketHalo") as THREE.Mesh | undefined;
+    if (halo) (halo.material as THREE.MeshBasicMaterial).opacity = 0.24 + Math.sin(f * 0.18) * 0.08;
+    const gl = W.ticket.getObjectByName("ticketGlow") as THREE.PointLight | undefined;
+    if (gl) gl.intensity = 5 + Math.sin(f * 0.18) * 2;
   }
   // --- Ticket handover (shots 7-11): conductor holds ticket FULLY visible in
   // her right hand, extends it; Milo grips it fully in his right hand. Ticket
   // synced to the hand ball + offset toward camera: never clipped/half-hidden.
   if ((i === 7 || i === 8) && W.conductor.group.visible) {
     const ext = i === 7 ? 0.3 : 0.3 + 0.7 * span(Math.round(local * 100), 0, 100);
-    W.conductor.update(cam, { blink: blinkAt(f, 7), armL: [-0.35, -0.3],
-      armR: ikArm([0.164, 1.031], [0.3 + ext * 0.22, 0.95 + ext * 0.12], 1, 0.966) });
-    if (i === 8) { // ticket fully in front of conductor's extended hand, facing camera
+    W.conductor.update(cam, { blink: blinkAt(f, 7), armL: [-0.35, 0], talk: 0.6 + Math.sin(f * 0.55) * 0.4,
+      armR: straightArm([0.164, 1.031], [0.35 + ext * 0.3, 1.0 + ext * 0.15]) }); // straight arm, card held out
+    if (i === 8) { // golden ticket straight/upright, glowing, fully visible between them
       W.ticket.visible = true;
-      W.ticket.position.set(3.82, 1.62, 2.3); // between conductor hand and Milo, fully visible W.ticket.rotation.set(0, -0.55, 0); W.ticket.scale.setScalar(0.85);
+      W.ticket.position.set(3.15, 1.4, 1.8);
+      W.ticket.rotation.set(0, Math.atan2(cam.position.x - 3.15, cam.position.z - 1.8), 0);
     }
   }
   if ((i === 9 || i === 10 || i === 11) && W.milo.group.visible && shot.ticket === "milo") {
     W.ticket.visible = true; // gripped in Milo's raised right hand, fully visible
-    W.milo.update(cam, { blink: blinkAt(f, 3), armR: ikArm([0.164, 1.068], [0.52, 1.12], 1), armL: [-0.3, -0.2] }); W.ticket.position.set(shot.milo.p[0] + 0.62, shot.milo.p[1] + 1.12, shot.milo.p[2] - 0.35); W.ticket.rotation.set(0, -0.55, 0); W.ticket.scale.setScalar(0.85);
+    if (i === 9) W.milo.update(cam, { blink: blinkAt(f, 3), armR: straightArm([0.164, 1.068], [0.62, 1.3]), armL: [-0.3, 0] });
+    W.ticket.position.set(W.milo.group.position.x + 0.58, W.milo.group.position.y + 1.32, W.milo.group.position.z - 0.38);
+    W.ticket.rotation.set(0, Math.atan2(cam.position.x - W.ticket.position.x, cam.position.z - W.ticket.position.z), 0);
   }
   // --- Descent (shot 25): Milo + conductor ride INSIDE the train UNSEEN.
   // Railhie v5 flaw: Milo in the window + conductor in the door during the
@@ -513,7 +569,7 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
     W.heroFlower.visible = false;
     W.ticket.visible = false;
     W.sills.forEach((m) => (m.visible = false));
-    if (W.girl.group.visible) { W.girl.setFace(local < 0.6 ? "shock" : "grin"); W.girl.update(cam, { blink: blinkAt(f, 11), armR: [2.6 + Math.sin(f * 0.3) * 0.25, 0.3], armL: [-0.3, -0.2] }); }
+    if (W.girl.group.visible) { W.girl.setFace(local < 0.6 ? "shock" : "grin"); W.girl.update(cam, { blink: blinkAt(f, 11), armR: [2.6 + Math.sin(f * 0.3) * 0.25, 0], armL: [-0.3, 0] }); }
   }
   // --- Ending (shots 26-27): door opens, Milo walks OUT onto platform, girl
   // walks TOWARD him, he gives flower (by stem) + ticket, she receives/holds.
@@ -529,23 +585,25 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
     // Milo: doorway -> steps -> platform meet point, walking bob + leg swing arms
     const mFrom = new THREE.Vector3(4.3, 0.62, 3.02), mMid = new THREE.Vector3(4.3, 0.3, 2.5), mTo = new THREE.Vector3(3.35, 0, 1.95);
     const mPos = exit < 0.4 ? mFrom.clone().lerp(mMid, exit / 0.4) : mMid.clone().lerp(mTo, (exit - 0.4) / 0.6);
-    mPos.y += Math.abs(Math.sin(f * 0.32)) * 0.045 * (exit > 0 && exit < 1 ? 1 : 0);
+    mPos.y += walkBob(f, 3) * (exit > 0 && exit < 1 ? 1 : 0);
     W.milo.group.position.copy(mPos);
     // Conductor appears in the doorway only once Milo is clear of it
     // (exit > 0.5), offset to the far side so heads never stack/overlap.
     W.conductor.group.visible = exit > 0.5;
-    W.conductor.group.position.set(3.82, 0.62, 3.05); // in lit doorway, waving him off
+    W.conductor.group.position.set(3.55, 0, 1.85); // ON PLATFORM beside door, waving him off
     W.conductor.setFace("grin");
-    W.conductor.update(cam, { blink: blinkAt(f, 7), armR: [2.6 + Math.sin(f * 0.3) * 0.25, 0.3], armL: [-0.3, -0.2] });
-    W.girl.group.position.set(0.6 + walk * 1.15, Math.abs(Math.sin(f * 0.32)) * 0.05 * (walk > 0 && walk < 1 ? 1 : 0), 0.8 + walk * 0.9);
+    W.conductor.update(cam, { blink: blinkAt(f, 7), armR: [2.6 + Math.sin(f * 0.3) * 0.25, 0], armL: [-0.3, 0] });
+    W.girl.group.position.set(0.6 + walk * 1.15, walkBob(f, 11) * (walk > 0 && walk < 1 ? 1 : 0), 0.8 + walk * 0.9);
     W.girl.setFace(local < 0.3 ? "shock" : "grin"); // wonder -> joy as she approaches
     W.girl.update(cam, walk < 1
-      ? { blink: blinkAt(f, 11), armR: [0.3 + Math.sin(f * 0.32) * 0.4, 0.2], armL: [-0.3 - Math.sin(f * 0.32) * 0.4, -0.2] }
-      : { blink: blinkAt(f, 11), armL: [-0.35, -0.3], armR: ikArm([0.137, 0.895], [0.42, 0.95], 1, 0.837), headTilt: -0.08 }); // right hand reaches to receive stem
+      ? walkPose(f, 11)
+      : { blink: blinkAt(f, 11), armL: [-0.35, 0], armR: straightArm([0.137, 0.895], [0.55, 1.05]), headTilt: -0.08, talk: 0.5 + Math.sin(f*0.5)*0.4 }); // straight arm receives stem
     W.milo.setFace("grin"); // warm joy throughout handover
     // Milo extends the flower BY ITS STEM toward the girl (left hand IK across)
-    W.milo.update(cam, { blink: blinkAt(f, 3), armR: [0.45 + Math.sin(f * 0.32) * 0.3 * (exit < 1 ? 1 : 0), 0.55],
-      armL: ikArm([-0.164, 1.068], [-0.5 - give * 0.12, 1.05], -1), lean: give * 0.08 }); // left hand holds stem out to girl
+    W.milo.update(cam, exit < 1 && give <= 0
+      ? walkPose(f, 3, [0.95, 0])
+      : { blink: blinkAt(f, 3), armR: [0.95, 0], talk: give > 0 && give < 1 ? 0.6 + Math.sin(f*0.55)*0.4 : 0,
+          armL: straightArm([-0.164, 1.068], [-0.68 - give * 0.08, 1.25]), lean: give * 0.08 }); // straight arm holds stem out
     // flower grip point travels Milo hand -> girl left hand, stem upright
     const from = new THREE.Vector3(2.82, 1.05, 2.05), to = new THREE.Vector3(2.12, 0.95, 1.82); // Milo left hand -> girl right hand
     W.flower.visible = give <= 0;
@@ -561,12 +619,12 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
         (s.material as THREE.MeshBasicMaterial).opacity = Math.sin(give * Math.PI);
       });
     }
-    if (give <= 0) { W.ticket.visible = true; W.ticket.position.set(mPos.x + 0.55, mPos.y + 1.18, mPos.z - 0.3); W.ticket.rotation.set(0, -0.55, 0); W.ticket.scale.setScalar(0.85); }
+    if (give <= 0) { W.ticket.visible = true; W.ticket.position.set(mPos.x + 0.55, mPos.y + 1.18, mPos.z - 0.3); W.ticket.rotation.set(0, Math.atan2(cam.position.x-W.ticket.position.x, cam.position.z-W.ticket.position.z), 0); }
     W.girlFlower.visible = give >= 1;
     if (give > 0) {
       W.ticket.visible = true;
       W.ticket.position.lerpVectors(new THREE.Vector3(3.7, 1.3, 1.85), new THREE.Vector3(1.42, 1.05, 1.6), give); // to girl left hand, fully visible
-      W.ticket.position.y += Math.sin(give * Math.PI) * 0.3; W.ticket.rotation.set(0, -0.55, 0); W.ticket.scale.setScalar(0.85);
+      W.ticket.position.y += Math.sin(give * Math.PI) * 0.3; W.ticket.rotation.set(0, Math.atan2(cam.position.x-W.ticket.position.x, cam.position.z-W.ticket.position.z), 0);
     }
     if (!emerged) { // nobody in window/door until the door actually opens
       W.milo.group.visible = false; W.conductor.group.visible = false;
@@ -575,8 +633,8 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
   }
   if (i === 27) { // finale wave: girl holds flower+ticket, both grin
     W.girlFlower.visible = true;
-    if (W.girl.group.visible) { W.girl.setFace("grin"); W.girl.update(cam, { blink: blinkAt(f, 11), armL: [-2.75 - Math.sin(f * 0.3) * 0.25, -0.35], armR: ikArm([0.137, 0.895], [0.42, 0.95], 1, 0.837) }); } // right hand holds stem, left waves
-    if (W.milo.group.visible) { W.milo.setFace("grin"); W.milo.update(cam, { blink: blinkAt(f, 3), armR: [2.75 + Math.sin(f * 0.3 + 1) * 0.25, 0.35], armL: [-0.25, -0.15] }); }
+    if (W.girl.group.visible) { W.girl.setFace("grin"); W.girl.update(cam, { blink: blinkAt(f, 11), armL: [-2.75 - Math.sin(f * 0.3) * 0.25, 0], armR: straightArm([0.137, 0.895], [0.55, 1.05]) }); } // right hand holds stem, left waves
+    if (W.milo.group.visible) { W.milo.setFace("grin"); W.milo.update(cam, { blink: blinkAt(f, 3), armR: [2.75 + Math.sin(f * 0.3 + 1) * 0.25, 0], armL: [-0.25, 0] }); }
   }
   // Sync hand flowers to the hand ball: grip origin ON the hand, stem upright
   // through it, slightly in front so the green stem reads over the dark hand.

@@ -19,6 +19,8 @@ export type Pose = {
   blink?: number;      // 0..1 eyelid squash (1 = eyes shut)
   headPop?: number;    // expression-change squash pulse, ~1 = rest
   gaze?: number;       // -1..1 eye/face shift (look direction)
+  legL?: number; legR?: number; // hip forward/back swing radians (walk: opposite signs, straight legs, feet never cross)
+  talk?: number; // 0..1 mouth open amount while talking (animated, not face swap)
   brow?: number;       // -1..1 brow raise via face texture lift
 };
 export type PuppetOpts = {
@@ -163,6 +165,8 @@ export class Puppet {
   private head: THREE.Mesh;
   private body: THREE.Mesh;
   private arms: { up: THREE.Mesh; lo: THREE.Mesh; hand: THREE.Mesh; pivot: THREE.Group; elbow: THREE.Group }[] = [];
+  private legs: THREE.Group[] = [];
+  private mouth: THREE.Mesh; private mouthDy: number; private headS: number;
   private faces: Record<string, THREE.Texture> = {};
   private robeTex: THREE.Texture;
   private headY: number;
@@ -183,7 +187,7 @@ export class Puppet {
           shY: 2.02 * D, shX: 0.31 * D, up: 0.66 * D, lo: 0.46 * D, armR: 0.031 * D, handR: 0.08 * D }
       : { headS: H * 0.42, headY: H * 0.74, headZ: 0, bodyY: H * 0.33, legH: H * 0.12, legR: H * 0.016, legX: H * 0.17 * W * 0.4,
           shY: H * 0.52, shX: H * 0.17 * W * 0.95, up: H * 0.16, lo: H * 0.15, armR: H * 0.034, handR: H * 0.052 };
-    const headS = P.headS;
+    const headS = P.headS; this.headS = headS;
     this.headY = P.headY;
     const hm = cardMaterial(this.faces.calm, 0.9);
     this.head = new THREE.Mesh(new THREE.PlaneGeometry(headS, headS), hm);
@@ -207,12 +211,16 @@ export class Puppet {
     // legs: thin ink sticks with small feet, planted on the floor
     const legM = new THREE.MeshLambertMaterial({ color: INK });
     for (const sx of [-1, 1]) {
+      // Hip pivot so legs swing straight, alternating left/right while walking
+      // (Railhie review: Milo walk must alternate legs, incl. through train door).
+      const hip = new THREE.Group(); hip.position.set(sx * P.legX, P.legH, 0);
       const leg = new THREE.Mesh(new THREE.CylinderGeometry(P.legR, P.legR, P.legH, 8), legM);
-      leg.position.set(sx * P.legX, P.legH / 2, 0); leg.castShadow = true; this.card.add(leg);
+      leg.position.set(0, -P.legH / 2, 0); leg.castShadow = true; hip.add(leg);
       const foot = new THREE.Mesh(art ? new THREE.CapsuleGeometry(P.legR * 1.15, 0.16 * D, 4, 8) : new THREE.SphereGeometry(H * 0.035, 12, 8), legM);
-      if (art) { foot.rotation.z = Math.PI / 2; foot.position.set(sx * (P.legX + 0.07 * D), P.legR, 0.02); } // the rum foot: a short hook pointing out
-      else { foot.scale.set(1.5, 0.6, 1); foot.position.set(sx * r * 0.45, H * 0.012, 0.02); }
-      foot.castShadow = true; this.card.add(foot);
+      if (art) { foot.rotation.z = Math.PI / 2; foot.position.set(sx * 0.07 * D, -P.legH + P.legR, 0.02); }
+      else { foot.scale.set(1.5, 0.6, 1); foot.position.set(sx * r * 0.45 - sx * P.legX, -P.legH + H * 0.012, 0.02); }
+      foot.castShadow = true; hip.add(foot);
+      this.card.add(hip); this.legs.push(hip);
     }
     // arms: sleeve (robe colour) + dot hand
     const sleeve = new THREE.MeshLambertMaterial({ color: o.art ? INK : o.robe });             // art: arms are ink strokes
@@ -228,7 +236,17 @@ export class Puppet {
       elbow.add(lo, hand, hg); pivot.add(up, elbow); this.card.add(pivot);
       this.arms.push({ up, lo, hand, pivot, elbow }); this.hand.push(hg);
     }
-    this.card.add(this.body, this.head);
+    // Animated mouth overlay (Railhie: mouth moving when talking): small dark
+    // ellipse on the head card that opens/closes every frame with pose.talk.
+    // RED-DOT FIX (Railhie): overlay was at -0.21*headS = between the eyes on
+    // art faces (painted mouth is at -0.335*headS), reading as a red nose dot.
+    // Align exactly ON the painted mouth, ink-dark, smaller.
+    this.mouthDy = -(o.art ? 0.335 : 0.215) * headS;
+    this.mouth = new THREE.Mesh(new THREE.SphereGeometry(0.036 * (H / 1.72), 16, 12),
+      new THREE.MeshBasicMaterial({ color: "#3a1a22" }));
+    this.mouth.position.set(0, this.headY + this.mouthDy, P.headZ + 0.03);
+    this.mouth.scale.set(1.15, 0.25, 0.3);
+    this.card.add(this.body, this.head, this.mouth);
     // INK OUTLINE on body and sleeves (inverted hull): the hand-drawn contour of the reference style
     const ink = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
     const hull = (m: THREE.Mesh, k: number) => { const o = new THREE.Mesh(m.geometry, ink); o.scale.setScalar(k); m.add(o); };
@@ -272,7 +290,22 @@ export class Puppet {
     const hm = this.head.material as THREE.MeshLambertMaterial;
     // gaze/brow texture offset shifted the WHOLE head and clipped its edge: removed.
     if (hm.map) { hm.map.offset.set(0, 0); }
-    const A = [p.armL ?? [-0.15, -0.1], p.armR ?? [0.15, 0.1]]; // left: negative = outward; right: positive = outward, ~2.8 = overhead
+    const A = [p.armL ?? [-0.15, 0], p.armR ?? [0.15, 0]]; // straight arms by default (elbow 0); bend only for grip
     this.arms.forEach((a, i) => { a.pivot.rotation.z = A[i][0]; a.elbow.rotation.z = A[i][1]; });
+    // NATURAL WALK (Railhie: walk normally): straight legs swing FORWARD/BACK
+    // from the hip (rotation.x, stride direction), alternating left/right,
+    // feet stay apart (constant slight z) and NEVER scissor-cross in the
+    // card plane like the old rotation.z swing did.
+    const legSwing = [p.legL ?? 0, p.legR ?? 0];
+    this.legs.forEach((hip, i) => {
+      hip.rotation.x = legSwing[i];
+      hip.rotation.z = (i === 0 ? -1 : 1) * 0.045 + legSwing[i] * 0.19; // small visible left/right shift, below cross threshold
+    });
+    const talk = Math.max(0, Math.min(1, p.talk ?? 0));
+    this.mouth.scale.set(1.05 - talk * 0.2, 0.18 + talk * 1.0, 0.3);
+    const tilt = p.headTilt ?? 0, drop = this.H * 0.12 * (p.headDrop ?? 0);
+    this.mouth.position.x = -Math.sin(tilt) * this.mouthDy;
+    this.mouth.position.y = this.headY - drop + Math.cos(tilt) * this.mouthDy - talk * 0.008;
+    this.mouth.visible = talk > 0.04;
   }
 }
