@@ -78,13 +78,13 @@ function ticket() {
   halo.castShadow = false; halo.name = "ticketHalo";
   const halo2 = sph(g, 0.45, new THREE.MeshBasicMaterial({ color: "#ffe9a8", transparent: true, opacity: 0.35, depthWrite: false }) as never, 0, 0, -0.03, 1.25, 0.85, 0.12);
   halo2.castShadow = false; halo2.name = "ticketHalo2";
-  box(g, 0.7, 0.48, 0.035, new THREE.MeshStandardMaterial({ color: "#f0b93e", emissive: "#d98a12", emissiveIntensity: 1.1, metalness: 0.85, roughness: 0.22 }), 0, 0, 0);
-  box(g, 0.62, 0.4, 0.045, new THREE.MeshStandardMaterial({ color: "#fff3cf", emissive: "#ffcf7d", emissiveIntensity: 0.65, metalness: 0.35, roughness: 0.25 }), 0, 0, 0.005, false);
+  box(g, 0.7, 0.48, 0.035, new THREE.MeshStandardMaterial({ color: "#f0b93e", emissive: "#d98a12", emissiveIntensity: 0.7, metalness: 0.85, roughness: 0.22 }), 0, 0, 0);
+  box(g, 0.62, 0.4, 0.045, new THREE.MeshStandardMaterial({ color: "#fff3cf", emissive: "#ffcf7d", emissiveIntensity: 0.4, metalness: 0.35, roughness: 0.25 }), 0, 0, 0.005, false);
   // gold inner border strips
   const borderM = new THREE.MeshStandardMaterial({ color: "#c9821a", emissive: "#a86408", emissiveIntensity: 0.9, metalness: 0.8, roughness: 0.3 });
   box(g, 0.62, 0.035, 0.05, borderM, 0, 0.185, 0.008, false); box(g, 0.62, 0.035, 0.05, borderM, 0, -0.185, 0.008, false);
   box(g, 0.035, 0.4, 0.05, borderM, -0.295, 0, 0.008, false); box(g, 0.035, 0.4, 0.05, borderM, 0.295, 0, 0.008, false);
-  const m = sph(g, 0.14, new THREE.MeshStandardMaterial({ color: "#ffd166", emissive: "#ffb84d", emissiveIntensity: 2.6 }), -0.14, 0.03, 0.05, 1, 1, 0.35);
+  const m = sph(g, 0.14, new THREE.MeshStandardMaterial({ color: "#ffd166", emissive: "#ffb84d", emissiveIntensity: 1.7 }), -0.14, 0.03, 0.05, 1, 1, 0.35);
   const bite = sph(g, 0.115, new THREE.MeshStandardMaterial({ color: "#fff3cf", emissive: "#ffd98f", emissiveIntensity: 1.25 }), -0.065, 0.08, 0.06, 1, 1, 0.35);
   void m; void bite;
   for (let i = 0; i < 3; i++) box(g, 0.2 - i * 0.04, 0.035, 0.02, new THREE.MeshStandardMaterial({ color: "#31556b", emissive: "#1d3a4d", emissiveIntensity: 0.4 }), 0.14, 0.1 - i * 0.09, 0.05, false);
@@ -100,10 +100,10 @@ function flowerProp() {
   // Stem passes through the hand ball at y=0, blossom above, stem tail below.
   const g = new THREE.Group();
   const stemM = new THREE.MeshStandardMaterial({ color: "#2fae62", emissive: "#1d7a44", emissiveIntensity: 0.35, roughness: 0.7 });
-  cyl(g, 0.032, 0.038, 0.46, stemM, 0, 0.02, 0, 10); // stem y -0.21..+0.25, grip at 0
+  cyl(g, 0.046, 0.052, 0.46, stemM, 0, 0.02, 0, 10); // stem y -0.21..+0.25, grip at 0
   const leaf = sph(g, 0.07, stemM, 0.09, 0.08, 0, 1.3, 0.32, 0.55); leaf.rotation.z = -0.5;
-  for (let p = 0; p < 6; p++) sph(g, 0.09, new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: "#fff3c4", emissiveIntensity: 1 }), Math.cos(p * 1.05) * 0.11, 0.31, Math.sin(p * 1.05) * 0.11, 1, 0.45, 1);
-  sph(g, 0.07, new THREE.MeshStandardMaterial({ color: "#ffd166", emissive: "#ffb84d", emissiveIntensity: 1.4 }), 0, 0.34, 0);
+  for (let p = 0; p < 6; p++) sph(g, 0.09, new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: "#fff3c4", emissiveIntensity: 0.6 }), Math.cos(p * 1.05) * 0.11, 0.31, Math.sin(p * 1.05) * 0.11, 1, 0.45, 1);
+  sph(g, 0.07, new THREE.MeshStandardMaterial({ color: "#ffd166", emissive: "#ffb84d", emissiveIntensity: 1.0 }), 0, 0.34, 0);
   return g;
 }
 
@@ -201,8 +201,8 @@ const S: Shot[] = [
   { t: 19.1, cam: [1.5, 2.05, -1.9], look: [2.8, 1.35, 2.4], push: 0.97, fov: 64, milo: { p: [2.4, 0, 1.7], face: "grin", pose: hold }, con: { p: [3.7, 0, 1.95], face: "calm", pose: gesture }, train: [2.2, 0, 4.6], broom: true, ticket: "milo" },
   { t: 21.1, cam: [2.2, 2.05, -1.9], look: [3.5, 1.35, 2.4], push: 0.97, fov: 64, milo: { p: [2.8, 0.28, 2.4], face: "calm", pose: hold }, con: { p: [4.62, 0, 1.72], face: "calm", pose: gesture }, train: [2.2, 0, 4.6], ticket: "milo" },
   { t: 23.1, cam: [2.4, 2.1, -3.8], look: [3.9, 1.45, 2.8], push: 0.96, fov: 60, milo: { p: [4.15, 0.3, 2.9], face: "grin", pose: hold }, con: { p: [4.62, 0, 1.72], face: "grin", pose: gesture }, train: [2.2, 0, 4.6], ticket: "milo" },
-  { t: 25.1, cam: [-9.2, 4.6, 13.8], look: [1.4, 1.8, 4.3], push: 0.97, fov: 52, milo: HIDE, train: [0.8, 0.66, 4.6] }, // platform side wide: magic rail growing ahead + lift visible
-  { t: 27.3, cam: [-10.2, 5.0, 14.5], look: [0.2, 2.6, 4.1], push: 0.97, fov: 52, milo: HIDE, train: [-2.15, 2.59, 4.45], clouds: true },
+  { t: 25.1, cam: [-10.8, 6.2, 15.5], look: [-0.2, 3.0, 4.3], push: 0.97, fov: 52, milo: HIDE, train: [0.8, 0.66, 4.6] }, // platform side wide: magic rail growing ahead + lift visible
+  { t: 27.3, cam: [-11.6, 6.6, 16.2], look: [-0.6, 3.4, 4.0], push: 0.97, fov: 52, milo: HIDE, train: [-2.15, 2.59, 4.45], clouds: true },
   { t: 29.7, cam: [-12.5, 7.6, 20], look: [-2.0, 4.6, 3.0], push: 0.96, milo: HIDE, train: [-5.07, 4.54, 4.05], clouds: true },
   { t: 32, cam: [6, 9.5, 20], look: [-3.5, 5.8, 2.0], push: 0.96, milo: HIDE, train: [-7.8, 6.56, 3.5], clouds: true },
   { t: 34.1, cam: [50.9, 2.0, 3.4], look: [52.3, 1.35, -1.0], push: 0.9, milo: { p: [51.45, -0.02, -1.62], face: "grin", pose: sit }, con: { p: [52.7, 0, -0.72], face: "calm", pose: gesture }, train: [0, -30, 0], tea: true },
@@ -211,11 +211,11 @@ const S: Shot[] = [
   { t: 40.3, cam: [-55.4, 2.6, 7.8], look: [-51.2, 1.4, -0.4], push: 0.93, milo: { p: [-51.6, 0, 0.25], face: "shock", pose: armsUp }, con: { p: [-49.7, 0, -0.7], face: "calm", pose: gesture }, train: [-47.78, 0, -1.83], trainRy: 2.64 },
   { t: 42.5, cam: [-56.2, 2.7, 9.2], look: [-51.4, 2.3, -1.2], push: 0.94, fov: 54, milo: { p: [-51.6, 0, 0.25], face: "grin", pose: armsUp }, con: { p: [-49.7, 0, -0.7], face: "grin", pose: gesture }, train: [-47.78, 0, -1.83], trainRy: 2.64 },
   { t: 44.5, cam: [-54.8, 2.1, 6.6], look: [-51.7, 1.5, 0.0], push: 0.92, fov: 50, milo: { p: [-51.6, 0, 0.25], face: "grin", pose: armsUp }, con: { p: [-49.7, 0, -0.7], face: "grin", pose: gesture }, train: [-47.78, 0, -1.83], trainRy: 2.64 },
-  { t: 46.6, cam: [-54.2, 2.1, 6.2], look: [-51.6, 1.1, -0.2], push: 0.9, milo: { p: [-51.6, 0, 0.25], face: "calm", pose: hold }, con: { p: [-49.7, 0, -0.7], face: "calm", pose: wave }, train: [-47.78, 0, -1.83], trainRy: 2.64, flower: true },
+  { t: 46.6, cam: [-55.6, 2.3, 7.6], look: [-51.2, 1.2, -0.2], push: 0.9, milo: { p: [-51.6, 0, 0.25], face: "calm", pose: hold }, con: { p: [-49.7, 0, -0.7], face: "calm", pose: wave }, train: [-47.78, 0, -1.83], trainRy: 2.64, flower: true },
   { t: 48.7, cam: [-55.6, 2.2, 7.6], look: [-51.2, 1.4, -0.2], push: 0.94, fov: 50, milo: { p: [-51.6, 0, 0.25], face: "grin", pose: { armL: [-1.05, 0], armR: [0.4, 0], headTilt: 0.1 } }, con: { p: [-49.7, 0, -0.7], face: "grin", pose: gesture }, train: [-47.78, 0, -1.83], trainRy: 2.64, flower: true },
   { t: 50.6, cam: [-55.2, 2.7, 8.2], look: [-51.8, 1.2, -0.6], push: 0.94, milo: { p: [-51.6, 0, 0.25], face: "grin", pose: wave }, con: { p: [-49.7, 0, -0.7], face: "calm", pose: wave }, train: [-47.78, 0, -1.83], trainRy: 2.64, flower: true },
-  { t: 52.5, cam: [-3.8, 2.9, -4.4], look: [2.0, 2.6, 4.2], push: 0.97, fov: 52, milo: HIDE, girl: { p: [0.6, 0, 0.8], face: "shock", pose: hold }, train: [2.2, 0, 4.6], dawn: 0.65 },
-  { t: 54.6, cam: [-3.2, 2.5, -3.9], look: [3.1, 1.4, 2.4], push: 0.9, fov: 52, milo: { p: [1.9, 0, 1.75], face: "grin", pose: hold }, girl: { p: [3.05, 0, 1.5], face: "shock", pose: hold }, train: [2.2, 0, 4.6], ticket: "girl", flower: true, pot: true, dawn: 1 },
+  { t: 52.5, cam: [-4.6, 2.5, -2.4], look: [0.9, 1.5, 4.0], push: 0.97, fov: 60, milo: HIDE, girl: { p: [1.7, 0, 0.55], face: "shock", pose: hold }, train: [2.2, 0, 4.6], dawn: 0.65 },
+  { t: 54.6, cam: [-3.4, 2.5, -2.2], look: [3.1, 1.4, 2.4], push: 0.9, fov: 52, milo: { p: [1.9, 0, 1.75], face: "grin", pose: hold }, girl: { p: [3.05, 0, 1.5], face: "shock", pose: hold }, train: [2.2, 0, 4.6], ticket: "girl", flower: true, pot: true, dawn: 1 },
   { t: 56.6, cam: [-3.9, 2.9, -4.3], look: [2.3, 1.4, 2.2], push: 0.94, milo: { p: [1.75, 0, 1.25], face: "grin", pose: wave }, girl: { p: [0.35, 0, 0.35], face: "grin", pose: wave }, train: [2.2, 0, 4.6], ticket: "girl", pot: true, dawn: 1 },
 ];
 
@@ -489,13 +489,13 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
     // both inside, and only then does the train lift (shot 12).
     const mIn = span(Math.round(Math.min(1, Math.max(0, (tSec - 23.1) / 0.75)) * 100), 0, 100);
     const mSide = span(Math.round(Math.min(1, Math.max(0, (tSec - 23.9) / 0.45)) * 100), 0, 100);
-    const mPos = pathAt([[4.15, 0.3, 2.9], [4.3, 0.72, 3.16], [4.08, 0.72, 3.18]], mIn < 1 ? mIn * 0.5 : 0.5 + mSide * 0.5);
+    const mPos = pathAt([[4.15, 0.3, 2.9], [4.3, 0.72, 3.16], [3.86, 0.72, 3.18]], mIn < 1 ? mIn * 0.5 : 0.5 + mSide * 0.5); // wide aside: heads never overlap
     mPos.y += walkBob(f, 3) * (mIn > 0 && mIn < 1 ? 1 : 0);
     W.milo.group.visible = true; W.milo.group.position.copy(mPos); W.milo.setFace("grin");
     W.milo.update(cam, mIn < 1 ? walkPose(f, 3, [0.95, 0])
       : { blink: blinkAt(f, 3), armR: [2.6 + Math.sin(f * 0.3) * 0.2, 0], armL: [-0.25, 0] }); // inside, waving
     const cIn = span(Math.round(Math.min(1, Math.max(0, (tSec - 23.75) / 0.8)) * 100), 0, 100);
-    const cPos = pathAt([[4.62, 0, 1.72], [4.55, 0, 2.45], [4.45, 0.3, 2.9], [4.34, 0.72, 3.15]], cIn);
+    const cPos = pathAt([[4.62, 0, 1.72], [4.62, 0, 2.45], [4.66, 0.3, 2.9], [4.74, 0.72, 3.15]], cIn); // her side of the wide door
     cPos.y += walkBob(f, 7) * (cIn > 0 && cIn < 1 ? 1 : 0);
     W.conductor.group.visible = true; W.conductor.group.position.copy(cPos); W.conductor.setFace("grin");
     W.conductor.update(cam, cIn <= 0
@@ -517,7 +517,7 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
     W.milo.update(cam, mOut < 1 ? walkPose(f, 3)
       : { blink: blinkAt(f, 3), armR: [2.6, 0], armL: [-2.6, 0] }); // arms up: we made it
     const cOut = span(Math.round(Math.min(1, Math.max(0, (tSec - 41.45) / 0.9)) * 100), 0, 100);
-    const cPos = pathAt([[-50.28, 0.72, -1.64], [-50.66, 0.3, -0.94], [-50.15, 0, -0.6], [-49.7, 0, -0.7]], cOut);
+    const cPos = pathAt([[-50.05, 0.72, -1.5], [-50.3, 0.3, -0.85], [-50.05, 0, -0.62], [-49.7, 0, -0.7]], cOut); // diverge at once: no head behind Milo
     cPos.y += walkBob(f, 7) * (cOut > 0 && cOut < 1 ? 1 : 0);
     W.conductor.group.visible = tSec >= 41.35; // appears in doorway only as she steps out
     W.conductor.group.position.copy(cPos); W.conductor.setFace("grin");
@@ -530,14 +530,14 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
     // both go in (Milo steps aside inside), door closes 52.2-52.5s.
     const mBack = span(Math.round(Math.min(1, Math.max(0, (tSec - 50.6) / 1.15)) * 100), 0, 100);
     const mSide = span(Math.round(Math.min(1, Math.max(0, (tSec - 51.8) / 0.35)) * 100), 0, 100);
-    const mPos = pathAt([[-51.6, 0, 0.25], [-51.0, 0, -0.5], [-50.66, 0.3, -0.94], [-50.28, 0.72, -1.64], [-50.55, 0.72, -1.66]],
+    const mPos = pathAt([[-51.6, 0, 0.25], [-51.0, 0, -0.5], [-50.66, 0.3, -0.94], [-50.28, 0.72, -1.64], [-50.72, 0.72, -1.88]], // wide aside
       mBack < 1 ? mBack * 0.75 : 0.75 + mSide * 0.25);
     mPos.y += walkBob(f, 3) * (mBack > 0 && mBack < 1 ? 1 : 0);
     W.milo.group.visible = true; W.milo.group.position.copy(mPos); W.milo.setFace("grin");
     W.milo.update(cam, mBack < 1 ? { ...walkPose(f, 3), armL: [-1.05, 0] } // flower held up in left hand
       : { blink: blinkAt(f, 3), armL: [-1.05, 0], armR: [2.6 + Math.sin(f * 0.3) * 0.2, 0] }); // inside, waving
     const cBack = span(Math.round(Math.min(1, Math.max(0, (tSec - 51.05) / 1.1)) * 100), 0, 100);
-    const cPos = pathAt([[-49.7, 0, -0.7], [-50.15, 0, -0.6], [-50.66, 0.3, -0.94], [-50.22, 0.72, -1.62]], cBack);
+    const cPos = pathAt([[-49.7, 0, -0.7], [-50.05, 0, -0.62], [-50.35, 0.3, -0.9], [-49.88, 0.72, -1.42]], cBack); // her side, heads apart
     cPos.y += walkBob(f, 7) * (cBack > 0 && cBack < 1 ? 1 : 0);
     W.conductor.group.visible = true; W.conductor.group.position.copy(cPos); W.conductor.setFace("grin");
     W.conductor.update(cam, cBack < 1 ? walkPose(f, 7)
@@ -641,7 +641,7 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
       W.milo.update(cam, { blink: blinkAt(f, 3), armL: ikArm(SH, gripUp, -1), armR: [0.4, 0], headTilt: 0.1 });
     }
   }
-  W.pot.visible = !!shot.pot; if (shot.pot) { W.pot.position.set(-0.7, 0, 0.1); W.pot.scale.setScalar(0.62); }
+  W.pot.visible = !!shot.pot; if (shot.pot) { W.pot.position.set(-1.9, 0, -0.5); W.pot.scale.setScalar(0.5); } // back-left, not a duplicate
   W.backpack.visible = !!shot.girl && W.girl.group.visible;
   if (W.backpack.visible) { const gp = W.girl.group.position; W.backpack.position.set(gp.x + 0.36, gp.y + 0.72, gp.z - 0.08); W.backpack.scale.setScalar(0.85); W.backpack.rotation.y = W.girl.group.rotation.y; }
   W.tea.visible = !!shot.tea;
@@ -710,7 +710,7 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
     const exit = span(Math.round(Math.min(1, Math.max(0, (tSec - 55.0) / 0.65)) * 100), 0, 100);
     const walk = span(Math.round(Math.min(1, Math.max(0, (tSec - 55.1) / 0.8)) * 100), 0, 100);
     const thanks = tSec >= 55.65 && tSec < 56.15;
-    const mPos = pathAt([[4.3, 0.72, 3.16], [4.3, 0.3, 2.5], [3.7, 0, 2.05], [3.35, 0, 1.95]], exit);
+    const mPos = pathAt([[3.68, 0.72, 3.16], [3.75, 0.3, 2.5], [3.4, 0, 2.0], [3.02, 0, 1.85]], exit); // clear of conductor head
     mPos.y += walkBob(f, 3) * (exit > 0 && exit < 1 ? 1 : 0);
     W.milo.group.visible = emerged; W.milo.group.position.copy(mPos); W.milo.setFace("grin");
     W.milo.update(cam, exit < 1
@@ -722,10 +722,10 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
     // Conductor STAYS IN: visible in the lit doorway, waving back, until the
     // closing panels cover her (she never steps onto the platform).
     W.conductor.group.visible = doorAmt > 0.35 && tSec < 56.5;
-    W.conductor.group.position.set(4.34, 0.72, 3.15); W.conductor.setFace("grin");
+    W.conductor.group.position.set(4.95, 0.72, 3.15); W.conductor.setFace("grin");
     W.conductor.update(cam, { blink: blinkAt(f, 7), armR: [2.6 + Math.sin(f * 0.35) * 0.25, 0], armL: [-0.3, 0],
       talk: thanks ? 0.5 + Math.sin(f * 0.5 + 2) * 0.4 : 0 });
-    W.girl.group.position.set(0.6 + walk * 1.15, walkBob(f, 11) * (walk > 0 && walk < 1 ? 1 : 0), 0.8 + walk * 0.9);
+    W.girl.group.position.set(1.7 + walk * 0.05, walkBob(f, 11) * (walk > 0 && walk < 1 ? 1 : 0), 0.55 + walk * 1.15);
     W.girl.setFace(tSec < 55.4 ? "shock" : "grin");
     W.backpack.visible = true; W.backpack.position.set(W.girl.group.position.x + 0.36, 0.72, W.girl.group.position.z - 0.08);
     W.girl.update(cam, walk < 1 ? walkPose(f, 11)
@@ -739,7 +739,7 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
     // Door is closed, conductor inside unseen. Same meet spots (no teleport):
     // Milo gives the girl the flower by its stem + the ticket, then finale wave.
     const give = span(Math.round(Math.min(1, Math.max(0, (tSec - 56.6) / 0.7)) * 100), 0, 100);
-    W.milo.group.visible = true; W.milo.group.position.set(3.35, 0, 1.95); W.milo.setFace("grin");
+    W.milo.group.visible = true; W.milo.group.position.set(3.02, 0, 1.85); W.milo.setFace("grin");
     W.girl.group.visible = true; W.girl.group.position.set(1.75, 0, 1.7); W.girl.setFace("grin");
     W.conductor.group.visible = false; // inside the train, door closed
     W.backpack.visible = true; W.backpack.position.set(2.11, 0.72, 1.62);
@@ -751,7 +751,7 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
       ? { blink: blinkAt(f, 11), armL: [-0.35, 0], armR: straightArm([0.137, 0.895], [0.55, 1.05]), headTilt: -0.08,
           talk: give > 0.5 ? 0.5 + Math.sin(f * 0.5) * 0.4 : 0 }
       : { blink: blinkAt(f, 11), armL: [-2.75 - Math.sin(f * 0.3) * 0.25, 0], armR: straightArm([0.137, 0.895], [0.55, 1.05]) });
-    const from = new THREE.Vector3(2.82, 1.05, 2.05), to = new THREE.Vector3(2.12, 0.95, 1.82);
+    const from = new THREE.Vector3(2.5, 1.05, 1.95), to = new THREE.Vector3(2.12, 0.95, 1.82);
     W.flower.visible = give <= 0;
     W.heroFlower.visible = give > 0 && give < 1;
     W.girlFlower.visible = give >= 1;
@@ -767,9 +767,10 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
       });
     }
     W.ticket.visible = true;
-    if (give <= 0) W.ticket.position.set(3.9, 1.18, 1.65);
-    else { W.ticket.position.lerpVectors(new THREE.Vector3(3.9, 1.18, 1.65), new THREE.Vector3(1.42, 1.05, 1.6), give);
-      W.ticket.position.y += Math.sin(give * Math.PI) * 0.3; }
+    W.ticket.scale.setScalar(0.62);
+    if (give <= 0) W.ticket.position.set(3.57, 0.92, 1.6);
+    else { W.ticket.position.lerpVectors(new THREE.Vector3(3.57, 0.92, 1.6), new THREE.Vector3(1.42, 0.88, 1.6), give);
+      W.ticket.position.y += Math.sin(give * Math.PI) * 0.16; }
     W.ticket.rotation.set(0, Math.atan2(cam.position.x - W.ticket.position.x, cam.position.z - W.ticket.position.z), 0);
   }
   // Sync hand flowers to the hand ball: grip origin ON the hand, stem upright

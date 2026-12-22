@@ -183,7 +183,7 @@ export function buildStation(scene: THREE.Scene) {
   cyl(g, 0.05, 0.05, 0.85, std("#26343c"), 4.55, 0.42, -1.6, 8); cyl(g, 0.05, 0.05, 0.85, std("#26343c"), 5.45, 0.42, -1.6, 8);
   bench(g, -3.6, -2.9); bench(g, 2.6, -2.9); bench(g, -7.4, -2.9);
   luggage(g, -5.6, -2.4, 0.3); luggage(g, 4.1, -2.5, -0.25); luggage(g, 7.2, -1.8, 0.5);
-  planter(g, -6.7, -1.7); planter(g, -2.9, -2.2); planter(g, 2.6, -2.2); planter(g, 6.6, -2.9);
+  planter(g, -6.7, -1.7); planter(g, -2.9, -2.2); planter(g, -0.5, -2.7); planter(g, 6.6, -2.9); // none in boarding foreground
   lamp(g, -5.6, 1.5); lamp(g, 8.6, 1.5, 16); lamp(g, -9.5, 1.5);
   // string lights under canopy
   for (let i = 0; i <= 26; i++) {
@@ -289,8 +289,8 @@ export function setDoorOpen(door: TrainDoor, amount: number) {
   const a = Math.max(0, Math.min(1, amount));
   if (Math.abs(a - door.amount) < 0.0005) return;
   door.amount = a;
-  door.left.position.x = -(0.27 + 0.5 * a);
-  door.right.position.x = 0.27 + 0.5 * a;
+  door.left.position.x = -(0.4 + 0.72 * a); // wide door: two heads side by side, no overlap
+  door.right.position.x = 0.4 + 0.72 * a;
   door.glowMat.emissiveIntensity = 0.25 + a * 1.15;
   door.light.intensity = a * 10;
   door.spillMat.opacity = a * 0.3;
@@ -382,51 +382,51 @@ export function buildTrain(scene: THREE.Scene) {
     const d = side;
     const g = new THREE.Group(); g.position.set(x, 0, side * 1.41); parent.add(g);
     // ink frame as BORDER pieces only (a solid slab here hid the lit interior = black void)
-    for (const sx of [-1, 1]) box(g, 0.1, 2.42, 0.1, darkM, sx * 0.56, 1.82, 0);
-    box(g, 1.22, 0.12, 0.1, darkM, 0, 2.99, 0);
-    box(g, 1.22, 0.1, 0.1, darkM, 0, 0.66, 0);
+    for (const sx of [-1, 1]) box(g, 0.1, 2.42, 0.1, darkM, sx * 0.83, 1.82, 0);
+    box(g, 1.76, 0.12, 0.1, darkM, 0, 2.99, 0);
+    box(g, 1.76, 0.1, 0.1, darkM, 0, 0.66, 0);
     // doorway interior (revealed as panels slide): bright warm vestibule.
     // Layered just outside the solid car body: back wall, side jambs, floor, seat, lamp, poster.
     const glowMat = new THREE.MeshStandardMaterial({ color: "#c98a52", emissive: "#ffab5e", emissiveIntensity: 0.85, roughness: 0.9 });
-    const back = box(g, 1.04, 2.26, 0.04, glowMat, 0, 1.82, -d * 0.02, false); back.castShadow = false;
-    for (let i = 0; i < 4; i++) box(g, 0.035, 2.26, 0.045, std("#8a5a33", 0.9), -0.39 + i * 0.26, 1.82, -d * 0.012, false); // wall planks
+    const back = box(g, 1.56, 2.26, 0.04, glowMat, 0, 1.82, -d * 0.02, false); back.castShadow = false;
+    for (let i = 0; i < 6; i++) box(g, 0.035, 2.26, 0.045, std("#8a5a33", 0.9), -0.65 + i * 0.26, 1.82, -d * 0.012, false); // wall planks
     for (const sx of [-1, 1]) { // angled side jambs give real depth into the doorway
-      const jamb = box(g, 0.05, 2.26, 0.2, std("#a06a3c", 0.9), sx * 0.5, 1.82, 0, false);
+      const jamb = box(g, 0.05, 2.26, 0.2, std("#a06a3c", 0.9), sx * 0.76, 1.82, 0, false);
       jamb.rotation.y = sx * d * 0.18;
     }
-    box(g, 1.04, 0.06, 0.24, texMat(woodT, 2, 0.6), 0, 0.72, 0, false); // vestibule floor
-    box(g, 1.04, 0.14, 0.06, std("#5a3a24", 0.9), 0, 2.86, -d * 0.01, false); // header beam
+    box(g, 1.56, 0.06, 0.24, texMat(woodT, 2, 0.6), 0, 0.72, 0, false); // vestibule floor
+    box(g, 1.56, 0.14, 0.06, std("#5a3a24", 0.9), 0, 2.86, -d * 0.01, false); // header beam
     // framed poster + window glow on the back wall
-    box(g, 0.34, 0.46, 0.03, std("#31556b", 0.8), -0.28, 2.25, -d * 0.008, false);
-    box(g, 0.26, 0.38, 0.035, new THREE.MeshStandardMaterial({ color: "#ffe9a8", emissive: "#ffcf6e", emissiveIntensity: 0.9 }), -0.28, 2.25, -d * 0.004, false);
-    const lampBall = sph(g, 0.12, new THREE.MeshStandardMaterial({ color: "#fff2c4", emissive: "#ffd166", emissiveIntensity: 3.2 }), 0.24, 2.62, d * 0.03);
-    lampBall.castShadow = false; halo(g, 0.24, 2.62, d * 0.07, 1.0);
-    box(g, 0.03, 0.2, 0.03, darkM, 0.24, 2.84, d * 0.03, false);
+    box(g, 0.34, 0.46, 0.03, std("#31556b", 0.8), -0.48, 2.25, -d * 0.008, false);
+    box(g, 0.26, 0.38, 0.035, new THREE.MeshStandardMaterial({ color: "#ffe9a8", emissive: "#ffcf6e", emissiveIntensity: 0.9 }), -0.48, 2.25, -d * 0.004, false);
+    const lampBall = sph(g, 0.12, new THREE.MeshStandardMaterial({ color: "#fff2c4", emissive: "#ffd166", emissiveIntensity: 3.2 }), 0.42, 2.62, d * 0.03);
+    lampBall.castShadow = false; halo(g, 0.42, 2.62, d * 0.07, 1.0);
+    box(g, 0.03, 0.2, 0.03, darkM, 0.42, 2.84, d * 0.03, false);
     // teal seat with cushions + gold piping visible inside, right side
-    box(g, 0.52, 0.42, 0.07, std("#1d7a74", 0.95), 0.24, 1.12, -d * 0.01, false);
-    box(g, 0.52, 0.16, 0.09, std("#25a198", 0.95), 0.24, 0.88, -d * 0.004, false);
-    box(g, 0.52, 0.05, 0.08, goldM, 0.24, 1.35, -d * 0.006, false);
-    box(g, 0.2, 0.2, 0.06, std("#e8836b", 0.95), 0.14, 1.08, d * 0.01, false); // throw pillow
-    box(g, 1.1, 0.1, 0.3, texMat(woodT, 2, 0.5), 0, 0.7, d * 0.08, false);   // threshold
+    box(g, 0.62, 0.42, 0.07, std("#1d7a74", 0.95), 0.42, 1.12, -d * 0.01, false);
+    box(g, 0.62, 0.16, 0.09, std("#25a198", 0.95), 0.42, 0.88, -d * 0.004, false);
+    box(g, 0.62, 0.05, 0.08, goldM, 0.42, 1.35, -d * 0.006, false);
+    box(g, 0.2, 0.2, 0.06, std("#e8836b", 0.95), 0.3, 1.08, d * 0.01, false); // throw pillow
+    box(g, 1.64, 0.1, 0.3, texMat(woodT, 2, 0.5), 0, 0.7, d * 0.08, false);   // threshold
     // pocket trims the panels slide behind
     for (const sx of [-1, 1]) {
-      box(g, 0.14, 2.34, 0.14, deepM, sx * 0.62, 1.82, d * 0.03);
-      box(g, 0.05, 2.34, 0.15, goldM, sx * 0.56, 1.82, d * 0.035, false);
+      box(g, 0.14, 2.34, 0.14, deepM, sx * 0.9, 1.82, d * 0.03);
+      box(g, 0.05, 2.34, 0.15, goldM, sx * 0.83, 1.82, d * 0.035, false);
     }
     // sliding panels (each a group: slab, window, trim, panel, knob, seal)
     const panels: THREE.Group[] = [];
     for (const sx of [-1, 1]) {
-      const p = new THREE.Group(); p.position.set(sx * 0.27, 0, d * 0.02); g.add(p); panels.push(p);
-      box(p, 0.52, 2.2, 0.1, deepM, 0, 1.82, 0);
-      box(p, 0.42, 0.88, 0.11, darkM, 0, 2.44, d * 0.005, false);           // window frame
-      const win = box(p, 0.35, 0.8, 0.12, glowM, 0, 2.44, d * 0.01, false); win.castShadow = false;
+      const p = new THREE.Group(); p.position.set(sx * 0.4, 0, d * 0.02); g.add(p); panels.push(p);
+      box(p, 0.78, 2.2, 0.1, deepM, 0, 1.82, 0);
+      box(p, 0.6, 0.88, 0.11, darkM, 0, 2.44, d * 0.005, false);           // window frame
+      const win = box(p, 0.52, 0.8, 0.12, glowM, 0, 2.44, d * 0.01, false); win.castShadow = false;
       box(p, 0.05, 0.8, 0.125, darkM, 0, 2.44, d * 0.015, false);
-      box(p, 0.44, 0.07, 0.12, goldM, 0, 1.96, d * 0.01, false);
-      box(p, 0.38, 0.66, 0.11, std("#274b63", 0.45, 0.5), 0, 1.28, d * 0.008, false); // lower panel
-      box(p, 0.3, 0.5, 0.115, std("#2e5a78", 0.45, 0.5), 0, 1.28, d * 0.01, false);
-      box(p, 0.05, 2.2, 0.12, std("#1c2b36", 0.6, 0.4), -sx * 0.245, 1.82, d * 0.01, false); // centre seal
-      sph(p, 0.055, goldM, -sx * 0.17, 1.78, d * 0.1);
-      const knobStem = cyl(p, 0.02, 0.02, 0.09, goldM, -sx * 0.17, 1.78, d * 0.06, 8); knobStem.rotation.x = Math.PI / 2;
+      box(p, 0.66, 0.07, 0.12, goldM, 0, 1.96, d * 0.01, false);
+      box(p, 0.58, 0.66, 0.11, std("#274b63", 0.45, 0.5), 0, 1.28, d * 0.008, false); // lower panel
+      box(p, 0.46, 0.5, 0.115, std("#2e5a78", 0.45, 0.5), 0, 1.28, d * 0.01, false);
+      box(p, 0.05, 2.2, 0.12, std("#1c2b36", 0.6, 0.4), -sx * 0.375, 1.82, d * 0.01, false); // centre seal
+      sph(p, 0.055, goldM, -sx * 0.28, 1.78, d * 0.1);
+      const knobStem = cyl(p, 0.02, 0.02, 0.09, goldM, -sx * 0.28, 1.78, d * 0.06, 8); knobStem.rotation.x = Math.PI / 2;
     }
     // warm spill: point light + translucent pool on the platform, scaled by openness
     const light = new THREE.PointLight("#ffb066", 0, 8, 1.7);
@@ -435,12 +435,12 @@ export function buildTrain(scene: THREE.Scene) {
     const spill = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.9), spillMat);
     spill.rotation.x = -Math.PI / 2; spill.position.set(0, 0.06, d * 1.05); g.add(spill);
     // grab rails + steps with tread strips
-    for (const dx of [-0.8, 0.8]) cyl(g, 0.03, 0.03, 1.7, goldM, dx, 1.75, d * 0.16, 10);
-    box(g, 1.3, 0.16, 0.66, darkM, 0, 0.52, d * 0.34);
-    box(g, 1.3, 0.16, 0.5, darkM, 0, 0.24, d * 0.54);
+    for (const dx of [-1.08, 1.08]) cyl(g, 0.03, 0.03, 1.7, goldM, dx, 1.75, d * 0.16, 10);
+    box(g, 1.85, 0.16, 0.66, darkM, 0, 0.52, d * 0.34);
+    box(g, 1.85, 0.16, 0.5, darkM, 0, 0.24, d * 0.54);
     for (let i = 0; i < 4; i++) {
-      box(g, 1.24, 0.03, 0.07, goldM, 0, 0.61, d * (0.14 + i * 0.14), false);
-      box(g, 1.24, 0.03, 0.07, goldM, 0, 0.33, d * (0.38 + i * 0.11), false);
+      box(g, 1.78, 0.03, 0.07, goldM, 0, 0.61, d * (0.14 + i * 0.14), false);
+      box(g, 1.78, 0.03, 0.07, goldM, 0, 0.33, d * (0.38 + i * 0.11), false);
     }
     const door: TrainDoor = { group: g, left: panels[0], right: panels[1], glowMat, light, spillMat, amount: -1 };
     setDoorOpen(door, 0);
@@ -754,15 +754,15 @@ export function buildMoon(scene: THREE.Scene) {
   // Earth + stars
   // Earth + glowing atmosphere, big and clear in the Moon shots (Railhie:
   // Milo looks at Earth atmosphere before picking the flower).
-  const earth = sph(g, 3.2, std("#2e6fd8", 0.55), 5.0, 8.8, -27);
+  const earth = sph(g, 1.7, std("#2e6fd8", 0.55), 7.6, 6.6, -18); // smaller/lower: fully in frame, never cropped
   earth.castShadow = false;
-  for (let i = 0; i < 9; i++) sph(g, 0.35 + hash(i * 3) * 0.55, std("#3fae6a", 0.8), 5.0 + Math.cos(i * 2.2) * 2.0, 8.8 + Math.sin(i * 1.7) * 1.9, -24.2, 1, 0.75, 0.35);
-  for (let i = 0; i < 7; i++) sph(g, 0.3 + hash(i * 7) * 0.45, new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: "#dfeaff", emissiveIntensity: 0.7, roughness: 0.9 }), 5.0 + Math.cos(i * 1.9 + 1) * 2.3, 8.8 + Math.sin(i * 2.3) * 2.1, -24.0, 1.6, 0.35, 0.3); // cloud swirls
-  const atmo = sph(g, 3.55, new THREE.MeshBasicMaterial({ color: "#7fc4ff", transparent: true, opacity: 0.18, depthWrite: false }) as never, 5.0, 8.8, -27);
+  for (let i = 0; i < 9; i++) sph(g, 0.26 + hash(i * 3) * 0.4, std("#3fae6a", 0.8), 7.6 + Math.cos(i * 2.2) * 1.05, 6.6 + Math.sin(i * 1.7) * 1.0, -16.5, 1, 0.75, 0.35);
+  for (let i = 0; i < 7; i++) sph(g, 0.3 + hash(i * 7) * 0.45, new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: "#dfeaff", emissiveIntensity: 0.7, roughness: 0.9 }), 7.6 + Math.cos(i * 1.9 + 1) * 1.22, 6.6 + Math.sin(i * 2.3) * 1.12, -16.35, 1.6, 0.35, 0.3); // cloud swirls
+  const atmo = sph(g, 1.88, new THREE.MeshBasicMaterial({ color: "#7fc4ff", transparent: true, opacity: 0.18, depthWrite: false }) as never, 7.6, 6.6, -18);
   atmo.castShadow = false;
-  const atmo2 = sph(g, 3.95, new THREE.MeshBasicMaterial({ color: "#a8d8ff", transparent: true, opacity: 0.1, depthWrite: false }) as never, 5.0, 8.8, -27);
+  const atmo2 = sph(g, 2.1, new THREE.MeshBasicMaterial({ color: "#a8d8ff", transparent: true, opacity: 0.1, depthWrite: false }) as never, 7.6, 6.6, -18);
   atmo2.castShadow = false;
-  halo(g, 5.0, 8.8, -26, 11, "150,190,255");
+  halo(g, 7.6, 6.6, -17, 5.8, "150,190,255");
   for (let i = 0; i < 260; i++) {
     const s = sph(g, 0.05 + hash(i) * 0.08, new THREE.MeshBasicMaterial({ color: "#ffffff" }), -40 + hash(i * 3) * 80, 5 + hash(i * 5) * 28, -44 - hash(i * 7) * 16);
     s.castShadow = s.receiveShadow = false;
