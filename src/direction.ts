@@ -489,15 +489,18 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
     // both inside, and only then does the train lift (shot 12).
     const mIn = span(Math.round(Math.min(1, Math.max(0, (tSec - 23.1) / 0.75)) * 100), 0, 100);
     const mSide = span(Math.round(Math.min(1, Math.max(0, (tSec - 23.9) / 0.45)) * 100), 0, 100);
-    const mPos = pathAt([[4.15, 0.3, 2.9], [4.3, 0.72, 3.16], [3.86, 0.72, 3.18]], mIn < 1 ? mIn * 0.5 : 0.5 + mSide * 0.5); // wide aside: heads never overlap
+    const mPos = pathAt([[4.15, 0.3, 2.9], [4.3, 0.72, 3.16], [3.58, 0.72, 3.24]], mIn < 1 ? mIn * 0.5 : 0.5 + mSide * 0.5); // step aside BEHIND open panel
     mPos.y += walkBob(f, 3) * (mIn > 0 && mIn < 1 ? 1 : 0);
-    W.milo.group.visible = true; W.milo.group.position.copy(mPos); W.milo.setFace("grin");
+    // HEAD-HIDE (Railhie): once Milo has entered and stepped aside inside, he
+    // disappears completely — no head in the doorway, none through the closed
+    // door window while it closes / the train climbs.
+    W.milo.group.visible = tSec < 24.4; W.milo.group.position.copy(mPos); W.milo.setFace("grin");
     W.milo.update(cam, mIn < 1 ? walkPose(f, 3, [0.95, 0])
       : { blink: blinkAt(f, 3), armR: [2.6 + Math.sin(f * 0.3) * 0.2, 0], armL: [-0.25, 0] }); // inside, waving
-    const cIn = span(Math.round(Math.min(1, Math.max(0, (tSec - 23.75) / 0.8)) * 100), 0, 100);
-    const cPos = pathAt([[4.62, 0, 1.72], [4.62, 0, 2.45], [4.66, 0.3, 2.9], [4.74, 0.72, 3.15]], cIn); // her side of the wide door
+    const cIn = span(Math.round(Math.min(1, Math.max(0, (tSec - 23.75) / 0.75)) * 100), 0, 100);
+    const cPos = pathAt([[4.62, 0, 1.72], [4.62, 0, 2.45], [4.66, 0.3, 2.9], [4.74, 0.72, 3.15], [5.04, 0.72, 3.22]], cIn); // in, then aside behind panel
     cPos.y += walkBob(f, 7) * (cIn > 0 && cIn < 1 ? 1 : 0);
-    W.conductor.group.visible = true; W.conductor.group.position.copy(cPos); W.conductor.setFace("grin");
+    W.conductor.group.visible = tSec < 24.5; W.conductor.group.position.copy(cPos); W.conductor.setFace("grin"); // gone before door closes
     W.conductor.update(cam, cIn <= 0
       ? { blink: blinkAt(f, 7), armR: [1.15, 0], armL: [-0.35, 0], talk: 0.5 + Math.sin(f * 0.55) * 0.4 } // outside: "after you"
       : cIn < 1 ? walkPose(f, 7)
@@ -529,17 +532,17 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
     // flower, conductor follows behind him; door opens as they approach,
     // both go in (Milo steps aside inside), door closes 52.2-52.5s.
     const mBack = span(Math.round(Math.min(1, Math.max(0, (tSec - 50.6) / 1.15)) * 100), 0, 100);
-    const mSide = span(Math.round(Math.min(1, Math.max(0, (tSec - 51.8) / 0.35)) * 100), 0, 100);
-    const mPos = pathAt([[-51.6, 0, 0.25], [-51.0, 0, -0.5], [-50.66, 0.3, -0.94], [-50.28, 0.72, -1.64], [-50.72, 0.72, -1.88]], // wide aside
+    const mSide = span(Math.round(Math.min(1, Math.max(0, (tSec - 51.55) / 0.3)) * 100), 0, 100);
+    const mPos = pathAt([[-51.6, 0, 0.25], [-51.0, 0, -0.5], [-50.66, 0.3, -0.94], [-50.28, 0.72, -1.64], [-51.1, 0.72, -1.98]], // aside behind panel
       mBack < 1 ? mBack * 0.75 : 0.75 + mSide * 0.25);
     mPos.y += walkBob(f, 3) * (mBack > 0 && mBack < 1 ? 1 : 0);
-    W.milo.group.visible = true; W.milo.group.position.copy(mPos); W.milo.setFace("grin");
+    W.milo.group.visible = tSec < 52.05; W.milo.group.position.copy(mPos); W.milo.setFace("grin"); // HEAD-HIDE: gone once inside
     W.milo.update(cam, mBack < 1 ? { ...walkPose(f, 3), armL: [-1.05, 0] } // flower held up in left hand
       : { blink: blinkAt(f, 3), armL: [-1.05, 0], armR: [2.6 + Math.sin(f * 0.3) * 0.2, 0] }); // inside, waving
-    const cBack = span(Math.round(Math.min(1, Math.max(0, (tSec - 51.05) / 1.1)) * 100), 0, 100);
-    const cPos = pathAt([[-49.7, 0, -0.7], [-50.05, 0, -0.62], [-50.35, 0.3, -0.9], [-49.88, 0.72, -1.42]], cBack); // her side, heads apart
+    const cBack = span(Math.round(Math.min(1, Math.max(0, (tSec - 51.25) / 0.8)) * 100), 0, 100);
+    const cPos = pathAt([[-49.7, 0, -0.7], [-50.05, 0, -0.62], [-50.35, 0.3, -0.9], [-49.88, 0.72, -1.42], [-49.5, 0.72, -1.3]], cBack); // in, then aside
     cPos.y += walkBob(f, 7) * (cBack > 0 && cBack < 1 ? 1 : 0);
-    W.conductor.group.visible = true; W.conductor.group.position.copy(cPos); W.conductor.setFace("grin");
+    W.conductor.group.visible = tSec < 52.05; W.conductor.group.position.copy(cPos); W.conductor.setFace("grin"); // gone before door closes
     W.conductor.update(cam, cBack < 1 ? walkPose(f, 7)
       : { blink: blinkAt(f, 7), armR: [2.6 + Math.sin(f * 0.3 + 1) * 0.2, 0], armL: [-0.3, 0] }); // inside, waving
   }
@@ -719,10 +722,12 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
       ? { blink: blinkAt(f, 3), armR: [2.6 + Math.sin(f * 0.45) * 0.3, 0], armL: [-1.05, 0],
           talk: 0.6 + Math.sin(f * 0.55) * 0.4, lean: 0.12, headTilt: 0.1 } // THANK YOU: wave, mouth moving, small bow
       : { blink: blinkAt(f, 3), armR: [0.95, 0], armL: [-1.05, 0] }); // holding flower+ticket, watching door close
-    // Conductor STAYS IN: visible in the lit doorway, waving back, until the
-    // closing panels cover her (she never steps onto the platform).
-    W.conductor.group.visible = doorAmt > 0.35 && tSec < 56.5;
-    W.conductor.group.position.set(4.95, 0.72, 3.15); W.conductor.setFace("grin");
+    // Conductor STAYS IN: waving in the lit doorway, then steps aside behind
+    // the panel and disappears completely BEFORE the door starts closing —
+    // no head through the closed door window (she never steps out).
+    const cAside = span(Math.round(Math.min(1, Math.max(0, (tSec - 55.85) / 0.25)) * 100), 0, 100);
+    W.conductor.group.visible = doorAmt > 0.35 && tSec < 56.1;
+    W.conductor.group.position.set(4.95 + cAside * 0.55, 0.72, 3.15 + cAside * 0.07); W.conductor.setFace("grin");
     W.conductor.update(cam, { blink: blinkAt(f, 7), armR: [2.6 + Math.sin(f * 0.35) * 0.25, 0], armL: [-0.3, 0],
       talk: thanks ? 0.5 + Math.sin(f * 0.5 + 2) * 0.4 : 0 });
     W.girl.group.position.set(1.7 + walk * 0.05, walkBob(f, 11) * (walk > 0 && walk < 1 ? 1 : 0), 0.55 + walk * 1.15);
@@ -785,6 +790,21 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
   };
   syncFlower(W.flower, W.milo);
   syncFlower(W.girlFlower, W.girl, 1); // girl holds stem in RIGHT hand (toward Milo)
+  // HEAD-HIDE GUARD (Railhie, all boardings): once both are inside and the
+  // door starts closing, neither head/body may appear in the doorway or
+  // through the closed door window — station boarding + climb, Moon walk-back
+  // + descent/landing, and the conductor after the final thank-you. (Interior
+  // tea shots 34.1-40.3 and both-out-on-Moon 42.6-50.35 are outside these
+  // windows and unaffected.)
+  if ((tSec >= 24.5 && tSec < 34.1) || (tSec >= 52.15 && tSec < 54.65)) {
+    W.milo.group.visible = false;
+    W.conductor.group.visible = false;
+    W.flower.visible = false;
+    W.heroFlower.visible = false;
+    W.ticket.visible = false;
+  }
+  if (tSec >= 52.05 && tSec < 54.65) W.flower.visible = false; // flower goes inside with Milo
+  if (tSec >= 56.1) W.conductor.group.visible = false; // inside, door closed
   const origin = tp.clone().add(new THREE.Vector3(-3.1, 4.25, 0).applyQuaternion(pose.quat));
   updateSteam(W.steam, f, origin, -1);
   W.steam.forEach((s) => (s.visible = W.train.group.visible));
