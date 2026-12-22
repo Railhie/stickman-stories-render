@@ -752,10 +752,17 @@ export function buildMoon(scene: THREE.Scene) {
     halo(f, 0, 0.58, 0, 0.65, "255,240,190");
   }
   // Earth + stars
-  const earth = sph(g, 2.6, std("#2e6fd8", 0.55), -1, 7.6, -25);
+  // Earth + glowing atmosphere, big and clear in the Moon shots (Railhie:
+  // Milo looks at Earth atmosphere before picking the flower).
+  const earth = sph(g, 3.2, std("#2e6fd8", 0.55), 5.0, 8.8, -27);
   earth.castShadow = false;
-  for (let i = 0; i < 9; i++) sph(g, 0.4 + hash(i * 3) * 0.7, std("#3fae6a", 0.8), -1 + Math.cos(i * 2.2) * 1.8, 7.6 + Math.sin(i * 1.7) * 1.6, -22.7, 1, 0.75, 0.35);
-  halo(g, -1, 7.6, -24, 8, "150,190,255");
+  for (let i = 0; i < 9; i++) sph(g, 0.35 + hash(i * 3) * 0.55, std("#3fae6a", 0.8), 5.0 + Math.cos(i * 2.2) * 2.0, 8.8 + Math.sin(i * 1.7) * 1.9, -24.2, 1, 0.75, 0.35);
+  for (let i = 0; i < 7; i++) sph(g, 0.3 + hash(i * 7) * 0.45, new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: "#dfeaff", emissiveIntensity: 0.7, roughness: 0.9 }), 5.0 + Math.cos(i * 1.9 + 1) * 2.3, 8.8 + Math.sin(i * 2.3) * 2.1, -24.0, 1.6, 0.35, 0.3); // cloud swirls
+  const atmo = sph(g, 3.55, new THREE.MeshBasicMaterial({ color: "#7fc4ff", transparent: true, opacity: 0.18, depthWrite: false }) as never, 5.0, 8.8, -27);
+  atmo.castShadow = false;
+  const atmo2 = sph(g, 3.95, new THREE.MeshBasicMaterial({ color: "#a8d8ff", transparent: true, opacity: 0.1, depthWrite: false }) as never, 5.0, 8.8, -27);
+  atmo2.castShadow = false;
+  halo(g, 5.0, 8.8, -26, 11, "150,190,255");
   for (let i = 0; i < 260; i++) {
     const s = sph(g, 0.05 + hash(i) * 0.08, new THREE.MeshBasicMaterial({ color: "#ffffff" }), -40 + hash(i * 3) * 80, 5 + hash(i * 5) * 28, -44 - hash(i * 7) * 16);
     s.castShadow = s.receiveShadow = false;
@@ -822,7 +829,7 @@ export function buildClouds(scene: THREE.Scene) {
 export type SkyTrack = {
   group: THREE.Group;
   railM: THREE.MeshBasicMaterial; haloM: THREE.MeshBasicMaterial; ribbonM: THREE.MeshBasicMaterial;
-  ties: THREE.Mesh[]; sparkles: THREE.Mesh[];
+  rails: THREE.Mesh[]; ties: THREE.Mesh[]; sparkles: THREE.Mesh[];
 };
 /** Glowing light track in TRAIN-LOCAL axes: x = train length (front -x),
  *  rails at z=+-0.92 (exact wheel centres), rail TOP at y=0 (exact wheel
@@ -840,14 +847,15 @@ export function buildSkyTrack(scene: THREE.Scene): SkyTrack {
   const haloM = new THREE.MeshBasicMaterial({ color: "#ffcf6e", alphaMap: fade, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
   const ribbonM = new THREE.MeshBasicMaterial({ color: "#ffd98f", alphaMap: fade, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
   const LEN = 34, CX = 1; // x from -16 (ahead of front) to +18 (behind rear)
+  const rails: THREE.Mesh[] = [];
   for (const dz of [-0.92, 0.92]) {
     const rail = new THREE.Mesh(new THREE.BoxGeometry(LEN, 0.11, 0.14), railM);
-    rail.position.set(CX, -0.055, dz); rail.renderOrder = 3; g.add(rail);
+    rail.position.set(CX, -0.055, dz); rail.renderOrder = 3; g.add(rail); rails.push(rail);
     const halo = new THREE.Mesh(new THREE.BoxGeometry(LEN, 0.3, 0.42), haloM);
-    halo.position.set(CX, -0.08, dz); halo.renderOrder = 2; g.add(halo);
+    halo.position.set(CX, -0.08, dz); halo.renderOrder = 2; g.add(halo); rails.push(halo);
   }
   const ribbon = new THREE.Mesh(new THREE.PlaneGeometry(LEN, 1.84), ribbonM);
-  ribbon.rotation.x = -Math.PI / 2; ribbon.position.set(CX, -0.13, 0); ribbon.renderOrder = 1; g.add(ribbon);
+  ribbon.rotation.x = -Math.PI / 2; ribbon.position.set(CX, -0.13, 0); ribbon.renderOrder = 1; g.add(ribbon); rails.push(ribbon);
   const ties: THREE.Mesh[] = [];
   for (let i = 0; i < 41; i++) {
     const m = new THREE.MeshStandardMaterial({ color: "#ffe9a8", emissive: "#ffcf6e", emissiveIntensity: 0.3, transparent: true, opacity: 0, depthWrite: false });
@@ -861,15 +869,26 @@ export function buildSkyTrack(scene: THREE.Scene): SkyTrack {
     s.position.set(-16 + i * 1.3, 0.15 + hash(i * 3) * 0.35, (hash(i * 7) - 0.5) * 2.6);
     s.renderOrder = 4; g.add(s); sparkles.push(s);
   }
-  return { group: g, railM, haloM, ribbonM, ties, sparkles };
+  return { group: g, railM, haloM, ribbonM, rails, ties, sparkles };
 }
 /** amount 0..1 fades the whole track; phase = distance travelled along the
- *  track (ties/sparkles flow backward under the wheels, wrapping + end-faded). */
-export function setSkyTrack(st: SkyTrack, amount: number, phase: number) {
+ *  track (ties/sparkles flow backward under the wheels, wrapping + end-faded).
+ *  grow 0..1 (Railhie magic rail): the rail visibly EXTENDS out from the train
+ *  before it moves — dir -1 grows ahead of the front (-x, climb to the Moon),
+ *  dir +1 grows toward the station (+x, coming down). Leading edge sparkles. */
+export function setSkyTrack(st: SkyTrack, amount: number, phase: number, grow = 1, dir = -1) {
   const a = Math.max(0, Math.min(1, amount));
+  const gr = Math.max(0.02, Math.min(1, grow));
   st.group.visible = a > 0.01;
   if (!st.group.visible) return;
   st.railM.opacity = a; st.haloM.opacity = a * 0.22; st.ribbonM.opacity = a * 0.08;
+  // span -16..+18 at grow=1; anchored at the end opposite the growth direction
+  const edge = dir < 0 ? 18 - 34 * gr : -16 + 34 * gr; // leading edge x
+  st.rails.forEach((m) => { m.scale.x = gr; m.position.x = dir < 0 ? 18 - 17 * gr : -16 + 17 * gr; });
+  const grown = (x: number) => { // 0 beyond leading edge, soft 1.5m reveal band
+    const d = dir < 0 ? x - edge : edge - x;
+    const t = Math.max(0, Math.min(1, d / 1.5)); return t * t * (3 - 2 * t);
+  };
   const endFade = (x: number) => {
     const f = Math.min((x + 16) / 5, (18 - x) / 5, 1);
     const t = Math.max(0, f); return t * t * (3 - 2 * t);
@@ -877,12 +896,13 @@ export function setSkyTrack(st: SkyTrack, amount: number, phase: number) {
   const wrap = (x: number) => -16 + (((x + 16) % 34) + 34) % 34;
   st.ties.forEach((tie, i) => {
     tie.position.x = wrap(-16 + i * 0.85 + phase);
-    (tie.material as THREE.MeshStandardMaterial).opacity = a * 0.55 * endFade(tie.position.x);
+    (tie.material as THREE.MeshStandardMaterial).opacity = a * 0.55 * endFade(tie.position.x) * grown(tie.position.x);
   });
   st.sparkles.forEach((s, i) => {
     s.position.x = wrap(-16 + i * 1.3 + phase * 0.92);
+    const lead = gr < 1 ? Math.max(0, 1 - Math.abs(s.position.x - edge) / 2.2) : 0; // magic sparkle at growing tip
     (s.material as THREE.MeshBasicMaterial).opacity =
-      a * endFade(s.position.x) * (0.45 + 0.4 * Math.sin(phase * 2.2 + i * 2.4));
+      a * Math.max(endFade(s.position.x) * grown(s.position.x) * (0.45 + 0.4 * Math.sin(phase * 2.2 + i * 2.4)), lead);
   });
 }
 

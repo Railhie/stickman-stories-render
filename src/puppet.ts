@@ -299,7 +299,7 @@ export class Puppet {
     const legSwing = [p.legL ?? 0, p.legR ?? 0];
     this.legs.forEach((hip, i) => {
       hip.rotation.x = legSwing[i];
-      hip.rotation.z = (i === 0 ? -1 : 1) * 0.045 + legSwing[i] * 0.19; // small visible left/right shift, below cross threshold
+      hip.rotation.z = (i === 0 ? -1 : 1) * 0.045 + legSwing[i] * 0.09; // feet normal, no leaning/crossing (Railhie) // small visible left/right shift, below cross threshold
     });
     const talk = Math.max(0, Math.min(1, p.talk ?? 0));
     this.mouth.scale.set(1.05 - talk * 0.2, 0.18 + talk * 1.0, 0.3);

@@ -54,11 +54,20 @@ export const WALK_W = 0.26;
 export function walkBob(f: number, seed = 3) {
   return (0.5 - 0.5 * Math.cos(2 * (f * WALK_W + seed))) * 0.035;
 }
+/** Piecewise path through waypoints, eased overall (boarding/exit walks). */
+function pathAt(pts: [number, number, number][], e: number) {
+  const x = Math.max(0, Math.min(1, e)) * (pts.length - 1);
+  const k = Math.min(pts.length - 2, Math.floor(x)), u = x - k;
+  return new THREE.Vector3(
+    pts[k][0] + (pts[k + 1][0] - pts[k][0]) * u,
+    pts[k][1] + (pts[k + 1][1] - pts[k][1]) * u,
+    pts[k][2] + (pts[k + 1][2] - pts[k][2]) * u);
+}
 function walkPose(f: number, seed: number, holdArmR?: [number, number]): Pose {
   const sw = Math.sin(f * WALK_W + seed);
-  return { blink: blinkAt(f, seed), legL: sw * 0.42, legR: -sw * 0.42,
+  return { blink: blinkAt(f, seed), legL: sw * 0.34, legR: -sw * 0.34,
     armL: [-0.18 + sw * 0.2, 0], armR: holdArmR ?? [0.18 - sw * 0.2, 0],
-    lean: 0.04, headTilt: sw * 0.03 };
+    lean: 0, headTilt: sw * 0.03 }; // feet normal, upright, no leaning (Railhie)
 }
 function ticket() {
   // GOLDEN TICKET (Railhie: more lighting/glow/detail, card straight + fully
@@ -190,23 +199,23 @@ const S: Shot[] = [
   { t: 17.1, cam: [1.4, 2.05, -1.9], look: [2.75, 1.35, 2.4], push: 0.97, fov: 64, milo: // reframed: no black band at set edge (17s flaw)
      { p: [2.2, 0, 1.7], face: "shock", pose: hold }, con: { p: [3.7, 0, 1.95], face: "grin", pose: gesture }, train: [2.2, 0, 4.6], broom: true, ticket: [3.1, 1.75, 2.6] },
   { t: 19.1, cam: [1.5, 2.05, -1.9], look: [2.8, 1.35, 2.4], push: 0.97, fov: 64, milo: { p: [2.4, 0, 1.7], face: "grin", pose: hold }, con: { p: [3.7, 0, 1.95], face: "calm", pose: gesture }, train: [2.2, 0, 4.6], broom: true, ticket: "milo" },
-  { t: 21.1, cam: [2.2, 2.05, -1.9], look: [3.5, 1.35, 2.4], push: 0.97, fov: 64, milo: { p: [2.8, 0.28, 2.4], face: "calm", pose: hold }, con: { p: [4.95, 0, 1.8], face: "calm", pose: gesture }, train: [2.2, 0, 4.6], ticket: "milo" },
-  { t: 23.1, cam: [2.4, 2.1, -3.8], look: [3.9, 1.45, 2.8], push: 0.96, fov: 60, milo: { p: [4.05, 0.55, 2.95], face: "grin", pose: wave }, con: { p: [4.95, 0, 1.8], face: "grin", pose: wave }, train: [2.2, 0, 4.6], ticket: "milo" },
-  { t: 25.1, cam: [-8.2, 3.4, 11.5], look: [2.6, 2.0, 4.2], push: 0.94, milo: HIDE, train: [0.8, 0.66, 4.6] },
-  { t: 27.3, cam: [-9.5, 4.4, 13.5], look: [1.5, 1.8, 4.0], push: 0.95, milo: HIDE, train: [-2.15, 2.59, 4.45], clouds: true },
+  { t: 21.1, cam: [2.2, 2.05, -1.9], look: [3.5, 1.35, 2.4], push: 0.97, fov: 64, milo: { p: [2.8, 0.28, 2.4], face: "calm", pose: hold }, con: { p: [4.62, 0, 1.72], face: "calm", pose: gesture }, train: [2.2, 0, 4.6], ticket: "milo" },
+  { t: 23.1, cam: [2.4, 2.1, -3.8], look: [3.9, 1.45, 2.8], push: 0.96, fov: 60, milo: { p: [4.15, 0.3, 2.9], face: "grin", pose: hold }, con: { p: [4.62, 0, 1.72], face: "grin", pose: gesture }, train: [2.2, 0, 4.6], ticket: "milo" },
+  { t: 25.1, cam: [-9.2, 4.6, 13.8], look: [1.4, 1.8, 4.3], push: 0.97, fov: 52, milo: HIDE, train: [0.8, 0.66, 4.6] }, // platform side wide: magic rail growing ahead + lift visible
+  { t: 27.3, cam: [-10.2, 5.0, 14.5], look: [0.2, 2.6, 4.1], push: 0.97, fov: 52, milo: HIDE, train: [-2.15, 2.59, 4.45], clouds: true },
   { t: 29.7, cam: [-12.5, 7.6, 20], look: [-2.0, 4.6, 3.0], push: 0.96, milo: HIDE, train: [-5.07, 4.54, 4.05], clouds: true },
   { t: 32, cam: [6, 9.5, 20], look: [-3.5, 5.8, 2.0], push: 0.96, milo: HIDE, train: [-7.8, 6.56, 3.5], clouds: true },
   { t: 34.1, cam: [50.9, 2.0, 3.4], look: [52.3, 1.35, -1.0], push: 0.9, milo: { p: [51.45, -0.02, -1.62], face: "grin", pose: sit }, con: { p: [52.7, 0, -0.72], face: "calm", pose: gesture }, train: [0, -30, 0], tea: true },
   { t: 36.1, cam: [54.0, 2.0, 3.4], look: [52.3, 1.35, -1.0], push: 0.9, milo: { p: [51.45, -0.02, -1.62], face: "calm", pose: sit }, con: { p: [52.7, 0, -0.72], face: "grin", pose: gesture }, train: [0, -30, 0], tea: true },
   { t: 38.1, cam: [50.7, 1.85, 3.1], look: [51.55, 1.45, -1.8], push: 0.88, milo: { p: [51.7, -0.02, -1.62], face: "grin", pose: { ...sit, headTilt: 0.12 } }, young: { p: [51.2, 0.5, -2.4], face: "grin", pose: wave }, train: [0, -30, 0], tea: true },
-  { t: 40.3, cam: [-55.4, 2.6, 7.8], look: [-51.2, 1.4, -0.4], push: 0.93, milo: { p: [-51.2, 0, 0.4], face: "shock", pose: armsUp }, con: { p: [-49.6, 0, -0.6], face: "calm", pose: gesture }, train: [-45.5, 0, -7.5], trainRy: 0.5 },
-  { t: 42.5, cam: [-54.6, 2.0, 6.4], look: [-51.8, 1.4, 0.2], push: 0.85, milo: { p: [-51.8, 0.55, 0.2], face: "grin", pose: armsUp }, con: { p: [-49.9, 0, -0.8], face: "grin", pose: gesture }, train: [-45.5, 0, -7.5], trainRy: 0.5 },
-  { t: 44.5, cam: [-54.4, 1.9, 5.6], look: [-51.9, 1.4, 0.2], push: 0.9, milo: { p: [-51.9, 0.35, 0.2], face: "grin", pose: armsUp }, train: [-45.5, 0, -7.5], trainRy: 0.5 },
-  { t: 46.6, cam: [-54.2, 2.1, 6.2], look: [-51.6, 1.1, -0.2], push: 0.9, milo: { p: [-51.4, 0, -0.2], face: "calm", pose: hold }, con: { p: [-49.4, 0, -2.2], face: "calm", pose: wave }, train: [-45.5, 0, -7.5], trainRy: 0.5, flower: true },
-  { t: 48.7, cam: [-54.2, 1.8, 5.2], look: [-51.9, 1.35, 0.1], push: 0.88, milo: { p: [-51.9, 0, 0.1], face: "grin", pose: { armL: [-1.05, 0], armR: [0.4, 0], headTilt: 0.1 } }, train: [-45.5, 0, -7.5], trainRy: 0.5, flower: true },
-  { t: 50.6, cam: [-55.2, 2.7, 8.2], look: [-51.8, 1.2, -0.6], push: 0.94, milo: { p: [-51.8, 0, -0.4], face: "grin", pose: wave }, con: { p: [-49.8, 0, -1.4], face: "calm", pose: wave }, train: [-45.5, 0, -7.5], trainRy: 0.5, flower: true },
-  { t: 52.5, cam: [-3.8, 2.9, -4.4], look: [2.5, 2.2, 4.2], push: 0.94, milo: HIDE, girl: { p: [0.6, 0, 0.8], face: "shock", pose: hold }, train: [2.2, 0, 4.6], dawn: 0.65 },
-  { t: 54.6, cam: [-1.9, 2.15, -3.1], look: [2.6, 1.3, 2.0], push: 0.86, milo: { p: [1.9, 0, 1.75], face: "grin", pose: hold }, girl: { p: [3.05, 0, 1.5], face: "shock", pose: hold }, train: [2.2, 0, 4.6], ticket: "girl", flower: true, pot: true, dawn: 1 },
+  { t: 40.3, cam: [-55.4, 2.6, 7.8], look: [-51.2, 1.4, -0.4], push: 0.93, milo: { p: [-51.6, 0, 0.25], face: "shock", pose: armsUp }, con: { p: [-49.7, 0, -0.7], face: "calm", pose: gesture }, train: [-47.78, 0, -1.83], trainRy: 2.64 },
+  { t: 42.5, cam: [-56.2, 2.7, 9.2], look: [-51.4, 2.3, -1.2], push: 0.94, fov: 54, milo: { p: [-51.6, 0, 0.25], face: "grin", pose: armsUp }, con: { p: [-49.7, 0, -0.7], face: "grin", pose: gesture }, train: [-47.78, 0, -1.83], trainRy: 2.64 },
+  { t: 44.5, cam: [-54.8, 2.1, 6.6], look: [-51.7, 1.5, 0.0], push: 0.92, fov: 50, milo: { p: [-51.6, 0, 0.25], face: "grin", pose: armsUp }, con: { p: [-49.7, 0, -0.7], face: "grin", pose: gesture }, train: [-47.78, 0, -1.83], trainRy: 2.64 },
+  { t: 46.6, cam: [-54.2, 2.1, 6.2], look: [-51.6, 1.1, -0.2], push: 0.9, milo: { p: [-51.6, 0, 0.25], face: "calm", pose: hold }, con: { p: [-49.7, 0, -0.7], face: "calm", pose: wave }, train: [-47.78, 0, -1.83], trainRy: 2.64, flower: true },
+  { t: 48.7, cam: [-55.6, 2.2, 7.6], look: [-51.2, 1.4, -0.2], push: 0.94, fov: 50, milo: { p: [-51.6, 0, 0.25], face: "grin", pose: { armL: [-1.05, 0], armR: [0.4, 0], headTilt: 0.1 } }, con: { p: [-49.7, 0, -0.7], face: "grin", pose: gesture }, train: [-47.78, 0, -1.83], trainRy: 2.64, flower: true },
+  { t: 50.6, cam: [-55.2, 2.7, 8.2], look: [-51.8, 1.2, -0.6], push: 0.94, milo: { p: [-51.6, 0, 0.25], face: "grin", pose: wave }, con: { p: [-49.7, 0, -0.7], face: "calm", pose: wave }, train: [-47.78, 0, -1.83], trainRy: 2.64, flower: true },
+  { t: 52.5, cam: [-3.8, 2.9, -4.4], look: [2.0, 2.6, 4.2], push: 0.97, fov: 52, milo: HIDE, girl: { p: [0.6, 0, 0.8], face: "shock", pose: hold }, train: [2.2, 0, 4.6], dawn: 0.65 },
+  { t: 54.6, cam: [-3.2, 2.5, -3.9], look: [3.1, 1.4, 2.4], push: 0.9, fov: 52, milo: { p: [1.9, 0, 1.75], face: "grin", pose: hold }, girl: { p: [3.05, 0, 1.5], face: "shock", pose: hold }, train: [2.2, 0, 4.6], ticket: "girl", flower: true, pot: true, dawn: 1 },
   { t: 56.6, cam: [-3.9, 2.9, -4.3], look: [2.3, 1.4, 2.2], push: 0.94, milo: { p: [1.75, 0, 1.25], face: "grin", pose: wave }, girl: { p: [0.35, 0, 0.35], face: "grin", pose: wave }, train: [2.2, 0, 4.6], ticket: "girl", pot: true, dawn: 1 },
 ];
 
@@ -253,9 +262,12 @@ function place(pup: Puppet, a: Actor | undefined, cam: THREE.Camera, f: number, 
   pup.update(cam, pose);
 }
 
-/** Smooth sliding-door timeline: opens as conductor is revealed (15.3-16.7s),
- *  closes after Milo steps inside (24.2-25.0s), reopens at dawn only AFTER
- *  landing on the original station rail (54.65-55.15s; descent ends 54.6s). */
+/** Smooth sliding-door timeline (Railhie boarding fix): opens at the station
+ *  (13.2-14.4s), stays open while Milo enters AND the conductor enters after
+ *  him, closes only once both are inside (24.55-25.05s) BEFORE the train
+ *  lifts. On the Moon it opens again (40.35-40.9s), Milo walks out, the
+ *  conductor walks out after him, then it closes (42.6-43.1s). At dawn it
+ *  reopens only AFTER landing on the station rail (54.65-55.15s). */
 export function doorAmountAt(t: number) {
   const ease = (a: number, b: number) => {
     const x = Math.max(0, Math.min(1, (t - a) / (b - a)));
@@ -263,11 +275,21 @@ export function doorAmountAt(t: number) {
   };
   if (t < 13.2) return 0;
   if (t < 14.4) return ease(13.2, 14.4); // opens as train stops; conductor steps onto platform
-  if (t < 24.2) return 1;
-  if (t < 25.0) return 1 - ease(24.2, 25.0);
+  if (t < 24.55) return 1;
+  if (t < 25.05) return 1 - ease(24.55, 25.05); // both inside, THEN door closes
+  if (t < 40.35) return 0;
+  if (t < 40.9) return ease(40.35, 40.9); // Moon arrival: door opens
+  if (t < 42.6) return 1;
+  if (t < 43.1) return 1 - ease(42.6, 43.1); // both out on the Moon, door closes
+  if (t < 50.35) return 0;
+  if (t < 50.9) return ease(50.35, 50.9); // conductor says lets go, door auto-opens for walk back
+  if (t < 52.2) return 1;
+  if (t < 52.5) return 1 - ease(52.2, 52.5); // both back inside, door closes, train returns
   if (t < 54.65) return 0;
   if (t < 55.15) return ease(54.65, 55.15); // opens smoothly AFTER landing on station rail
-  return 1;
+  if (t < 56.1) return 1; // Milo out, conductor stays in, thank-you
+  if (t < 56.5) return 1 - ease(56.1, 56.5); // door closes, THEN Milo gives the girl the flower
+  return 0;
 }
 
 
@@ -308,7 +330,9 @@ function exprAt(i: number, local: number, who: "milo" | "con" | "girl"): Face | 
  *  underground; the light track copies pos+quat, keeping every wheel on its
  *  rail (rails z=+-0.92, top y=0 in train-local axes). */
 const CLIMB: { t: number; c: [number, number, number]; pitch: number }[] = [
-  { t: 25.1, c: [4.2, 0.9, 4.6], pitch: 4 },
+  { t: 25.1, c: [5.6, 0, 4.6], pitch: 0 }, // at rest, door just closed (both inside)
+  { t: 26.0, c: [5.6, 0, 4.6], pitch: 0 }, // MAGIC RAIL grows out ahead first (Railhie), train still
+  { t: 26.8, c: [4.4, 0.55, 4.58], pitch: 4 }, // only then it lifts onto the magic rail
   { t: 27.3, c: [1.2, 2.0, 4.45], pitch: 10 },
   { t: 29.7, c: [-1.8, 3.6, 4.05], pitch: 16 },
   { t: 32.0, c: [-4.6, 5.4, 3.5], pitch: 20 },
@@ -320,10 +344,10 @@ export function trainPoseAt(f: number) {
   const quatOf = (yaw: number, pitchDeg: number) =>
     new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw)
       .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -(pitchDeg * Math.PI) / 180));
-  const fromCentre = (c: THREE.Vector3, yaw: number, pitch: number, trackAmt: number, phase: number) => {
+  const fromCentre = (c: THREE.Vector3, yaw: number, pitch: number, trackAmt: number, phase: number, trackGrow = 1, trackDir = -1) => {
     const quat = quatOf(yaw, pitch);
     const pos = c.clone().sub(new THREE.Vector3(3.4, 0, 0).applyQuaternion(quat));
-    return { pos, quat, centre: c, pitch, yaw, trackAmt, phase, visible: true };
+    return { pos, quat, centre: c, pitch, yaw, trackAmt, phase, trackGrow, trackDir, visible: true };
   };
   if (i >= 12 && i <= 15) { // continuous climb on the light track
     let k = 0; while (k < CLIMB.length - 2 && CLIMB[k + 1].t <= t) k++;
@@ -332,17 +356,28 @@ export function trainPoseAt(f: number) {
     const c = new THREE.Vector3(...a.c).lerp(new THREE.Vector3(...b.c), e);
     const pitch = a.pitch + (b.pitch - a.pitch) * e;
     const yaw = -0.04 - 0.16 * ((k + e) / (CLIMB.length - 1));
-    const trackAmt = i === 12 ? 0.85 + 0.15 * Math.min(1, local / 0.35) : 1;
-    return fromCentre(c, yaw, pitch, trackAmt, 2 + (t - 25.1) * 2.4);
+    // MAGIC RAIL (Railhie): after door closes, rail automatically appears and
+    // grows out ahead of the train (25.1-26.0s, train still), THEN train goes
+    // up Earth -> Moon riding it. Full rail for the rest of the climb.
+    const grow = t < 26.0 ? span(Math.round(((t - 25.1) / 0.9) * 100), 0, 100) : 1;
+    return fromCentre(c, yaw, pitch, 1, 2 + Math.max(0, t - 26.0) * 2.4, grow, -1);
   }
-  if (i === 25) { // dawn return: glides DOWN the same light track into the station
-    const e = span(Math.round(local * 100), 0, 100);
-    const c = new THREE.Vector3(-0.5, 2.4, 4.6).lerp(new THREE.Vector3(5.6, 0, 4.6), e);
-    const trackAmt = local < 0.72 ? 1 : 1 - (local - 0.72) / 0.28; // fades as wheels meet station rails
-    return fromCentre(c, 0, 14 * (1 - e), trackAmt, 30 - (t - 52.5) * 2.2);
+  if (i === 25) { // dawn return: MAGIC RAIL comes down first, then train rides it down
+    // 52.5-52.9s train holds high while the magic rail grows down toward the
+    // station (dir +1); then it glides DOWN the rail and lands on station rail.
+    const grow = span(Math.round((local / 0.19) * 100), 0, 100);
+    const dl = Math.max(0, Math.min(1, (local - 0.19) / 0.81));
+    const e = span(Math.round(dl * 100), 0, 100);
+    const c = new THREE.Vector3(-3.6, 4.4, 4.6).lerp(new THREE.Vector3(5.6, 0, 4.6), e);
+    const trackAmt = local < 0.92 ? 1 : 1 - (local - 0.92) / 0.08; // rail fades only after landing
+    return fromCentre(c, 0, 16 * (1 - e), trackAmt, 30 - Math.max(0, t - 52.9) * 2.2, grow, 1);
   }
   const next = S[i + 1];
   const tp = new THREE.Vector3(...shot.train);
+  if (i === 11) { // boarding: train waits, door closes, only then (shot 12) it lifts
+    const quat = quatOf(0, 0);
+    return { pos: tp, quat, centre: tp.clone().add(new THREE.Vector3(3.4, 0, 0)), pitch: 0, yaw: 0, trackAmt: 0, phase: 0, trackGrow: 1, trackDir: -1, visible: true };
+  }
   if (next && local > 0.55) {
     const e = span(Math.round(((local - 0.55) / 0.45) * 100), 0, 100);
     if (Math.abs(next.train[0] - shot.train[0]) < 26 && next.train[1] > -5) tp.lerp(new THREE.Vector3(...next.train), e);
@@ -350,9 +385,7 @@ export function trainPoseAt(f: number) {
   const yaw = shot.trainRy ?? 0;
   const quat = quatOf(yaw, 0);
   const centre = tp.clone().add(new THREE.Vector3(3.4, 0, 0).applyQuaternion(quat));
-  // light track materialises under the wheels as the train departs (shot 11)
-  const trackAmt = i === 11 && local > 0.55 ? ((local - 0.55) / 0.45) * 0.85 : 0;
-  return { pos: tp, quat, centre, pitch: 0, yaw, trackAmt, phase: i === 11 ? (local - 0.55) * 2 : 0, visible: shot.train[1] > -5 };
+  return { pos: tp, quat, centre, pitch: 0, yaw, trackAmt: 0, phase: 0, trackGrow: 1, trackDir: -1, visible: shot.train[1] > -5 };
 }
 
 export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DEFAULT_PROPS) {
@@ -375,7 +408,7 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
   // wheels, aligned in position AND angle through climb and return.
   W.skyTrack.group.position.copy(tp);
   W.skyTrack.group.quaternion.copy(pose.quat);
-  setSkyTrack(W.skyTrack, pose.visible ? pose.trackAmt : 0, pose.phase);
+  setSkyTrack(W.skyTrack, pose.visible ? pose.trackAmt : 0, pose.phase, pose.trackGrow, pose.trackDir);
   W.clouds.visible = true; // detailed clouds/stars sky in every shot, never empty
   W.clouds.position.x = -((tSec * 0.45) % 3.2); // parallax drift past the train
   W.clouds.position.y = Math.sin(tSec * 0.35) * 0.18;
@@ -385,7 +418,7 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
   const night = new THREE.Color(shot.t >= 40 && shot.t < 50 ? "#0d1838" : "#16264d");
   W.scene.background = night.lerp(new THREE.Color("#8a6480"), dawnAmt);
   (W.scene.fog as THREE.Fog).color.copy(new THREE.Color("#2a3a66").lerp(new THREE.Color("#a8838f"), dawnAmt));
-  place(W.milo, shot.milo, cam, f, 3, i === 20 || i === 21 ? 0.16 : 0, exprAt(i, local, "milo"));
+  place(W.milo, shot.milo, cam, f, 3, 0, exprAt(i, local, "milo"));
   // --- Sweeping (shots 0-4): broom head swings across the platform floor in front
   // of Milo, body sways with the stroke, both arms grip the handle, dust puffs
   // kick up at the bristles on each pass. ~1 stroke per 0.75 s.
@@ -443,11 +476,72 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
     const e = span(Math.round(local * 100), 0, 100);
     W.milo.group.position.set(2.8 + e * 1.35, walkBob(f, 3) + e * 0.3, 2.4 + e * 0.5);
     W.milo.update(cam, walkPose(f, 3, [0.95, 0])); // right arm straight, ticket held out
+    // conductor walks from beside Milo to wait OUTSIDE by the door (no teleport)
+    const cPos = pathAt([[3.7, 0, 1.95], [4.25, 0, 1.8], [4.62, 0, 1.72]], e);
+    cPos.y += walkBob(f, 7) * (e > 0 && e < 1 ? 1 : 0);
+    W.conductor.group.visible = true; W.conductor.group.position.copy(cPos); W.conductor.setFace("grin");
+    W.conductor.update(cam, e < 1 ? walkPose(f, 7) : { blink: blinkAt(f, 7), armR: [1.15, 0], armL: [-0.35, 0] });
   }
-  if (i === 11 && W.milo.group.visible) {
-    const e = span(Math.round(Math.min(1, local / 0.62) * 100), 0, 100);
-    W.milo.group.position.set(4.05 + e * 0.1, 0.55 + e * 0.17 + walkBob(f, 3), 2.95 + e * 0.18);
-    W.milo.update(cam, e < 1 ? walkPose(f, 3, [0.95, 0]) : { blink: blinkAt(f, 3), armR: [2.75, 0], armL: [-0.25, 0] });
+  if (i === 11) {
+    // BOARDING (Railhie): conductor waits OUTSIDE on the platform, Milo walks
+    // up the steps and IN through the lit doorway first, steps aside inside,
+    // then the conductor walks in after him; door closes (24.55-25.05s) with
+    // both inside, and only then does the train lift (shot 12).
+    const mIn = span(Math.round(Math.min(1, Math.max(0, (tSec - 23.1) / 0.75)) * 100), 0, 100);
+    const mSide = span(Math.round(Math.min(1, Math.max(0, (tSec - 23.9) / 0.45)) * 100), 0, 100);
+    const mPos = pathAt([[4.15, 0.3, 2.9], [4.3, 0.72, 3.16], [4.08, 0.72, 3.18]], mIn < 1 ? mIn * 0.5 : 0.5 + mSide * 0.5);
+    mPos.y += walkBob(f, 3) * (mIn > 0 && mIn < 1 ? 1 : 0);
+    W.milo.group.visible = true; W.milo.group.position.copy(mPos); W.milo.setFace("grin");
+    W.milo.update(cam, mIn < 1 ? walkPose(f, 3, [0.95, 0])
+      : { blink: blinkAt(f, 3), armR: [2.6 + Math.sin(f * 0.3) * 0.2, 0], armL: [-0.25, 0] }); // inside, waving
+    const cIn = span(Math.round(Math.min(1, Math.max(0, (tSec - 23.75) / 0.8)) * 100), 0, 100);
+    const cPos = pathAt([[4.62, 0, 1.72], [4.55, 0, 2.45], [4.45, 0.3, 2.9], [4.34, 0.72, 3.15]], cIn);
+    cPos.y += walkBob(f, 7) * (cIn > 0 && cIn < 1 ? 1 : 0);
+    W.conductor.group.visible = true; W.conductor.group.position.copy(cPos); W.conductor.setFace("grin");
+    W.conductor.update(cam, cIn <= 0
+      ? { blink: blinkAt(f, 7), armR: [1.15, 0], armL: [-0.35, 0], talk: 0.5 + Math.sin(f * 0.55) * 0.4 } // outside: "after you"
+      : cIn < 1 ? walkPose(f, 7)
+      : { blink: blinkAt(f, 7), armR: [2.6 + Math.sin(f * 0.3 + 1) * 0.2, 0], armL: [-0.3, 0] }); // inside, waving
+  }
+  if (i === 19) {
+    // MOON ARRIVAL (Railhie): train landed, door opens (40.35-40.9s), Milo
+    // walks OUT onto the Moon first, then the conductor walks out after him;
+    // door closes behind them (42.6-43.1s, shot 20). Nobody is visible in
+    // the doorway before it opens. Door centre ~[-50.3, -1.6], steps toward
+    // camera; Milo ends at his shot-19 spot, conductor at hers.
+    const mOut = span(Math.round(Math.min(1, Math.max(0, (tSec - 40.65) / 0.9)) * 100), 0, 100);
+    const mPos = pathAt([[-50.28, 0.72, -1.64], [-50.66, 0.3, -0.94], [-51.3, 0, -0.05], [-51.6, 0, 0.25]], mOut);
+    mPos.y += walkBob(f, 3) * (mOut > 0 && mOut < 1 ? 1 : 0);
+    W.milo.group.visible = doorAmt > 0.35; W.milo.group.position.copy(mPos);
+    W.milo.setFace(mOut < 0.55 ? "shock" : "grin"); // wonder -> joy stepping onto the Moon
+    W.milo.update(cam, mOut < 1 ? walkPose(f, 3)
+      : { blink: blinkAt(f, 3), armR: [2.6, 0], armL: [-2.6, 0] }); // arms up: we made it
+    const cOut = span(Math.round(Math.min(1, Math.max(0, (tSec - 41.45) / 0.9)) * 100), 0, 100);
+    const cPos = pathAt([[-50.28, 0.72, -1.64], [-50.66, 0.3, -0.94], [-50.15, 0, -0.6], [-49.7, 0, -0.7]], cOut);
+    cPos.y += walkBob(f, 7) * (cOut > 0 && cOut < 1 ? 1 : 0);
+    W.conductor.group.visible = tSec >= 41.35; // appears in doorway only as she steps out
+    W.conductor.group.position.copy(cPos); W.conductor.setFace("grin");
+    W.conductor.update(cam, cOut < 1 ? walkPose(f, 7)
+      : { blink: blinkAt(f, 7), armR: [1.15, 0], armL: [-0.35, 0] }); // out, gesturing at the Moon
+  }
+  if (i === 24) {
+    // WALK BACK (Railhie): Milo walks back to the train FIRST holding the
+    // flower, conductor follows behind him; door opens as they approach,
+    // both go in (Milo steps aside inside), door closes 52.2-52.5s.
+    const mBack = span(Math.round(Math.min(1, Math.max(0, (tSec - 50.6) / 1.15)) * 100), 0, 100);
+    const mSide = span(Math.round(Math.min(1, Math.max(0, (tSec - 51.8) / 0.35)) * 100), 0, 100);
+    const mPos = pathAt([[-51.6, 0, 0.25], [-51.0, 0, -0.5], [-50.66, 0.3, -0.94], [-50.28, 0.72, -1.64], [-50.55, 0.72, -1.66]],
+      mBack < 1 ? mBack * 0.75 : 0.75 + mSide * 0.25);
+    mPos.y += walkBob(f, 3) * (mBack > 0 && mBack < 1 ? 1 : 0);
+    W.milo.group.visible = true; W.milo.group.position.copy(mPos); W.milo.setFace("grin");
+    W.milo.update(cam, mBack < 1 ? { ...walkPose(f, 3), armL: [-1.05, 0] } // flower held up in left hand
+      : { blink: blinkAt(f, 3), armL: [-1.05, 0], armR: [2.6 + Math.sin(f * 0.3) * 0.2, 0] }); // inside, waving
+    const cBack = span(Math.round(Math.min(1, Math.max(0, (tSec - 51.05) / 1.1)) * 100), 0, 100);
+    const cPos = pathAt([[-49.7, 0, -0.7], [-50.15, 0, -0.6], [-50.66, 0.3, -0.94], [-50.22, 0.72, -1.62]], cBack);
+    cPos.y += walkBob(f, 7) * (cBack > 0 && cBack < 1 ? 1 : 0);
+    W.conductor.group.visible = true; W.conductor.group.position.copy(cPos); W.conductor.setFace("grin");
+    W.conductor.update(cam, cBack < 1 ? walkPose(f, 7)
+      : { blink: blinkAt(f, 7), armR: [2.6 + Math.sin(f * 0.3 + 1) * 0.2, 0], armL: [-0.3, 0] }); // inside, waving
   }
   place(W.girl, shot.girl, cam, f, 11, 0, exprAt(i, local, "girl"));
   place(W.young, shot.young, cam, f, 13, 0.03);
@@ -462,10 +556,43 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
   // at his feet until the pick, then the hand flower takes over.
   W.heroFlower.visible = false;
   W.sparkles.forEach((s) => (s.visible = false));
-  if (i === 21 && W.milo.group.visible) { // two clear bounces, arms up
-    const b = Math.abs(Math.sin(local * Math.PI * 2));
-    W.milo.group.position.y = shot.milo.p[1] + b * 0.34;
-    W.milo.update(cam, { blink: blinkAt(f, 3), armR: [2.6, 0], armL: [-2.6, 0], sy: 1 - (1 - b) * 0.06 });
+  if ((i === 20 || i === 21) && W.milo.group.visible) {
+    // Hero flower waiting at his feet, same spot for gaze/jumps/pick.
+    const yaw0 = W.milo.group.rotation.y;
+    W.heroFlower.visible = true;
+    W.heroFlower.position.set(shot.milo.p[0] - 0.48 * Math.cos(yaw0), 0.52, shot.milo.p[2] + 0.48 * Math.sin(yaw0));
+    W.heroFlower.rotation.set(0, yaw0, 0);
+    if (i === 20) {
+      // BEFORE picking (Railhie): Milo stops, feet planted flat/upright, looks
+      // up at Earth + its glowing atmosphere, straight arm pointing up at it.
+      const lift = span(Math.round(Math.min(1, local / 0.35) * 100), 0, 100);
+      W.milo.group.position.set(shot.milo.p[0], 0, shot.milo.p[2]);
+      W.milo.setFace(local < 0.45 ? "shock" : "grin");
+      W.milo.update(cam, { blink: blinkAt(f, 3), legL: 0.05, legR: -0.05,
+        armR: [0.3 + lift * 1.95, 0], armL: [-0.3, 0], lean: -0.1 * lift,
+        headTilt: -0.12 * lift, gaze: 0.9 });
+      // conductor looks up at Earth too, straight gesture arm
+      W.conductor.group.visible = true; W.conductor.setFace("grin");
+      W.conductor.update(cam, { blink: blinkAt(f, 7), legL: 0.04, legR: -0.04,
+        armR: [0.4 + lift * 1.9, 0], armL: [-0.3, 0], lean: -0.08 * lift, headTilt: -0.1 * lift });
+    } else {
+      // Jumps a few times (3) IN PLACE - same spot, feet straight under him,
+      // lands exactly where he started, then picks the flower (shot 22).
+      const b = Math.abs(Math.sin(local * Math.PI * 3));
+      W.milo.group.position.set(shot.milo.p[0], b * 0.36, shot.milo.p[2]);
+      W.milo.setFace("grin");
+      W.milo.update(cam, { blink: blinkAt(f, 3), legL: 0.08 * b, legR: -0.08 * b,
+        armR: [2.25, 0], armL: [-2.25, 0], lean: 0, sy: 1 - (1 - b) * 0.05 });
+    }
+  }
+  if (i === 23 && W.conductor.group.visible) {
+    // Conductor says "lets go" (Railhie): talking mouth, straight beckoning
+    // arm toward the train door, then door auto-opens (50.35s) for walk back.
+    const beck = Math.sin(f * 0.35) * 0.22;
+    W.conductor.setFace("grin");
+    W.conductor.update(cam, { blink: blinkAt(f, 7), legL: 0.04, legR: -0.04, lean: 0,
+      armR: [1.35 + beck, 0], armL: [-0.35, 0], headTilt: 0.08,
+      talk: 0.65 + Math.sin(f * 0.6) * 0.35 });
   }
   if ((i === 22 || i === 23) && W.milo.group.visible) {
     const mp = shot.milo.p;
@@ -488,11 +615,11 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
       W.milo.group.position.y = mp[1] - bend * 0.30;
       W.milo.update(cam, { blink: blinkAt(f, 3),
         armL: ikArm(SH, handT, -1), armR: [0.4, 0],
-        lean: bend * 0.32, headTilt: bend * 0.16, sy: 1 - bend * 0.05,
+        lean: bend * 0.17, headTilt: bend * 0.12, sy: 1 - bend * 0.05,
       });
       // hero flower grip point = hand target (ground grip until lift, then in hand)
       const grip: [number, number] = lift > 0 ? handT : gripGround;
-      const yaw = W.milo.group.rotation.y, lean = bend * 0.32;
+      const yaw = W.milo.group.rotation.y, lean = bend * 0.17;
       const ly = grip[1] * (1 - bend * 0.05) * Math.cos(lean) - 0.1 * Math.sin(lean);
       const lz = grip[1] * Math.sin(lean) + 0.1 * Math.cos(lean);
       W.flower.visible = lift >= 1;
@@ -519,7 +646,7 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
   if (W.backpack.visible) { const gp = W.girl.group.position; W.backpack.position.set(gp.x + 0.36, gp.y + 0.72, gp.z - 0.08); W.backpack.scale.setScalar(0.85); W.backpack.rotation.y = W.girl.group.rotation.y; }
   W.tea.visible = !!shot.tea;
   if (shot.tea) { W.tea.position.set(52.02, 0.9, -0.72); W.tea.scale.setScalar(0.7); }
-  if (!shot.ticket) W.ticket.visible = false;
+  if (!shot.ticket || (i === 11 && tSec >= 23.85)) W.ticket.visible = false; // ticket goes inside with Milo
   else {
     W.ticket.visible = true;
     if (shot.ticket === "milo") W.ticket.position.set(shot.milo.p[0] + 0.52, shot.milo.p[1] + 1.12 + Math.sin(f * 0.1) * 0.02, shot.milo.p[2] + 0.32);
@@ -550,10 +677,11 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
       W.ticket.rotation.set(0, Math.atan2(cam.position.x - 3.15, cam.position.z - 1.8), 0);
     }
   }
-  if ((i === 9 || i === 10 || i === 11) && W.milo.group.visible && shot.ticket === "milo") {
+  if ((i === 9 || i === 10 || (i === 11 && tSec < 23.85)) && W.milo.group.visible && shot.ticket === "milo") {
     W.ticket.visible = true; // gripped in Milo's raised right hand, fully visible
     if (i === 9) W.milo.update(cam, { blink: blinkAt(f, 3), armR: straightArm([0.164, 1.068], [0.62, 1.3]), armL: [-0.3, 0] });
     W.ticket.position.set(W.milo.group.position.x + 0.58, W.milo.group.position.y + 1.32, W.milo.group.position.z - 0.38);
+    if (i === 11 && tSec >= 23.85) W.ticket.visible = false;
     W.ticket.rotation.set(0, Math.atan2(cam.position.x - W.ticket.position.x, cam.position.z - W.ticket.position.z), 0);
   }
   // --- Descent (shot 25): Milo + conductor ride INSIDE the train UNSEEN.
@@ -571,70 +699,78 @@ export function direct(f: number, W: World, cam: THREE.Camera, p: ShotProps = DE
     W.sills.forEach((m) => (m.visible = false));
     if (W.girl.group.visible) { W.girl.setFace(local < 0.6 ? "shock" : "grin"); W.girl.update(cam, { blink: blinkAt(f, 11), armR: [2.6 + Math.sin(f * 0.3) * 0.25, 0], armL: [-0.3, 0] }); }
   }
-  // --- Ending (shots 26-27): door opens, Milo walks OUT onto platform, girl
-  // walks TOWARD him, he gives flower (by stem) + ticket, she receives/holds.
+  // --- Ending (shots 26-27, Railhie full sequence): train landed, door
+  // opens, Milo walks OUT holding the flower, conductor STAYS IN the doorway
+  // waving, Milo turns back and says thank you (wave + talking mouth + bow),
+  // door closes with her inside, THEN Milo gives the girl the flower+ticket.
   W.girlFlower.visible = false;
-  if (i === 26 && W.girl.group.visible && W.milo.group.visible) {
+  if (i === 26 && W.girl.group.visible) {
     W.milo.group.scale.setScalar(1); W.conductor.group.scale.setScalar(1); W.sills.forEach((m) => (m.visible = false));
-    // Milo only emerges once the door is well open (landed 54.6s, door
-    // 54.65-55.15s); exit starts local 0.20 = 55.0s, door ~85% open.
-    const emerged = doorAmt > 0.4;
-    const exit = span(Math.round(Math.min(1, Math.max(0, (local - 0.2) / 0.34)) * 100), 0, 100);
-    const walk = span(Math.round(Math.min(1, Math.max(0, (local - 0.24) / 0.4)) * 100), 0, 100);
-    const give = local < 0.58 ? 0 : span(Math.round(Math.min(1, (local - 0.58) / 0.34) * 100), 0, 100);
-    // Milo: doorway -> steps -> platform meet point, walking bob + leg swing arms
-    const mFrom = new THREE.Vector3(4.3, 0.62, 3.02), mMid = new THREE.Vector3(4.3, 0.3, 2.5), mTo = new THREE.Vector3(3.35, 0, 1.95);
-    const mPos = exit < 0.4 ? mFrom.clone().lerp(mMid, exit / 0.4) : mMid.clone().lerp(mTo, (exit - 0.4) / 0.6);
+    const emerged = tSec >= 54.95; // Milo appears as he exits; stays visible after door closes
+    const exit = span(Math.round(Math.min(1, Math.max(0, (tSec - 55.0) / 0.65)) * 100), 0, 100);
+    const walk = span(Math.round(Math.min(1, Math.max(0, (tSec - 55.1) / 0.8)) * 100), 0, 100);
+    const thanks = tSec >= 55.65 && tSec < 56.15;
+    const mPos = pathAt([[4.3, 0.72, 3.16], [4.3, 0.3, 2.5], [3.7, 0, 2.05], [3.35, 0, 1.95]], exit);
     mPos.y += walkBob(f, 3) * (exit > 0 && exit < 1 ? 1 : 0);
-    W.milo.group.position.copy(mPos);
-    // Conductor appears in the doorway only once Milo is clear of it
-    // (exit > 0.5), offset to the far side so heads never stack/overlap.
-    W.conductor.group.visible = exit > 0.5;
-    W.conductor.group.position.set(3.55, 0, 1.85); // ON PLATFORM beside door, waving him off
-    W.conductor.setFace("grin");
-    W.conductor.update(cam, { blink: blinkAt(f, 7), armR: [2.6 + Math.sin(f * 0.3) * 0.25, 0], armL: [-0.3, 0] });
+    W.milo.group.visible = emerged; W.milo.group.position.copy(mPos); W.milo.setFace("grin");
+    W.milo.update(cam, exit < 1
+      ? { ...walkPose(f, 3, [0.95, 0]), armL: [-1.05, 0] } // flower up in left hand, ticket in right
+      : thanks
+      ? { blink: blinkAt(f, 3), armR: [2.6 + Math.sin(f * 0.45) * 0.3, 0], armL: [-1.05, 0],
+          talk: 0.6 + Math.sin(f * 0.55) * 0.4, lean: 0.12, headTilt: 0.1 } // THANK YOU: wave, mouth moving, small bow
+      : { blink: blinkAt(f, 3), armR: [0.95, 0], armL: [-1.05, 0] }); // holding flower+ticket, watching door close
+    // Conductor STAYS IN: visible in the lit doorway, waving back, until the
+    // closing panels cover her (she never steps onto the platform).
+    W.conductor.group.visible = doorAmt > 0.35 && tSec < 56.5;
+    W.conductor.group.position.set(4.34, 0.72, 3.15); W.conductor.setFace("grin");
+    W.conductor.update(cam, { blink: blinkAt(f, 7), armR: [2.6 + Math.sin(f * 0.35) * 0.25, 0], armL: [-0.3, 0],
+      talk: thanks ? 0.5 + Math.sin(f * 0.5 + 2) * 0.4 : 0 });
     W.girl.group.position.set(0.6 + walk * 1.15, walkBob(f, 11) * (walk > 0 && walk < 1 ? 1 : 0), 0.8 + walk * 0.9);
-    W.girl.setFace(local < 0.3 ? "shock" : "grin"); // wonder -> joy as she approaches
-    W.girl.update(cam, walk < 1
-      ? walkPose(f, 11)
-      : { blink: blinkAt(f, 11), armL: [-0.35, 0], armR: straightArm([0.137, 0.895], [0.55, 1.05]), headTilt: -0.08, talk: 0.5 + Math.sin(f*0.5)*0.4 }); // straight arm receives stem
-    W.milo.setFace("grin"); // warm joy throughout handover
-    // Milo extends the flower BY ITS STEM toward the girl (left hand IK across)
-    W.milo.update(cam, exit < 1 && give <= 0
-      ? walkPose(f, 3, [0.95, 0])
-      : { blink: blinkAt(f, 3), armR: [0.95, 0], talk: give > 0 && give < 1 ? 0.6 + Math.sin(f*0.55)*0.4 : 0,
-          armL: straightArm([-0.164, 1.068], [-0.68 - give * 0.08, 1.25]), lean: give * 0.08 }); // straight arm holds stem out
-    // flower grip point travels Milo hand -> girl left hand, stem upright
-    const from = new THREE.Vector3(2.82, 1.05, 2.05), to = new THREE.Vector3(2.12, 0.95, 1.82); // Milo left hand -> girl right hand
+    W.girl.setFace(tSec < 55.4 ? "shock" : "grin");
+    W.backpack.visible = true; W.backpack.position.set(W.girl.group.position.x + 0.36, 0.72, W.girl.group.position.z - 0.08);
+    W.girl.update(cam, walk < 1 ? walkPose(f, 11)
+      : { blink: blinkAt(f, 11), armL: [-0.35, 0], armR: straightArm([0.137, 0.895], [0.55, 1.05]), headTilt: -0.08 }); // ready to receive
+    W.flower.visible = emerged; W.heroFlower.visible = false;
+    W.ticket.visible = emerged;
+    if (emerged) { W.ticket.position.set(mPos.x + 0.55, mPos.y + 1.18, mPos.z - 0.3);
+      W.ticket.rotation.set(0, Math.atan2(cam.position.x - W.ticket.position.x, cam.position.z - W.ticket.position.z), 0); }
+  }
+  if (i === 27) {
+    // Door is closed, conductor inside unseen. Same meet spots (no teleport):
+    // Milo gives the girl the flower by its stem + the ticket, then finale wave.
+    const give = span(Math.round(Math.min(1, Math.max(0, (tSec - 56.6) / 0.7)) * 100), 0, 100);
+    W.milo.group.visible = true; W.milo.group.position.set(3.35, 0, 1.95); W.milo.setFace("grin");
+    W.girl.group.visible = true; W.girl.group.position.set(1.75, 0, 1.7); W.girl.setFace("grin");
+    W.conductor.group.visible = false; // inside the train, door closed
+    W.backpack.visible = true; W.backpack.position.set(2.11, 0.72, 1.62);
+    W.milo.update(cam, give < 1
+      ? { blink: blinkAt(f, 3), armR: [0.95, 0], talk: give > 0 ? 0.6 + Math.sin(f * 0.55) * 0.4 : 0,
+          armL: straightArm([-0.164, 1.068], [-0.68 - give * 0.08, 1.25]), lean: give * 0.08 }
+      : { blink: blinkAt(f, 3), armR: [2.75 + Math.sin(f * 0.3 + 1) * 0.25, 0], armL: [-0.25, 0] }); // finale wave
+    W.girl.update(cam, give < 1
+      ? { blink: blinkAt(f, 11), armL: [-0.35, 0], armR: straightArm([0.137, 0.895], [0.55, 1.05]), headTilt: -0.08,
+          talk: give > 0.5 ? 0.5 + Math.sin(f * 0.5) * 0.4 : 0 }
+      : { blink: blinkAt(f, 11), armL: [-2.75 - Math.sin(f * 0.3) * 0.25, 0], armR: straightArm([0.137, 0.895], [0.55, 1.05]) });
+    const from = new THREE.Vector3(2.82, 1.05, 2.05), to = new THREE.Vector3(2.12, 0.95, 1.82);
     W.flower.visible = give <= 0;
     W.heroFlower.visible = give > 0 && give < 1;
+    W.girlFlower.visible = give >= 1;
     if (W.heroFlower.visible) {
       W.heroFlower.position.lerpVectors(from, to, give);
       W.heroFlower.position.y += Math.sin(give * Math.PI) * 0.14;
-      W.heroFlower.rotation.set(0, 0, Math.sin(give * Math.PI) * 0.18); // stem stays near-upright in transit
-      W.sparkles.forEach((s, k) => {
+      W.heroFlower.rotation.set(0, 0, Math.sin(give * Math.PI) * 0.18);
+      W.sparkles.forEach((sp, k) => {
         const a = k * 2.4 + f * 0.14;
-        s.visible = true;
-        s.position.set(W.heroFlower.position.x + Math.cos(a) * 0.2, W.heroFlower.position.y + 0.32 + Math.sin(a * 1.6) * 0.15, W.heroFlower.position.z);
-        (s.material as THREE.MeshBasicMaterial).opacity = Math.sin(give * Math.PI);
+        sp.visible = true;
+        sp.position.set(W.heroFlower.position.x + Math.cos(a) * 0.2, W.heroFlower.position.y + 0.32 + Math.sin(a * 1.6) * 0.15, W.heroFlower.position.z);
+        (sp.material as THREE.MeshBasicMaterial).opacity = Math.sin(give * Math.PI);
       });
     }
-    if (give <= 0) { W.ticket.visible = true; W.ticket.position.set(mPos.x + 0.55, mPos.y + 1.18, mPos.z - 0.3); W.ticket.rotation.set(0, Math.atan2(cam.position.x-W.ticket.position.x, cam.position.z-W.ticket.position.z), 0); }
-    W.girlFlower.visible = give >= 1;
-    if (give > 0) {
-      W.ticket.visible = true;
-      W.ticket.position.lerpVectors(new THREE.Vector3(3.7, 1.3, 1.85), new THREE.Vector3(1.42, 1.05, 1.6), give); // to girl left hand, fully visible
-      W.ticket.position.y += Math.sin(give * Math.PI) * 0.3; W.ticket.rotation.set(0, Math.atan2(cam.position.x-W.ticket.position.x, cam.position.z-W.ticket.position.z), 0);
-    }
-    if (!emerged) { // nobody in window/door until the door actually opens
-      W.milo.group.visible = false; W.conductor.group.visible = false;
-      W.flower.visible = false; W.heroFlower.visible = false; W.ticket.visible = false;
-    }
-  }
-  if (i === 27) { // finale wave: girl holds flower+ticket, both grin
-    W.girlFlower.visible = true;
-    if (W.girl.group.visible) { W.girl.setFace("grin"); W.girl.update(cam, { blink: blinkAt(f, 11), armL: [-2.75 - Math.sin(f * 0.3) * 0.25, 0], armR: straightArm([0.137, 0.895], [0.55, 1.05]) }); } // right hand holds stem, left waves
-    if (W.milo.group.visible) { W.milo.setFace("grin"); W.milo.update(cam, { blink: blinkAt(f, 3), armR: [2.75 + Math.sin(f * 0.3 + 1) * 0.25, 0], armL: [-0.25, 0] }); }
+    W.ticket.visible = true;
+    if (give <= 0) W.ticket.position.set(3.9, 1.18, 1.65);
+    else { W.ticket.position.lerpVectors(new THREE.Vector3(3.9, 1.18, 1.65), new THREE.Vector3(1.42, 1.05, 1.6), give);
+      W.ticket.position.y += Math.sin(give * Math.PI) * 0.3; }
+    W.ticket.rotation.set(0, Math.atan2(cam.position.x - W.ticket.position.x, cam.position.z - W.ticket.position.z), 0);
   }
   // Sync hand flowers to the hand ball: grip origin ON the hand, stem upright
   // through it, slightly in front so the green stem reads over the dark hand.
