@@ -1,0 +1,97 @@
+name: Blender render
+
+on:
+  workflow_dispatch:
+    inputs:
+      scene:
+        description: Path to .blend file
+        required: true
+        default: blender/scene.blend
+        type: string
+      start:
+        description: Start frame
+        required: true
+        default: '1'
+        type: string
+      end:
+        description: End frame
+        required: true
+        default: '240'
+        type: string
+      width:
+        description: Render width (px)
+        required: true
+        default: '1920'
+        type: string
+      height:
+        description: Render height (px)
+        required: true
+        default: '1080'
+        type: string
+      samples:
+        description: Cycles samples
+        required: true
+        default: '128'
+        type: string
+
+jobs:
+  render:
+    name: blender chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5]
+    env:
+      SCENE: ${{ inputs.scene }}
+      START: ${{ inputs.start }}
+      END: ${{ inputs.end }}
+      WIDTH: ${{ inputs.width }}
+      HEIGHT: ${{ inputs.height }}
+      SAMPLES: ${{ inputs.samples }}
+      CHUNK: ${{ matrix.chunk }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender
+          blender --version
+      - name: Render chunk
+        run: |
+          per=$(( (END - START + 1 + 5) / 6 ))
+          export CHUNK_START=$(( START + CHUNK * per ))
+          export CHUNK_END=$(( CHUNK_START + per - 1 ))
+          if [ "$CHUNK_END" -gt "$END" ]; then export CHUNK_END=$END; fi
+          echo "chunk $CHUNK: frames $CHUNK_START-$CHUNK_END"
+          mkdir -p out
+          if [ "$CHUNK_START" -gt "$END" ]; then echo 'Nothing to render in this chunk'; exit 0; fi
+          blender -b "$SCENE" --python-expr "import bpy, os; s=bpy.context.scene; s.render.resolution_x=int(os.environ['WIDTH']); s.render.resolution_y=int(os.environ['HEIGHT']); s.render.resolution_percentage=100; s.frame_start=int(os.environ['CHUNK_START']); s.frame_end=int(os.environ['CHUNK_END']); s.cycles.samples=int(os.environ['SAMPLES']) if hasattr(s, 'cycles') else None" -o "$PWD/out/frame_" -F PNG -a
+          ls -la out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-chunk-${{ matrix.chunk }}
+          path: out/
+          retention-days: 7
+          if-no-files-found: warn
+
+  assemble:
+    name: assemble blender frames
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blender-chunk-*
+          path: blender-render
+          merge-multiple: true
+      - name: List frames
+        run: ls -la blender-render/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-render
+          path: blender-render/
+          retention-days: 7
+          if-no-files-found: error
