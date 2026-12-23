@@ -240,8 +240,8 @@ const add = (out: Stage, cam: CamInfo, t: number, p: P) => {
     headTilt: Math.sin(t * 2.2 + p.who.i) * 2.2, tilt: Math.sin(t * 1.4 + p.who.i * 1.7) * 1.2,
     wave: p.wave ? Math.sin(t * 6) : undefined };
   const so: SideOpts = { expr, mode: p.mode === "stroll" || p.mode === "march" ? "march" : "stand", phase, blink, stride: 0.55 };
-  out.places.push(person(cam, p.who, p.x, p.y ?? 0, p.z, view, fo, so, p.scale ?? 0.92));
-  blob(out, p.x, p.y ?? 0, p.z, p.scale ?? 0.92);
+  out.places.push(person(cam, p.who, p.x, p.y ?? 0, p.z, view, fo, so, (p.scale ?? 0.92) * 1.18));
+  blob(out, p.x, p.y ?? 0, p.z, (p.scale ?? 0.92) * 1.18);
 };
 const W = (i: number, o: Outfit, k: string): Who => ({ i, o, okey: k });
 export const catDraw = (p: Pen, tail: number) => {
@@ -266,13 +266,13 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       x: cx + (i - (n - 1) / 2) * spread, z: 0.55 - (i % 2) * 0.7, expr: i % 2 ? "grin" : "neutral", scale: 0.88 });
   };
   switch (id) {
-    case 1: add(out, cam, t, { who: leo, x: -0.9, z: -1.5, expr: "shock", scale: 0.95 }); break;
+    case 1: add(out, cam, t, { who: leo, x: -2.95, z: 0.25, expr: "shock", scale: 1.05 }); break;
     case 2: add(out, cam, t, { who: leo, x: -1.75, z: -1.05, expr: "grin", talk: true });
-      add(out, cam, t, { who: lady, x: 1.1, z: -0.2, expr: "neutral" }); break;
+      add(out, cam, t, { who: lady, x: 0.9, z: -0.75, expr: "neutral" }); break;
     case 3: add(out, cam, t, { who: leo, x: -1.75, z: -1.05, expr: "nervous" });
-      add(out, cam, t, { who: lady, x: 1.3, z: -0.1, expr: "shock" }); break;
+      add(out, cam, t, { who: lady, x: 1.0, z: -0.7, expr: "shock" }); break;
     case 4: add(out, cam, t, { who: leo, x: -1.75, z: -1.05, expr: "grin", talk: true });
-      add(out, cam, t, { who: runner, x: 1.2, z: -0.2, expr: "grin" }); break;
+      add(out, cam, t, { who: runner, x: 1.0, z: -0.7, expr: "grin" }); break;
     case 5: { const x = lerp(0.5, 7.5, seg(lt, 0, 4));
       add(out, cam, t, { who: runner, x, z: -0.3, expr: "shock", mode: "march", dx: 1, dz: 0 });
       add(out, cam, t, { who: leo, x: -1.75, z: -1.05, expr: "shock" }); break; }
@@ -286,9 +286,9 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
       add(out, cam, t, { who: leo, x: -1.6, z: -0.7, expr: "nervous" }); break;
     case 10: add(out, cam, t, { who: leo, x: -0.6, z: -0.7, expr: "neutral", talk: true }); break;
     case 11: add(out, cam, t, { who: leo, x: -1.75, z: -1.05, expr: "grin", talk: true, wave: true });
-      add(out, cam, t, { who: kid, x: 1.1, z: -0.2, expr: "grin", scale: 0.8 }); break;
+      add(out, cam, t, { who: kid, x: 0.9, z: -0.7, expr: "grin", scale: 0.8 }); break;
     case 12: add(out, cam, t, { who: leo, x: -1.75, z: -1.05, expr: "relief", talk: lt > 1.8 });
-      add(out, cam, t, { who: lady, x: 1.2, z: -0.2, expr: "grin" }); break;
+      add(out, cam, t, { who: lady, x: 1.0, z: -0.7, expr: "grin" }); break;
     case 13: { const x = lerp(-3.4, 0.4, seg(lt, 0, 4));
       add(out, cam, t, { who: leo, x, z: -0.7, expr: "grin", mode: "stroll", dx: 1, dz: 0 });
       add(out, cam, t, { who: old, x: x + 1.5, z: -0.9, expr: "grin", mode: "stroll", dx: 1, dz: 0 }); break; }

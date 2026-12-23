@@ -20,6 +20,17 @@ const awningTex = () => ctex("awning", 512, 256, (g) => {
   g.fillStyle = "rgba(36,23,38,.18)"; g.fillRect(0, 210, 512, 46);
 });
 
+const coinFaceTex = () => ctex("coinFace", 256, 256, (g) => {
+  g.fillStyle = "#f0bc3a"; g.fillRect(0,0,256,256);
+  g.strokeStyle = "#9a6a10"; g.lineWidth = 14; g.beginPath(); g.arc(128,128,104,0,7); g.stroke();
+  g.strokeStyle = "#c98f1d"; g.lineWidth = 6; g.beginPath(); g.arc(128,128,84,0,7); g.stroke();
+  g.fillStyle = "#9a6a10";
+  for (let i=0;i<16;i++){ const a=i/16*Math.PI*2; g.beginPath(); g.arc(128+Math.cos(a)*94,128+Math.sin(a)*94,6,0,7); g.fill(); }
+  // lemon emblem centre
+  g.fillStyle = "#ffe066"; g.strokeStyle = "#9a6a10"; g.lineWidth = 8;
+  g.beginPath(); g.ellipse(128,128,52,38,-0.5,0,7); g.fill(); g.stroke();
+  g.fillStyle = "#7a5200"; g.font = "900 44px system-ui, sans-serif"; g.textAlign="center"; g.fillText("1",128,144);
+});
 export class World {
   root = new THREE.Group();
   private pool = new Pool();
@@ -32,7 +43,7 @@ export class World {
   private fog = new THREE.Fog("#b8d0ec", 25, 300);
   private clouds: THREE.Mesh[] = [];
   private cloudMaps = { day: [0,1,2,3].map((k) => cloudHD(k, LOOK.day.cloud)), golden: [0,1,2,3].map((k) => cloudHD(k, LOOK.golden.cloud)) };
-  private coins: THREE.Mesh[] = [];
+  private coins: THREE.Mesh[] = []; private ghosts: THREE.Mesh[] = [];
   private jarCoins: THREE.Mesh[] = [];
   private lid: THREE.Mesh; private tape: THREE.Mesh;
   private signLie: THREE.Mesh; private signTrue: THREE.Mesh;
@@ -57,35 +68,66 @@ export class World {
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
     R.add(this.hemi, this.sun, this.sun.target);
     for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2 + 0.4, d = 520 + (i % 3) * 60;
+      const a = (i / 8) * Math.PI * 2 + 0.4, d = 300 + (i % 3) * 40;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1),
         new THREE.MeshBasicMaterial({ map: this.cloudMaps.day[i % 4], transparent: true, depthWrite: false, fog: false }));
       const w = 120 + (i % 4) * 28;
-      m.position.set(Math.cos(a) * d, 95 + (i % 4) * 34, Math.sin(a) * d - 120); m.scale.set(w, w / 2, 1);
+      m.position.set(Math.cos(a) * d, 52 + (i % 4) * 18, Math.sin(a) * d - 80); m.scale.set(w, w / 2, 1);
       m.layers.set(NOINK); this.clouds.push(m); R.add(m);
     }
-    // ---- town: cobble street, grass verges, house rows (fronts +z), bakery left, hills
+    // ---- town v3: street recedes along x with side rows both ends (reference depth, not a flat facade)
     const b = new Batch();
     const cobble = lam("cobbleHD", () => ({ map: cobbleHD() }));
     const grass = lam("grassHD", () => ({ map: grassHD() }));
     const wood = lam("wood", () => ({ map: beam() }));
-    b.add(quad(V(-90,0,26), V(90,0,26), V(90,0,-7), V(-90,0,-7), 45, 8.25), cobble);
-    b.add(quad(V(-90,-0.02,-7), V(90,-0.02,-7), V(90,-0.02,-160), V(-90,-0.02,-160), 45, 38), grass);
-    b.add(quad(V(-90,-0.02,60), V(90,-0.02,60), V(90,-0.02,26), V(-90,-0.02,26), 45, 8.5), grass);
-    const row: [number, number, number, number][] = [ // x, w, h, style
-      [-16.5,8,8.4,1],[-8.2,7,7,3],[-1.2,7,9.8,0],[5.8,7,7,5],[12.8,7,8.4,2],[20.5,8,7,6],[28.5,7,9.8,4],[-24.5,7,7,7],[36,8,8.4,1]];
-    for (const [x, w, h, si] of row) house(b, x, -11.5, 0, w, 8, h, si, 0);
-    for (const [x, z, si] of [[-14,-24,2],[2,-26,4],[18,-24,0],[-30,-22,5],[34,-26,3]] as const) house(b, x, z, 0, 9, 8, 9.8, si, 0);
+    b.add(quad(V(-95,0,30), V(95,0,30), V(95,0,-8), V(-95,0,-8), 48, 9.5), cobble);
+    b.add(quad(V(-95,-0.02,-8), V(95,-0.02,-8), V(95,-0.02,-170), V(-95,-0.02,-170), 48, 40), grass);
+    b.add(quad(V(-95,-0.02,70), V(95,-0.02,70), V(95,-0.02,30), V(-95,-0.02,30), 48, 10), grass);
+    // raised sidewalks + curbs: perspective lines running down the street
+    const walk = lam("sidewalk", () => ({ color: "#d8c9a8" }));
+    b.add(boxGeo(V(-40,0,-8.2), V(40,0.14,-5.4), 2), walk);
+    b.add(boxGeo(V(-40,0,4.6), V(40,0.14,7.4), 2), walk);
+    const curb = lam("curb", () => ({ color: "#a89a7c" }));
+    b.add(boxGeo(V(-40,0,-5.55), V(40,0.17,-5.35), 2), curb);
+    b.add(boxGeo(V(-40,0,4.45), V(40,0.17,4.65), 2), curb);
+    // centre stone line down the street (converging perspective cue)
+    for (let x = -36; x <= 36; x += 2.2) b.add(boxGeo(V(x-0.55,0.005,-0.28), V(x+0.55,0.03,0.28), 1), walk);
+    const row: [number, number, number, number][] = [
+      [-17,7.5,5.8,1],[-9.6,7,5.2,3],[-2.4,7,6.8,0],[4.8,7,5.2,5],[12,7,6.2,2],[19.4,7.5,5.2,6],[27,7,6.8,4],[-24.6,7,5.2,7],[34.5,7.5,5.8,1]];
+    for (const [x, w, h, si] of row) house(b, x, -16, 0, w, 8, h, si, 0);
+    for (const [x, z, si] of [[-15,-27,2],[1,-29,4],[17,-27,0],[-31,-25,5],[33,-29,3]] as const) house(b, x, z, 0, 9, 8, 8.2, si, 0);
+    // side rows facing into the street: side walls + fronts receding to both vanishing ends
+    for (const [z, si] of [[2,4],[-6,2],[-14,6],[-22,1]] as const) house(b, 23, z, -Math.PI/2, 7.5, 8, 6.2, si, 0);
+    for (const [z, si] of [[3,5],[-5,0],[-13,3],[-21,7]] as const) house(b, -23, z, Math.PI/2, 7.5, 8, 6.2, si, 0);
+    // clock tower far left background (skyline depth like reference tower/flag)
+    const towerM = lam("towerStone", () => ({ color: "#e6d7b8" }));
+    b.add(boxGeo(V(-30,0,-34), V(-26.4,17,-30.4), 2), towerM);
+    b.add(boxGeo(V(-30.5,17,-34.5), V(-25.9,18.2,-29.9), 2), lam("towerRoof", () => ({ color: "#b5542f" })));
     const hill = new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2);
     const hm = [lam("hillA", () => ({ color: "#78b257" })), lam("hillB", () => ({ color: "#6aa24e" }))];
     ([[-150,-190,150,44,100],[60,-230,190,56,120],[230,-150,140,40,100]] as const).forEach(([x,z,sx,sy,sz],i)=>
       b.add(hill, hm[i%2], new THREE.Matrix4().compose(V(x,-2,z), new THREE.Quaternion(), V(sx,sy,sz))));
+    // storybook trees between houses + foreground (depth layers)
+    const trunk = lam("trunk", () => ({ color: "#6b4a2e" }));
+    const leaf = [lam("leafA", () => ({ color: "#4f9e3e" })), lam("leafB", () => ({ color: "#67b84c" }))];
+    const tree = (x: number, z: number, sc: number, i: number) => {
+      b.add(boxGeo(V(x-0.14*sc,0,z-0.14*sc), V(x+0.14*sc,1.7*sc,z+0.14*sc)), trunk);
+      for (const [dx,dy,dz,r] of [[0,2.5,0,1.25],[-0.75,2.05,0.2,0.85],[0.75,2.1,-0.15,0.9],[0.1,3.15,0,0.85]] as const)
+        b.add(new THREE.SphereGeometry(r*sc, 18, 14), leaf[i%2],
+          new THREE.Matrix4().compose(V(x+dx*sc,dy*sc,z+dz*sc), new THREE.Quaternion(), V(1,0.92,1)));
+    };
+    tree(-13.5,-6.8,1.15,0); tree(8.6,-6.8,1.25,1); tree(15.5,-6.6,1.0,0); tree(-20,-6.6,1.2,1);
+    tree(11.5,5.6,1.35,1); tree(-12.5,5.8,1.3,0);
     // market stalls flanking Leo's, crates, barrels, lamps, bunting poles
     const stall = (cx: number, cz: number, col: string) => {
       for (const dx of [-1.5, 1.5]) for (const dz of [-0.8, 0.8])
         b.add(boxGeo(V(cx+dx-0.07,0,cz+dz-0.07), V(cx+dx+0.07,2.5,cz+dz+0.07)), wood);
       b.add(boxGeo(V(cx-1.7,0.85,cz-0.9), V(cx+1.7,1.0,cz+0.95), 1), wood);
       b.add(boxGeo(V(cx-1.7,0,cz+0.75), V(cx+1.7,0.85,cz+0.95), 1), lam("stallFront"+col, () => ({ color: col })));
+      for (const dx of [-1.62, 1.62]) b.add(boxGeo(V(cx+dx-0.05,0,cz-0.85), V(cx+dx+0.05,2.35,cz+0.9), 1),
+        lam("stallSide"+col, () => ({ color: col })));
+      for (let i = 0; i < 7; i++) b.add(boxGeo(V(cx-1.6+i*0.48,0.04,cz+0.95), V(cx-1.22+i*0.48,0.82,cz+1.0), 1), lam("stallPlank"+col, () => ({ color: col })));
+      b.add(boxGeo(V(cx-1.85,0.98,cz-1.0), V(cx+1.85,1.08,cz+1.1), 1), wood); // counter top overhang
       const awn = lam("awning"+col, () => ({ map: awningTex(), side: THREE.DoubleSide }));
       b.add(quad(V(cx-1.95,2.35,cz+1.25), V(cx+1.95,2.35,cz+1.25), V(cx+1.95,2.85,cz-1.1), V(cx-1.95,2.85,cz-1.1), 1, 1), awn);
     };
@@ -93,15 +135,43 @@ export class World {
     const crate = lam("crate", () => ({ color: "#b98a52" }));
     for (const [x,z,y] of [[-2.6,-1.2,0],[-2.6,-1.2,0.62],[3.1,-1.4,0],[-7.8,-1,0],[8.2,-1.2,0],[8.2,-1.2,0.62]] as const)
       b.add(boxGeo(V(x-0.31,y,z-0.31), V(x+0.31,y+0.6,z+0.31), 0.6), crate);
-    const lemonM = lam("lemon", () => ({ color: "#ffcf00" }));
-    for (let i = 0; i < 26; i++) {
-      const x = -1.25 + (i % 7) * 0.4, z = -1.62 + Math.floor(i / 7) * 0.3;
-      b.add(new THREE.SphereGeometry(0.115, 12, 10), lemonM, new THREE.Matrix4().makeTranslation(x, 1.12, z));
+    const lemonM = lam("lemon", () => ({ color: "#f7b500", emissive: "#5a3d00", emissiveIntensity: 0.18 }));
+    for (let i = 0; i < 21; i++) {
+      const x = 0.15 + (i % 7) * 0.34, z = -1.78 + Math.floor(i / 7) * 0.34;
+      b.add(new THREE.SphereGeometry(0.155, 14, 12), lemonM,
+        new THREE.Matrix4().compose(V(x, 1.22, z), new THREE.Quaternion(), V(1.18, 0.95, 0.95)));
     }
+    for (let i = 0; i < 5; i++)
+      b.add(new THREE.SphereGeometry(0.155, 14, 12), lemonM,
+        new THREE.Matrix4().compose(V(0.45 + i * 0.34, 1.46, -1.62), new THREE.Quaternion(), V(1.18, 0.95, 0.95)));
+    // lemonade pitcher + cups on counter
+    const glassM = lam("pitcher", () => ({ color: "#ffe98a", emissive: "#7a5c00", emissiveIntensity: 0.3 }));
+    b.add(new THREE.CylinderGeometry(0.2, 0.26, 0.52, 18), glassM, new THREE.Matrix4().makeTranslation(-1.25, 1.34, -1.7));
+    for (const cx2 of [-0.95, -0.72]) b.add(new THREE.CylinderGeometry(0.09, 0.07, 0.2, 14), glassM,
+      new THREE.Matrix4().makeTranslation(cx2, 1.18, -1.35));
     for (const x of [-9, -3.5, 3.8, 9.5]) { // lamp posts
       b.add(boxGeo(V(x-0.06,0,1.8), V(x+0.06,3.1,1.8)), lam("ironPost", () => ({ color: "#3d414c" })));
     }
+    for (const [x,z] of [[5.6,3.4],[-6.2,3.6],[9.8,3.2],[-10.5,3.4]] as const) { // foreground lamps (near layer)
+      b.add(boxGeo(V(x-0.07,0,z-0.07), V(x+0.07,3.4,z+0.07)), lam("ironPost", () => ({ color: "#3d414c" })));
+      b.add(boxGeo(V(x-0.3,3.4,z-0.3), V(x+0.3,3.55,z+0.3)), lam("lampCap", () => ({ color: "#2c2f38" })));
+    }
+    const barrel = lam("barrel", () => ({ color: "#9a6b3f" }));
+    for (const [x,z] of [[3.4,2.9],[-4.1,3.1],[7.6,-4.6],[-8.4,-4.4]] as const)
+      b.add(new THREE.CylinderGeometry(0.36, 0.36, 0.85, 16), barrel, new THREE.Matrix4().makeTranslation(x, 0.43, z));
+    // bunting overhead diagonal across street (foreground framing like reference chains)
+    const flagCols = ["#d94f3d","#f2c531","#1f8a8c","#e58bb0","#3f6fb5"];
+    const bunt = (x0:number,y0:number,z0:number,x1:number,y1:number,z1:number) => {
+      for (let i=0;i<14;i++){ const u=i/13, x=lerp(x0,x1,u), y=lerp(y0,y1,u)-Math.sin(u*Math.PI)*0.55, z=lerp(z0,z1,u);
+        b.add(boxGeo(V(x-0.12,y-0.3,z-0.02), V(x+0.12,y,z+0.02)), lam("flag"+flagCols[i%5], () => ({ color: flagCols[i%5], side: THREE.DoubleSide }))); }
+    };
+    bunt(-6.2,4.6,3.6, -1.8,3.4,-1.0); bunt(5.6,4.7,3.4, 1.9,3.4,-1.0);
     b.build(R);
+    for (const [x,z] of [[5.6,3.4],[-6.2,3.6],[9.8,3.2],[-10.5,3.4]] as const) {
+      const g = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.7, 0.7) }));
+      g.position.set(x, 3.62, z); g.layers.set(NOINK); this.lampGlow.push(g); R.add(g);
+    }
     for (const x of [-9, -3.5, 3.8, 9.5]) {
       const g = new THREE.Mesh(new THREE.SphereGeometry(0.19, 16, 12),
         new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 1.7, 0.7) }));
@@ -109,32 +179,40 @@ export class World {
     }
     // signs on Leo's stall
     const mkSign = (tex: THREE.Texture) => {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 0.84),
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 0.66),
         new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
-      m.position.set(0.55, 2.02, -1.18); m.castShadow = true; R.add(m); return m;
+      m.position.set(0.15, 2.12, -1.12); m.rotation.y = 0.32; m.castShadow = true; R.add(m); return m;
     };
     this.signLie = mkSign(signTex(["2 COINS", "RARE!"], "#f7e3a1"));
     this.signTrue = mkSign(signTex(["1 COIN", "STILL COLD"], "#cdeac0"));
     // jar on counter (glass) + lid + tape
-    const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.72, 24, 1, true),
+    const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.44, 0.86, 24, 1, true),
       new THREE.MeshPhongMaterial({ color: "#bfe3ea", transparent: true, opacity: 0.38, shininess: 90, side: THREE.DoubleSide, depthWrite: false }));
-    jar.position.set(0.95, 1.38, -1.9); jar.renderOrder = 3; R.add(jar);
+    jar.position.set(-0.45, 1.51, -1.45); jar.renderOrder = 3; R.add(jar);
     const jarBase = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.4, 0.07, 24), lam("jarBase", () => ({ color: "#8fb8c4" })));
-    jarBase.position.set(0.95, 1.05, -1.9); R.add(jarBase);
+    jarBase.position.set(-0.45, 1.11, -1.45); R.add(jarBase);
     this.lid = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.09, 24), lam("lid", () => ({ color: "#c0353a" })));
-    this.lid.position.set(0.95, 1.79, -1.9); R.add(this.lid);
+    this.lid.position.set(-0.45, 1.99, -1.45); R.add(this.lid);
     this.tape = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.1, 0.2), lam("tape", () => ({ color: "#e8dcc0" })));
-    this.tape.position.set(0.95, 1.86, -1.9); this.tape.rotation.y = 0.5; R.add(this.tape);
+    this.tape.position.set(-0.45, 2.06, -1.45); this.tape.rotation.y = 0.5; R.add(this.tape);
     // coins: gold discs, emissive edge for bloom glint
-    const coinGeo = new THREE.CylinderGeometry(0.17, 0.17, 0.045, 28);
-    const coinMat = new THREE.MeshPhongMaterial({ color: "#e8b93d", emissive: "#7a5200", emissiveIntensity: 0.55, specular: "#fff2c0", shininess: 80 });
+    const coinGeo = new THREE.CylinderGeometry(0.19, 0.19, 0.065, 36);
+    const face = coinFaceTex();
+    const coinFace = new THREE.MeshPhongMaterial({ map: face, emissive: "#8a5c00", emissiveIntensity: 0.45, specular: "#fff6cc", shininess: 90 });
+    const coinRim = new THREE.MeshPhongMaterial({ color: "#c98f1d", emissive: "#6a4200", emissiveIntensity: 0.5, specular: "#ffe98a", shininess: 90 });
+    const coinMat = [coinRim, coinFace, coinFace] as unknown as THREE.MeshPhongMaterial;
     for (let i = 0; i < 42; i++) {
       const m = new THREE.Mesh(coinGeo, coinMat);
       m.castShadow = true; m.visible = false; this.coins.push(m); R.add(m);
     }
+    const ghostMat = new THREE.MeshBasicMaterial({ color: "#ffcf4d", transparent: true, opacity: 0.16, depthWrite: false });
+    for (let i = 0; i < 84; i++) {
+      const m = new THREE.Mesh(coinGeo, ghostMat);
+      m.visible = false; this.ghosts.push(m); R.add(m);
+    }
     for (let i = 0; i < 14; i++) { // jar fill coins (counter payoff)
       const m = new THREE.Mesh(coinGeo, coinMat);
-      m.position.set(0.95 + Math.sin(i * 2.4) * 0.16, 1.14 + Math.floor(i / 3) * 0.11, -1.9 + Math.cos(i * 2.4) * 0.16);
+      m.position.set(-0.45 + Math.sin(i * 2.4) * 0.19, 1.22 + Math.floor(i / 3) * 0.12, -1.45 + Math.cos(i * 2.4) * 0.19);
       m.rotation.set(Math.PI / 2.3, i, 0.4); m.visible = false; this.jarCoins.push(m); R.add(m);
     }
   }
@@ -150,18 +228,18 @@ export class World {
       out.push([x, y + Math.abs(Math.sin(u * 9)) * 0.05, z, (x - x0) / r]);
     };
     switch (id) {
-      case 1: roll(0.95, -0.4, 0.4, 3.6, -0.7, 0.34, 0.34); break; // hero coin ECU (scaled in pose)
+      case 1: roll(-0.2, -1.25, 0.4, 3.6, -0.7, 0.34, 0.34); break; // hero coin ECU (scaled in pose)
       case 2: break;
       case 3: roll(0.2, 1.25, 0.6, 3.2, -0.35); roll(0.45, 1.45, 1.0, 3.6, -0.1); break;
       case 5: for (let i = 0; i < 3; i++) roll(0.3 - i * 0.5, 7.0 - i * 0.6, 0.2 + i * 0.25, 4, -0.05 + i * 0.42); break;
       case 6: for (let i = 0; i < 26; i++) { const ph = (lt * 0.55 + i * 0.137) % 1;
         out.push([lerp(-4.5, 5.5, ph), 0.18 + Math.abs(Math.sin(ph * 22 + i)) * 0.1, 0.15 + (i % 5) * 0.3, ph * 40 + i]); } break;
-      case 7: roll(0.95, 2.6, 2.9, 4, -1.2, 0.18); break;
+      case 7: roll(-0.45, 2.6, 2.9, 4, -0.9, 0.2); break;
       case 8: for (let i = 0; i < 5; i++) roll(0.6 - i * 0.4, -5.2 - i * 0.35, 0.2 + i * 0.2, 4, -0.15 + i * 0.3); break;
       case 9: { const u = seg(lt, 0.5, 2.6); out.push([lerp(-1.2, -4.35, u), 0.18, -0.55, u * 18]); break; }
       case 10: { const a = lt * 1.9; out.push([Math.cos(a) * 1.5, 1.45 + Math.sin(a * 2) * 0.35, -1.1 + Math.sin(a) * 0.8, a * 3]); break; }
-      case 12: { const u = seg(lt, 0.4, 1.6); out.push([lerp(1.0, 0.95, u), lerp(1.15, 1.72, Math.sin(u * Math.PI * 0.5)) + Math.sin(u * Math.PI) * 0.35, lerp(-0.5, -1.9, u), u * 6]); break; }
-      case 15: roll(2.8, 0.95, 2.4, 3.9, -0.85, 0.3, 0.3); break;
+      case 12: { const u = seg(lt, 0.4, 1.6); out.push([lerp(0.6, -0.45, u), lerp(1.15, 1.95, Math.sin(u * Math.PI * 0.5)) + Math.sin(u * Math.PI) * 0.35, lerp(-0.5, -1.45, u), u * 6]); break; }
+      case 15: roll(2.8, -0.45, 2.4, 3.9, -0.85, 0.3, 0.3); break;
     }
     return out;
   }
@@ -219,10 +297,21 @@ export class World {
       m.visible = !!p;
       if (!p) return;
       const hero = (id === 1 || id === 15) && i === 0;
-      m.scale.setScalar(hero ? 2.0 : 1);
-      m.position.set(p[0], p[1], p[2]);
-      m.rotation.set(Math.PI / 2, 0, -p[3]);
+      const sc3 = hero ? 2.0 : 1;
+      m.scale.setScalar(sc3);
+      m.position.set(p[0], Math.max(p[1], 0.19 * sc3), p[2]);
+      // rolling wheel: face toward street (+z), spin about z from travel — never edge-on wobble
+      m.quaternion.setFromEuler(new THREE.Euler(0, 0, -p[3]))
+        .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0)));
+      for (let gI = 0; gI < 2; gI++) {
+        const gh = this.ghosts[i * 2 + gI];
+        if (!gh) continue;
+        gh.visible = true; gh.scale.setScalar(sc3 * (1 - gI * 0.12));
+        gh.position.set(p[0] - Math.sign(p[3] || 1) * (gI + 1) * 0.11 * sc3, m.position.y, p[2]);
+        gh.quaternion.copy(m.quaternion);
+      }
     });
+    this.ghosts.forEach((gh, gi) => { if (!paths[Math.floor(gi / 2)]) gh.visible = false; });
     // cast
     setLightName(s.light); setSunDir(sunDir);
     const st = stage(id, t, { pos: cam.position, right, sun: sunDir });
