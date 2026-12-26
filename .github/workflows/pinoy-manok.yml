@@ -44,7 +44,7 @@ jobs:
         working-directory: pinoy-manok
         run: |
           mkdir -p out
-          VIDEO=isang_pritong_manok npx remotion render src/index.ts Preview out/chunk-${{ matrix.chunk }}.mp4 --codec h264 --concurrency=4 --timeout=180000 --frames=${{ matrix.start }}-${{ matrix.end }} --overwrite
+          VIDEO=isang_pritong_manok npx remotion render src/index.ts Preview out/chunk-${{ matrix.chunk }}.mp4 --codec h264 --concurrency=2 --timeout=180000 --frames=${{ matrix.start }}-${{ matrix.end }} --overwrite
           ls -la out/
       - uses: actions/upload-artifact@v4
         with:
