@@ -1,0 +1,1103 @@
+{
+ "title": "Isang Pritong Manok — Part 1",
+ "ground": "dirt",
+ "sky": [
+  "#2f66c4",
+  "#77aae6",
+  "#ffe3b8"
+ ],
+ "cloud": "rgba(255,238,218,.9)",
+ "fog": "#f1d9b8",
+ "sun": "#ffd59a",
+ "sunI": 2.3,
+ "ambI": 0.16,
+ "hemiI": 0.85,
+ "beats": [
+  {
+   "text": "Hi! Ako nga pala si Jay.",
+   "caption": "AKO SI JAY",
+   "set": "barrio",
+   "cast": [
+    [
+     "jay",
+     0,
+     -0.8,
+     "wave",
+     "happy"
+    ]
+   ],
+   "hero": null,
+   "size": "MS"
+  },
+  {
+   "text": "Ang tatay ko naman ay si Patrick, at mayroon akong nakababatang kapatid na si Jonathan.",
+   "caption": "SI PATRICK AT JONATHAN",
+   "set": "barrio",
+   "cast": [
+    [
+     "jay",
+     -0.95,
+     -0.8,
+     "present",
+     "happy"
+    ],
+    [
+     "patrick",
+     0,
+     -0.85,
+     "idle",
+     "neutral"
+    ],
+    [
+     "jonathan",
+     0.9,
+     -0.8,
+     "wave",
+     "grin"
+    ]
+   ],
+   "hero": null,
+   "size": "FS"
+  },
+  {
+   "text": "Simple lang ang buhay namin. Hindi kami mayaman, at minsan nga ay kailangan pa naming magtipid para lang may maihain sa hapag-kainan araw-araw.",
+   "caption": "SIMPLE LANG ANG BUHAY",
+   "set": "hapag",
+   "cast": [
+    [
+     "jay",
+     -1.05,
+     -0.7,
+     "idle",
+     "neutral"
+    ],
+    [
+     "patrick",
+     0.62,
+     -1.95,
+     "idle",
+     "neutral"
+    ],
+    [
+     "jonathan",
+     1.25,
+     -0.7,
+     "idle",
+     "neutral"
+    ]
+   ],
+   "hero": [
+    0,
+    0.85,
+    -1.55,
+    0.55
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Si Papa ay isang construction worker. Araw-araw siyang nagtatrabaho sa ilalim ng mainit na sikat ng araw.",
+   "caption": "CONSTRUCTION WORKER SI PAPA",
+   "set": "construction",
+   "cast": [
+    [
+     "jay",
+     -0.95,
+     -0.8,
+     "present",
+     "neutral"
+    ],
+    [
+     "patrick",
+     0.35,
+     -0.85,
+     "reach",
+     "tired"
+    ]
+   ],
+   "hero": null,
+   "size": "FS"
+  },
+  {
+   "text": "Mabigat ang kanyang trabaho, pero tinitiis niya ang lahat para lang may maipakain sa amin.",
+   "caption": "TINITIIS NIYA ANG LAHAT",
+   "set": "construction",
+   "cast": [
+    [
+     "patrick",
+     -0.2,
+     -0.85,
+     "push",
+     "tired"
+    ],
+    [
+     "jay",
+     0.85,
+     -0.8,
+     "idle",
+     "worried"
+    ],
+    [
+     "jonathan",
+     1.45,
+     -0.75,
+     "idle",
+     "sad"
+    ]
+   ],
+   "hero": null,
+   "size": "FS"
+  },
+  {
+   "text": "Sa kabila ng kanyang pagsisikap, hindi pa rin sapat ang kinikita niya dahil marami kaming kailangang gastusin.",
+   "caption": "HINDI PA RIN SAPAT",
+   "set": "bayarin",
+   "cast": [
+    [
+     "patrick",
+     -0.55,
+     -0.8,
+     "think",
+     "worried"
+    ],
+    [
+     "jay",
+     0.65,
+     -0.8,
+     "idle",
+     "sad"
+    ]
+   ],
+   "hero": [
+    0,
+    1.9,
+    -3.1,
+    1.05
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "May pambayad pa kami sa kuryente, tubig, renta sa bahay, at pambili ng pagkain.",
+   "caption": "KURYENTE TUBIG RENTA",
+   "set": "bayarin",
+   "cast": [
+    [
+     "patrick",
+     -0.7,
+     -0.8,
+     "point",
+     "worried"
+    ],
+    [
+     "jay",
+     0.55,
+     -0.8,
+     "idle",
+     "neutral"
+    ],
+    [
+     "jonathan",
+     1.25,
+     -0.75,
+     "idle",
+     "neutral"
+    ]
+   ],
+   "hero": [
+    0,
+    1.9,
+    -3.1,
+    1.05
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Kaya naman, madalas ay simpleng ulam lang ang kinakain namin.",
+   "caption": "SIMPLENG ULAM LANG",
+   "set": "hapag",
+   "cast": [
+    [
+     "jay",
+     -1.05,
+     -0.7,
+     "idle",
+     "neutral"
+    ],
+    [
+     "patrick",
+     0.62,
+     -1.95,
+     "idle",
+     "neutral"
+    ],
+    [
+     "jonathan",
+     1.25,
+     -0.7,
+     "idle",
+     "sad"
+    ]
+   ],
+   "hero": [
+    0,
+    0.85,
+    -1.55,
+    0.55
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Pero may isang bagay kaming magkapatid na matagal nang pinapangarap. Ang makakain ng isang buong pritong manok.",
+   "caption": "ISANG BUONG PRITONG MANOK",
+   "set": "hapag_manok",
+   "cast": [
+    [
+     "jay",
+     -1.05,
+     -0.7,
+     "present",
+     "happy"
+    ],
+    [
+     "jonathan",
+     1.05,
+     -0.7,
+     "cheer",
+     "grin"
+    ]
+   ],
+   "hero": [
+    -0.25,
+    1.05,
+    -1.55,
+    0.58
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Tuwing dumadaan kami sa tindahan ng mga lechon manok, palagi namin itong tinitingnan. Napapahinto kami dahil sa bango at itsura nito.",
+   "caption": "NAPAPAHINTO KAMI SA BANGO",
+   "set": "tindahan_lechon",
+   "cast": [
+    [
+     "jay",
+     -0.85,
+     -0.7,
+     "idle",
+     "surprised"
+    ],
+    [
+     "jonathan",
+     0.55,
+     -0.7,
+     "point",
+     "grin"
+    ]
+   ],
+   "hero": [
+    0,
+    2.0,
+    -3.0,
+    1.0
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Pero hanggang tingin lang kami dahil alam naming hindi namin kayang bilhin iyon.",
+   "caption": "HANGGANG TINGIN LANG",
+   "set": "tindahan_lechon",
+   "cast": [
+    [
+     "jay",
+     -0.95,
+     -0.7,
+     "slump",
+     "sad"
+    ],
+    [
+     "patrick",
+     0.05,
+     -0.85,
+     "shrug",
+     "sad"
+    ],
+    [
+     "jonathan",
+     0.95,
+     -0.7,
+     "idle",
+     "sad"
+    ]
+   ],
+   "hero": [
+    0,
+    2.0,
+    -3.0,
+    1.0
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Isang araw, habang naglalakad kaming tatlo pauwi mula sa palengke, napadaan na naman kami sa isang tindahan ng pritong manok.",
+   "caption": "PAUWI MULA SA PALENGKE",
+   "set": "palengke",
+   "cast": [
+    [
+     "jay",
+     -1.0,
+     -0.8,
+     "walk",
+     "neutral"
+    ],
+    [
+     "patrick",
+     0,
+     -0.9,
+     "walk",
+     "neutral"
+    ],
+    [
+     "jonathan",
+     0.95,
+     -0.8,
+     "walk",
+     "happy"
+    ]
+   ],
+   "hero": null,
+   "size": "FS"
+  },
+  {
+   "text": "Napatingin si Jonathan sa mga nakasabit na manok sa loob ng tindahan.",
+   "caption": "MGA NAKASABIT NA MANOK",
+   "set": "tindahan_prito",
+   "cast": [
+    [
+     "jay",
+     -1.0,
+     -0.7,
+     "idle",
+     "neutral"
+    ],
+    [
+     "patrick",
+     -0.05,
+     -0.85,
+     "idle",
+     "neutral"
+    ],
+    [
+     "jonathan",
+     0.9,
+     -0.65,
+     "point",
+     "surprised"
+    ]
+   ],
+   "hero": [
+    0,
+    2.0,
+    -3.0,
+    1.0
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Jonathan: Pa, ang sarap siguro kung makakakain tayo niyan.",
+   "caption": "ANG SARAP SIGURO",
+   "set": "tindahan_prito",
+   "cast": [
+    [
+     "jonathan",
+     -0.55,
+     -0.7,
+     "talk",
+     "grin"
+    ],
+    [
+     "patrick",
+     0.55,
+     -0.85,
+     "idle",
+     "happy"
+    ]
+   ],
+   "hero": [
+    0,
+    2.0,
+    -3.0,
+    1.0
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Patrick: Oo naman, anak. Masarap talaga iyan.",
+   "caption": "MASARAP TALAGA IYAN",
+   "set": "tindahan_prito",
+   "cast": [
+    [
+     "patrick",
+     -0.45,
+     -0.85,
+     "talk",
+     "happy"
+    ],
+    [
+     "jonathan",
+     0.6,
+     -0.7,
+     "idle",
+     "grin"
+    ]
+   ],
+   "hero": [
+    0,
+    2.0,
+    -3.0,
+    1.0
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Jonathan: Pa, kailan kaya tayo makakabili niyan? Kahit isa lang po.",
+   "caption": "KAHIT ISA LANG PO",
+   "set": "tindahan_prito",
+   "cast": [
+    [
+     "jay",
+     -1.05,
+     -0.7,
+     "idle",
+     "sad"
+    ],
+    [
+     "jonathan",
+     -0.05,
+     -0.65,
+     "talk",
+     "worried"
+    ],
+    [
+     "patrick",
+     0.95,
+     -0.85,
+     "idle",
+     "sad"
+    ]
+   ],
+   "hero": [
+    0,
+    2.0,
+    -3.0,
+    1.0
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Napahinto si Papa at ngumiti nang bahagya.",
+   "caption": "NGUMITI NANG BAHAGYA",
+   "set": "tindahan_prito",
+   "cast": [
+    [
+     "patrick",
+     0,
+     -0.85,
+     "idle",
+     "happy"
+    ],
+    [
+     "jonathan",
+     0.9,
+     -0.7,
+     "idle",
+     "neutral"
+    ],
+    [
+     "jay",
+     -0.95,
+     -0.7,
+     "idle",
+     "neutral"
+    ]
+   ],
+   "hero": [
+    0,
+    2.0,
+    -3.0,
+    1.0
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Patrick: Pasensya na, anak. Hindi pa kaya ng pera ni Tatay ngayon. Marami pa tayong kailangang bayaran sa bahay.",
+   "caption": "HINDI PA KAYA NI TATAY",
+   "set": "tindahan_prito",
+   "cast": [
+    [
+     "patrick",
+     -0.5,
+     -0.85,
+     "talk",
+     "sad"
+    ],
+    [
+     "jonathan",
+     0.6,
+     -0.7,
+     "idle",
+     "sad"
+    ],
+    [
+     "jay",
+     1.3,
+     -0.7,
+     "idle",
+     "sad"
+    ]
+   ],
+   "hero": [
+    0,
+    2.0,
+    -3.0,
+    1.0
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Jonathan: Kahit minsan lang po? Gusto ko rin po kasing matikman.",
+   "caption": "GUSTO KO RING MATIKMAN",
+   "set": "tindahan_prito",
+   "cast": [
+    [
+     "jonathan",
+     -0.5,
+     -0.65,
+     "talk",
+     "worried"
+    ],
+    [
+     "patrick",
+     0.6,
+     -0.85,
+     "idle",
+     "sad"
+    ]
+   ],
+   "hero": [
+    0,
+    2.0,
+    -3.0,
+    1.0
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Patrick: Huwag kang mag-alala, anak. Kapag nakatanggap si Tatay ng bonus ngayong Pasko, susubukan nating bumili. Basta magtipid muna tayo, ha?",
+   "caption": "BONUS NGAYONG PASKO",
+   "set": "tindahan_pasko",
+   "cast": [
+    [
+     "patrick",
+     -0.55,
+     -0.85,
+     "talk",
+     "happy"
+    ],
+    [
+     "jonathan",
+     0.55,
+     -0.7,
+     "idle",
+     "surprised"
+    ],
+    [
+     "jay",
+     1.3,
+     -0.7,
+     "idle",
+     "happy"
+    ]
+   ],
+   "hero": [
+    0,
+    2.0,
+    -3.0,
+    1.0
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Jonathan: Talaga po, Pa? Patrick: Oo naman, anak. Pangako, gagawin ni Tatay ang lahat ng makakaya niya.",
+   "caption": "PANGAKO NI TATAY",
+   "set": "tindahan_pasko",
+   "cast": [
+    [
+     "jonathan",
+     -0.55,
+     -0.65,
+     "bounce",
+     "grin"
+    ],
+    [
+     "patrick",
+     0.35,
+     -0.85,
+     "talk",
+     "proud"
+    ]
+   ],
+   "hero": [
+    0,
+    2.0,
+    -3.0,
+    1.0
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Masayang ngumiti si Jonathan sa sinabi ni Papa.",
+   "caption": "MASAYANG NGUMITI",
+   "set": "tindahan_pasko",
+   "cast": [
+    [
+     "jonathan",
+     -0.35,
+     -0.4,
+     "cheer",
+     "grin"
+    ],
+    [
+     "patrick",
+     0.85,
+     -0.85,
+     "idle",
+     "happy"
+    ],
+    [
+     "jay",
+     -0.95,
+     -0.75,
+     "idle",
+     "happy"
+    ]
+   ],
+   "hero": [
+    0,
+    2.0,
+    -3.0,
+    1.0
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Pero ako, nanatiling tahimik habang naglalakad. Nalulungkot ako.",
+   "caption": "NANATILING TAHIMIK AKO",
+   "set": "daan",
+   "cast": [
+    [
+     "jay",
+     -0.35,
+     -0.65,
+     "tiredWalk",
+     "sad"
+    ],
+    [
+     "patrick",
+     0.75,
+     -1.15,
+     "walk",
+     "neutral"
+    ],
+    [
+     "jonathan",
+     1.45,
+     -1.1,
+     "walk",
+     "happy"
+    ]
+   ],
+   "hero": null,
+   "size": "FS"
+  },
+  {
+   "text": "Hindi dahil sa hindi kami makakabili ng pritong manok, kundi dahil nakikita kong nahihirapan si Papa para lang maibigay sa amin ang mga pangunahing pangangailangan.",
+   "caption": "NAHIHIRAPAN SI PAPA",
+   "set": "daan",
+   "cast": [
+    [
+     "jay",
+     -0.75,
+     -0.65,
+     "idle",
+     "sad"
+    ],
+    [
+     "patrick",
+     0.65,
+     -0.9,
+     "tiredWalk",
+     "tired"
+    ]
+   ],
+   "hero": null,
+   "size": "FS"
+  },
+  {
+   "text": "Araw-araw siyang nagpapagod sa construction site. Minsan, umuuwi siyang pagod na pagod, halos hindi na makakilos sa sakit ng kanyang katawan.",
+   "caption": "PAGOD NA PAGOD SI PAPA",
+   "set": "uwi",
+   "cast": [
+    [
+     "patrick",
+     -0.35,
+     -0.8,
+     "slump",
+     "tired"
+    ],
+    [
+     "jay",
+     0.75,
+     -0.75,
+     "idle",
+     "worried"
+    ]
+   ],
+   "hero": null,
+   "size": "FS"
+  },
+  {
+   "text": "Pero kahit ganoon, kinabukasan ay papasok pa rin siya para kumita.",
+   "caption": "PAPASOK PA RIN SIYA",
+   "set": "construction",
+   "cast": [
+    [
+     "patrick",
+     0.1,
+     -0.85,
+     "walk",
+     "proud"
+    ],
+    [
+     "jay",
+     -1.0,
+     -0.8,
+     "wave",
+     "happy"
+    ],
+    [
+     "jonathan",
+     1.1,
+     -0.75,
+     "wave",
+     "happy"
+    ]
+   ],
+   "hero": null,
+   "size": "FS"
+  },
+  {
+   "text": "Alam kong gusto rin niyang ibigay sa amin ang mga bagay na gusto namin. Pero paano niya iyon magagawa kung halos lahat ng kanyang kinikita ay napupunta lang sa mga bayarin?",
+   "caption": "NAPUPUNTA LANG SA BAYARIN",
+   "set": "bayarin",
+   "cast": [
+    [
+     "jay",
+     -0.8,
+     -0.7,
+     "think",
+     "sad"
+    ],
+    [
+     "patrick",
+     0.55,
+     -0.85,
+     "shrug",
+     "worried"
+    ]
+   ],
+   "hero": [
+    0,
+    1.9,
+    -3.1,
+    1.05
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Sa panahon ngayon, patuloy na tumataas ang presyo ng mga bilihin. Kahit ang simpleng pagkain ay kailangan pang pagkasyahin sa maliit na perang natitira.",
+   "caption": "TUMATAAS ANG PRESYO",
+   "set": "palengke",
+   "cast": [
+    [
+     "jay",
+     -0.85,
+     -0.75,
+     "idle",
+     "worried"
+    ],
+    [
+     "patrick",
+     0.35,
+     -0.9,
+     "think",
+     "worried"
+    ],
+    [
+     "jonathan",
+     1.2,
+     -0.75,
+     "idle",
+     "sad"
+    ]
+   ],
+   "hero": null,
+   "size": "FS"
+  },
+  {
+   "text": "Hindi namin hinihiling na makabili ng mamahaling pagkain. Hindi rin namin pinapangarap na magkaroon ng maraming bagay.",
+   "caption": "HINDI MAMAHALING PAGKAIN",
+   "set": "hapag",
+   "cast": [
+    [
+     "jay",
+     -1.05,
+     -0.7,
+     "shrug",
+     "neutral"
+    ],
+    [
+     "patrick",
+     0.62,
+     -1.95,
+     "idle",
+     "neutral"
+    ],
+    [
+     "jonathan",
+     1.25,
+     -0.7,
+     "shrug",
+     "neutral"
+    ]
+   ],
+   "hero": [
+    0,
+    0.85,
+    -1.55,
+    0.55
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Ang gusto lang naman namin ay makakain ng isang buong pritong manok.",
+   "caption": "ISANG BUONG PRITONG MANOK",
+   "set": "hapag_manok",
+   "cast": [
+    [
+     "jay",
+     -1.05,
+     -0.7,
+     "present",
+     "happy"
+    ],
+    [
+     "patrick",
+     0.62,
+     -1.95,
+     "idle",
+     "happy"
+    ],
+    [
+     "jonathan",
+     1.25,
+     -0.7,
+     "cheer",
+     "grin"
+    ]
+   ],
+   "hero": [
+    -0.25,
+    1.05,
+    -1.55,
+    0.58
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Kahit isang beses lang sa buong buhay namin.",
+   "caption": "KAHIT ISANG BESES LANG",
+   "set": "hapag_manok",
+   "cast": [
+    [
+     "jonathan",
+     -0.6,
+     -0.65,
+     "point",
+     "grin"
+    ],
+    [
+     "jay",
+     0.65,
+     -0.7,
+     "idle",
+     "happy"
+    ]
+   ],
+   "hero": [
+    -0.25,
+    1.05,
+    -1.55,
+    0.58
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "At kung sakaling matupad man ang pangarap na iyon, ayos lang kahit hati-hati kaming tatlo ni Papa.",
+   "caption": "HATI-HATI KAMING TATLO",
+   "set": "hapag_manok",
+   "cast": [
+    [
+     "jay",
+     -1.05,
+     -0.7,
+     "present",
+     "happy"
+    ],
+    [
+     "patrick",
+     0.62,
+     -1.95,
+     "present",
+     "happy"
+    ],
+    [
+     "jonathan",
+     1.25,
+     -0.7,
+     "cheer",
+     "grin"
+    ]
+   ],
+   "hero": [
+    -0.25,
+    1.05,
+    -1.55,
+    0.58
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Dahil para sa amin, hindi mahalaga kung gaano karami ang pagkain sa aming hapag-kainan. Ang mahalaga, sama-sama kaming pamilya.",
+   "caption": "SAMA-SAMA KAMING PAMILYA",
+   "set": "hapag_manok",
+   "cast": [
+    [
+     "jay",
+     -1.0,
+     -0.7,
+     "cheer",
+     "grin"
+    ],
+    [
+     "patrick",
+     0.62,
+     -1.95,
+     "cheer",
+     "grin"
+    ],
+    [
+     "jonathan",
+     1.25,
+     -0.7,
+     "cheer",
+     "grin"
+    ]
+   ],
+   "hero": [
+    -0.25,
+    1.05,
+    -1.55,
+    0.58
+   ],
+   "size": "FS"
+  }
+ ],
+ "items": [
+  {
+   "type": "big_tree"
+  },
+  {
+   "type": "grass"
+  },
+  {
+   "type": "flowers"
+  },
+  {
+   "type": "house",
+   "p": [
+    -5.2,
+    0,
+    -6
+   ],
+   "ry": 0.45
+  },
+  {
+   "type": "house",
+   "p": [
+    6,
+    0,
+    -8.5
+   ],
+   "ry": -0.45
+  },
+  {
+   "type": "palm",
+   "p": [
+    -3.4,
+    0,
+    -8
+   ],
+   "ry": 0.45
+  },
+  {
+   "type": "palm",
+   "p": [
+    4.6,
+    0,
+    -9.5
+   ],
+   "ry": -0.5
+  },
+  {
+   "type": "bench",
+   "p": [
+    2.6,
+    0,
+    -3.3
+   ]
+  },
+  {
+   "type": "jar",
+   "p": [
+    3.4,
+    0,
+    -3.8
+   ]
+  },
+  {
+   "type": "clothesline",
+   "p": [
+    -5,
+    0,
+    -2.9
+   ]
+  },
+  {
+   "type": "pump",
+   "p": [
+    -2.9,
+    0,
+    -3.5
+   ]
+  }
+ ]
+}
