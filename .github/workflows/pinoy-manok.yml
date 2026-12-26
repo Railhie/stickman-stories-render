@@ -22,8 +22,7 @@ jobs:
           - { chunk: "3600", start: 3600, end: 4049 }
           - { chunk: "4050", start: 4050, end: 4499 }
           - { chunk: "4500", start: 4500, end: 4949 }
-          - { chunk: "4950", start: 4950, end: 5399 }
-          - { chunk: "5400", start: 5400, end: 5425 }
+          - { chunk: "4950", start: 4950, end: 5328 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
