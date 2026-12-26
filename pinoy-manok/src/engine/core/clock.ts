@@ -3,7 +3,9 @@
 import * as THREE from 'three';
 import {SHOT_START, OLD_TOTAL, SHOT_REAL, WORDS_REAL, END_REAL, VOICE_END, WARP, warp} from '@story/timeline';
 export const FPS = 30;
-export const TOTAL = Math.ceil(VOICE_END * 30);
+// Full video length incl. 0.6s tail after voice end (OLD_TOTAL = ceil(END_REAL*30));
+// VOICE_END-based TOTAL was 5,408, short of the 5,426-frame chunk plan / mixes.
+export const TOTAL = OLD_TOTAL;
 
 // ---------- math ----------
 export const cl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
