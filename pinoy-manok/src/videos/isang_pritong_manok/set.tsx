@@ -8,7 +8,7 @@ import {continueRender, delayRender, staticFile} from 'remotion';
 import type {Tod} from '../../engine/look/look';
 import {lookToon} from '../../engine/look/look';
 import {Fence, Clothesline} from '../../engine/kits/barrio/barrio';
-import {WORDS, CAPS} from './timeline';
+import {CAP_WORDS, CAP_CARDS} from './captions';
 import SCENE from './scene.json';
 import {rideX, RIDE_Z, paradeAt, dustAt, wheelRoll, rideDoor} from './ride';
 import {Vehicle2D} from './flat';
@@ -432,26 +432,34 @@ export const SetBefore: React.FC<P> = ({f}) => {
 </group>); };
 export const SetAfter: React.FC<P> = ({f}) => <Props f={f} />;
 
-// ---------------- captions: word-by-word pop, Anton, thick black outline (copied as-is from 04_mama_ofw) ----------------
+// ---------------- captions: short 2-4 word phrase cards, Anton, yellow active word ----------------
+// Full narration text (captions.ts, timed to existing Pedro word timings).
+// Whole card shown at once on ONE line, auto-sized to fit safe width — no
+// word-by-word build, no awkward line splits, no layout shift.
 let fontReady = false;
 const useFont = () => {
   const [h] = React.useState(() => (fontReady ? null : delayRender('caption font')));
   React.useEffect(() => { if (!h) return; const ff = new FontFace('CapFont', `url(${staticFile('fonts/Anton-Regular.ttf')})`);
     ff.load().then((x) => { (document as any).fonts.add(x); fontReady = true; continueRender(h); }).catch(() => continueRender(h)); }, [h]);
 };
-const clean = (w: string) => w.replace(/["“”,.;:…]/g, '').toUpperCase();
 export const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width, height}) => {
   useFont();
   const t = f / 30; let ci = -1;
-  for (let i = 0; i < CAPS.length; i++) if (WORDS[CAPS[i][0]][1] <= t + 0.02) ci = i;
+  for (let i = 0; i < CAP_CARDS.length; i++) if (CAP_WORDS[CAP_CARDS[i][0]][1] <= t + 0.02) ci = i;
   if (ci < 0) return null;
-  const [a, b] = CAPS[ci], end = WORDS[b][2] + 0.5, next = CAPS[ci + 1] ? WORDS[CAPS[ci + 1][0]][1] : 1e9;
+  const [a, b] = CAP_CARDS[ci], end = CAP_WORDS[b][2] + 0.45, next = CAP_CARDS[ci + 1] ? CAP_WORDS[CAP_CARDS[ci + 1][0]][1] : 1e9;
   if (t > Math.min(end, next)) return null;
-  const k = width / 1080, words = WORDS.slice(a, b + 1), split = stage(f).call === 'split';
-  return <div style={{position: 'absolute', left: 0, right: 0, top: height * (split ? 0.5 : 0.665), transform: 'translateY(-50%)', textAlign: 'center', padding: `0 ${34 * k}px`, lineHeight: 1.05}}>
-    {words.map((w, i) => { const dt = t - w[1] + 0.02; if (dt < 0) return null;
-      const sc = dt < 0.12 ? 0.6 + 0.65 * (dt / 0.12) : dt < 0.22 ? 1.25 - 0.25 * ((dt - 0.12) / 0.1) : 1, act = t >= w[1] && (i === words.length - 1 || t < words[i + 1][1]);
-      return <span key={i} style={{display: 'inline-block', margin: `0 ${12 * k}px`, transform: `scale(${sc})`, fontFamily: 'CapFont, Impact, "Arial Black", sans-serif', fontSize: 88 * k,
-        color: act ? '#ffe14a' : '#ffffff', WebkitTextStroke: `${15 * k}px #000`, paintOrder: 'stroke fill', textShadow: `0 ${7 * k}px 0 rgba(0,0,0,.85)`, letterSpacing: 1 * k}}>{clean(w[0])}</span>; })}
+  const k = width / 1080, words = CAP_WORDS.slice(a, b + 1), split = stage(f).call === 'split';
+  const chars = words.map((w) => w[0]).join(' ').length;
+  // Anton avg glyph ~0.46em + stroke; fit inside 88% of frame width, cap size for short cards.
+  const fontSize = Math.min(118 * k, (width * 0.88) / (chars * 0.5));
+  return <div style={{position: 'absolute', left: 0, right: 0, top: height * (split ? 0.5 : 0.665), transform: 'translateY(-50%)',
+    display: 'flex', justifyContent: 'center', alignItems: 'baseline', flexWrap: 'nowrap', whiteSpace: 'nowrap',
+    padding: `0 ${40 * k}px`, lineHeight: 1.05}}>
+    {words.map((w, i) => {
+      const act = t + 0.02 >= w[1] && (i === words.length - 1 || t + 0.02 < words[i + 1][1]);
+      return <span key={i} style={{margin: `0 ${9 * k}px`, fontFamily: 'CapFont, Impact, "Arial Black", sans-serif', fontSize,
+        color: act ? '#ffe14a' : '#ffffff', WebkitTextStroke: `${Math.max(6 * k, fontSize * 0.16)}px #000`, paintOrder: 'stroke fill',
+        textShadow: `0 ${6 * k}px 0 rgba(0,0,0,.85)`, letterSpacing: 1 * k}}>{w[0]}</span>; })}
   </div>;
 };
