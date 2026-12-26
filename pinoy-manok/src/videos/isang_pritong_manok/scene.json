@@ -14,8 +14,8 @@
  "hemiI": 0.85,
  "beats": [
   {
-   "text": "Hi! Ako nga pala si Jay.",
-   "caption": "AKO SI JAY",
+   "text": "Si Jay ay lumaki sa simpleng pamilya,",
+   "caption": "SI JAY",
    "set": "barrio",
    "cast": [
     [
@@ -30,7 +30,7 @@
    "size": "MS"
   },
   {
-   "text": "Ang tatay ko naman ay si Patrick, at mayroon akong nakababatang kapatid na si Jonathan.",
+   "text": "kasama ang tatay niyang si Patrick at ang bunsong kapatid na si Jonathan.",
    "caption": "SI PATRICK AT JONATHAN",
    "set": "barrio",
    "cast": [
@@ -60,7 +60,7 @@
    "size": "FS"
   },
   {
-   "text": "Simple lang ang buhay namin. Hindi kami mayaman, at minsan nga ay kailangan pa naming magtipid para lang may maihain sa hapag-kainan araw-araw.",
+   "text": "Simple lang ang buhay nila. Hindi sila mayaman, at minsan ay kailangan pa nilang magtipid para lang may maihain sa hapag-kainan araw-araw.",
    "caption": "SIMPLE LANG ANG BUHAY",
    "set": "hapag",
    "cast": [
@@ -95,8 +95,8 @@
    "size": "FS"
   },
   {
-   "text": "Si Papa ay isang construction worker. Araw-araw siyang nagtatrabaho sa ilalim ng mainit na sikat ng araw.",
-   "caption": "CONSTRUCTION WORKER SI PAPA",
+   "text": "Si Patrick ay isang construction worker. Araw-araw siyang nagtatrabaho sa ilalim ng mainit na sikat ng araw. Mabigat ang",
+   "caption": "CONSTRUCTION WORKER SI PATRICK",
    "set": "construction",
    "cast": [
     [
@@ -118,7 +118,7 @@
    "size": "FS"
   },
   {
-   "text": "Mabigat ang kanyang trabaho, pero tinitiis niya ang lahat para lang may maipakain sa amin.",
+   "text": "trabaho niya, pero tinitiis niya ang lahat para may maipakain sa mga anak.",
    "caption": "TINITIIS NIYA ANG LAHAT",
    "set": "construction",
    "cast": [
@@ -148,7 +148,7 @@
    "size": "FS"
   },
   {
-   "text": "Sa kabila ng kanyang pagsisikap, hindi pa rin sapat ang kinikita niya dahil marami kaming kailangang gastusin.",
+   "text": "Sa kabila ng pagsisikap niya, hindi pa rin sapat ang kinikita niya dahil marami silang gastusin:",
    "caption": "HINDI PA RIN SAPAT",
    "set": "bayarin",
    "cast": [
@@ -176,7 +176,7 @@
    "size": "FS"
   },
   {
-   "text": "May pambayad pa kami sa kuryente, tubig, renta sa bahay, at pambili ng pagkain.",
+   "text": "kuryente, tubig, renta sa bahay, at pagkain.",
    "caption": "KURYENTE TUBIG RENTA",
    "set": "bayarin",
    "cast": [
@@ -211,7 +211,7 @@
    "size": "FS"
   },
   {
-   "text": "Kaya naman, madalas ay simpleng ulam lang ang kinakain namin.",
+   "text": "Kaya naman, madalas ay simpleng ulam lang ang kinakain ng mag-aama.",
    "caption": "SIMPLENG ULAM LANG",
    "set": "hapag",
    "cast": [
@@ -246,7 +246,7 @@
    "size": "FS"
   },
   {
-   "text": "Pero may isang bagay kaming magkapatid na matagal nang pinapangarap. Ang makakain ng isang buong pritong manok.",
+   "text": "Pero may isang bagay ang magkapatid na matagal na nilang pinapangarap. Ang makakain ng isang buong pritong manok.",
    "caption": "ISANG BUONG PRITONG MANOK",
    "set": "hapag_manok",
    "cast": [
@@ -274,8 +274,8 @@
    "size": "FS"
   },
   {
-   "text": "Tuwing dumadaan kami sa tindahan ng mga lechon manok, palagi namin itong tinitingnan. Napapahinto kami dahil sa bango at itsura nito.",
-   "caption": "NAPAPAHINTO KAMI SA BANGO",
+   "text": "Tuwing dumadaan sila sa tindahan ng lechon manok, palagi nila itong tinitingnan. Napapahinto sila sa bango at itsura nito,",
+   "caption": "NAPAPAHINTO SILA SA BANGO",
    "set": "tindahan_lechon",
    "cast": [
     [
@@ -302,7 +302,7 @@
    "size": "FS"
   },
   {
-   "text": "Pero hanggang tingin lang kami dahil alam naming hindi namin kayang bilhin iyon.",
+   "text": "pero hanggang tingin lang sila dahil hindi nila kayang bilhin iyon.",
    "caption": "HANGGANG TINGIN LANG",
    "set": "tindahan_lechon",
    "cast": [
@@ -337,7 +337,7 @@
    "size": "FS"
   },
   {
-   "text": "Isang araw, habang naglalakad kaming tatlo pauwi mula sa palengke, napadaan na naman kami sa isang tindahan ng pritong manok.",
+   "text": "Isang araw, habang naglalakad silang tatlo pauwi mula sa palengke, napadaan na naman sila sa isang tindahan ng pritong manok.",
    "caption": "PAUWI MULA SA PALENGKE",
    "set": "palengke",
    "cast": [
@@ -367,7 +367,7 @@
    "size": "FS"
   },
   {
-   "text": "Napatingin si Jonathan sa mga nakasabit na manok sa loob ng tindahan.",
+   "text": "Napatingin si Jonathan sa mga nakasabit na manok. Sinabi",
    "caption": "MGA NAKASABIT NA MANOK",
    "set": "tindahan_prito",
    "cast": [
@@ -402,7 +402,7 @@
    "size": "FS"
   },
   {
-   "text": "Jonathan: Pa, ang sarap siguro kung makakakain tayo niyan.",
+   "text": "niya sa ama na ang sarap siguro kung makakakain din sila niyan.",
    "caption": "ANG SARAP SIGURO",
    "set": "tindahan_prito",
    "cast": [
@@ -410,7 +410,7 @@
      "jonathan",
      -0.55,
      -0.7,
-     "talk",
+     "present",
      "grin"
     ],
     [
@@ -430,15 +430,15 @@
    "size": "FS"
   },
   {
-   "text": "Patrick: Oo naman, anak. Masarap talaga iyan.",
-   "caption": "MASARAP TALAGA IYAN",
+   "text": "Ngumiti si Patrick at sumang-ayon, dahil masarap talaga iyon.",
+   "caption": "MASARAP TALAGA IYON",
    "set": "tindahan_prito",
    "cast": [
     [
      "patrick",
      -0.45,
      -0.85,
-     "talk",
+     "present",
      "happy"
     ],
     [
@@ -458,8 +458,8 @@
    "size": "FS"
   },
   {
-   "text": "Jonathan: Pa, kailan kaya tayo makakabili niyan? Kahit isa lang po.",
-   "caption": "KAHIT ISA LANG PO",
+   "text": "Tinanong ni Jonathan kung kailan kaya sila makakabili niyan, kahit isa lang.",
+   "caption": "KAHIT ISA LANG",
    "set": "tindahan_prito",
    "cast": [
     [
@@ -473,7 +473,7 @@
      "jonathan",
      -0.05,
      -0.65,
-     "talk",
+     "present",
      "worried"
     ],
     [
@@ -493,7 +493,7 @@
    "size": "FS"
   },
   {
-   "text": "Napahinto si Papa at ngumiti nang bahagya.",
+   "text": "Napahinto si Patrick at ngumiti nang bahagya.",
    "caption": "NGUMITI NANG BAHAGYA",
    "set": "tindahan_prito",
    "cast": [
@@ -528,15 +528,15 @@
    "size": "FS"
   },
   {
-   "text": "Patrick: Pasensya na, anak. Hindi pa kaya ng pera ni Tatay ngayon. Marami pa tayong kailangang bayaran sa bahay.",
-   "caption": "HINDI PA KAYA NI TATAY",
+   "text": "Humingi siya ng pasensya at ipinaliwanag na hindi pa kaya ng pera niya ngayon, dahil marami pa silang bayaran sa bahay.",
+   "caption": "HINDI PA KAYA NI PATRICK",
    "set": "tindahan_prito",
    "cast": [
     [
      "patrick",
      -0.5,
      -0.85,
-     "talk",
+     "present",
      "sad"
     ],
     [
@@ -563,15 +563,15 @@
    "size": "FS"
   },
   {
-   "text": "Jonathan: Kahit minsan lang po? Gusto ko rin po kasing matikman.",
-   "caption": "GUSTO KO RING MATIKMAN",
+   "text": "Nagtanong ulit si Jonathan kung kahit minsan lang, dahil gusto rin niyang matikman ito.",
+   "caption": "GUSTO RIN NIYANG MATIKMAN",
    "set": "tindahan_prito",
    "cast": [
     [
      "jonathan",
      -0.5,
      -0.65,
-     "talk",
+     "present",
      "worried"
     ],
     [
@@ -591,7 +591,7 @@
    "size": "FS"
   },
   {
-   "text": "Patrick: Huwag kang mag-alala, anak. Kapag nakatanggap si Tatay ng bonus ngayong Pasko, susubukan nating bumili. Basta magtipid muna tayo, ha?",
+   "text": "Pinakalma ni Patrick ang bunso. Kapag nakatanggap daw siya ng bonus ngayong Pasko, susubukan nilang bumili, basta magtipid muna sila.",
    "caption": "BONUS NGAYONG PASKO",
    "set": "tindahan_pasko",
    "cast": [
@@ -599,7 +599,7 @@
      "patrick",
      -0.55,
      -0.85,
-     "talk",
+     "present",
      "happy"
     ],
     [
@@ -626,8 +626,8 @@
    "size": "FS"
   },
   {
-   "text": "Jonathan: Talaga po, Pa? Patrick: Oo naman, anak. Pangako, gagawin ni Tatay ang lahat ng makakaya niya.",
-   "caption": "PANGAKO NI TATAY",
+   "text": "Tinanong ni Jonathan kung talaga ba iyon. Ngumiti si Patrick at nangakong gagawin niya ang lahat ng makakaya niya.",
+   "caption": "PANGAKO NI PATRICK",
    "set": "tindahan_pasko",
    "cast": [
     [
@@ -641,7 +641,7 @@
      "patrick",
      0.35,
      -0.85,
-     "talk",
+     "present",
      "proud"
     ]
    ],
@@ -654,7 +654,7 @@
    "size": "FS"
   },
   {
-   "text": "Masayang ngumiti si Jonathan sa sinabi ni Papa.",
+   "text": "Masayang ngumiti si Jonathan sa pangako ng ama.",
    "caption": "MASAYANG NGUMITI",
    "set": "tindahan_pasko",
    "cast": [
@@ -689,8 +689,8 @@
    "size": "FS"
   },
   {
-   "text": "Pero ako, nanatiling tahimik habang naglalakad. Nalulungkot ako.",
-   "caption": "NANATILING TAHIMIK AKO",
+   "text": "Pero si Jay, nanatiling tahimik habang naglalakad. Nalulungkot si Jay,",
+   "caption": "NANATILING TAHIMIK SI JAY",
    "set": "daan",
    "cast": [
     [
@@ -719,8 +719,8 @@
    "size": "FS"
   },
   {
-   "text": "Hindi dahil sa hindi kami makakabili ng pritong manok, kundi dahil nakikita kong nahihirapan si Papa para lang maibigay sa amin ang mga pangunahing pangangailangan.",
-   "caption": "NAHIHIRAPAN SI PAPA",
+   "text": "hindi dahil hindi sila makakabili ng pritong manok, kundi dahil nakikita niyang nahihirapan ang ama para maibigay ang mga pangunahing pangangailangan nila.",
+   "caption": "NAHIHIRAPAN SI PATRICK",
    "set": "daan",
    "cast": [
     [
@@ -742,8 +742,8 @@
    "size": "FS"
   },
   {
-   "text": "Araw-araw siyang nagpapagod sa construction site. Minsan, umuuwi siyang pagod na pagod, halos hindi na makakilos sa sakit ng kanyang katawan.",
-   "caption": "PAGOD NA PAGOD SI PAPA",
+   "text": "Araw-araw nagpapagod si Patrick sa construction site. Minsan, umuuwi siyang pagod na pagod, halos hindi makakilos sa sakit ng katawan.",
+   "caption": "PAGOD NA PAGOD SI PATRICK",
    "set": "uwi",
    "cast": [
     [
@@ -765,7 +765,7 @@
    "size": "FS"
   },
   {
-   "text": "Pero kahit ganoon, kinabukasan ay papasok pa rin siya para kumita.",
+   "text": "Pero kinabukasan, papasok pa rin siya para kumita.",
    "caption": "PAPASOK PA RIN SIYA",
    "set": "construction",
    "cast": [
@@ -795,7 +795,7 @@
    "size": "FS"
   },
   {
-   "text": "Alam kong gusto rin niyang ibigay sa amin ang mga bagay na gusto namin. Pero paano niya iyon magagawa kung halos lahat ng kanyang kinikita ay napupunta lang sa mga bayarin?",
+   "text": "Alam ni Jay na gusto rin ng ama na ibigay ang mga gusto nila. Pero paano, kung halos lahat ng kinikita niya ay napupunta lang sa bayarin?",
    "caption": "NAPUPUNTA LANG SA BAYARIN",
    "set": "bayarin",
    "cast": [
@@ -853,7 +853,7 @@
    "size": "FS"
   },
   {
-   "text": "Hindi namin hinihiling na makabili ng mamahaling pagkain. Hindi rin namin pinapangarap na magkaroon ng maraming bagay.",
+   "text": "Hindi hinihiling ng magkapatid ang mamahaling pagkain, ni maraming bagay.",
    "caption": "HINDI MAMAHALING PAGKAIN",
    "set": "hapag",
    "cast": [
@@ -888,7 +888,7 @@
    "size": "FS"
   },
   {
-   "text": "Ang gusto lang naman namin ay makakain ng isang buong pritong manok.",
+   "text": "Ang gusto lang naman nila ay makakain ng isang buong pritong manok.",
    "caption": "ISANG BUONG PRITONG MANOK",
    "set": "hapag_manok",
    "cast": [
@@ -923,7 +923,7 @@
    "size": "FS"
   },
   {
-   "text": "Kahit isang beses lang sa buong buhay namin.",
+   "text": "Kahit isang beses lang sa buong buhay nila.",
    "caption": "KAHIT ISANG BESES LANG",
    "set": "hapag_manok",
    "cast": [
@@ -951,8 +951,8 @@
    "size": "FS"
   },
   {
-   "text": "At kung sakaling matupad man ang pangarap na iyon, ayos lang kahit hati-hati kaming tatlo ni Papa.",
-   "caption": "HATI-HATI KAMING TATLO",
+   "text": "At kung matupad man iyon, ayos lang kahit hati-hati silang tatlo.",
+   "caption": "HATI-HATI SILANG TATLO",
    "set": "hapag_manok",
    "cast": [
     [
@@ -986,8 +986,8 @@
    "size": "FS"
   },
   {
-   "text": "Dahil para sa amin, hindi mahalaga kung gaano karami ang pagkain sa aming hapag-kainan. Ang mahalaga, sama-sama kaming pamilya.",
-   "caption": "SAMA-SAMA KAMING PAMILYA",
+   "text": "Dahil para sa kanila, hindi mahalaga kung gaano karami ang pagkain sa kanilang hapag-kainan. Ang mahalaga, sama-sama silang pamilya.",
+   "caption": "SAMA-SAMA SILANG PAMILYA",
    "set": "hapag_manok",
    "cast": [
     [
