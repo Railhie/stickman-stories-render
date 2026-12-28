@@ -31,7 +31,7 @@ export function stage(f: number): Stage {
     // walkers actually travel (leg swing matches movement); others weight-shift in place
     const dx = walking ? 0.34 * Math.sin(f * 0.045 + seed) : 0.07 * Math.sin(f * 0.09 + seed * 2);
     return {
-      who, p: [x * 0.85 + dx, 0, z] as V3, act, expr: expr === 'neutral' ? (['grin', 'surprised', 'happy'] as const)[(slot + j) % 3] : expr, lf: s.lf % 33, seed,
+      who, p: [x * 1.3 + dx, 0, Math.max(z, -0.75)] as V3, act, expr: expr === 'neutral' ? (['grin', 'surprised', 'happy'] as const)[(slot + j) % 3] : expr, lf: s.lf % 33, seed,
       view: walking ? 'side' as const : 'front' as const,
       dir: walking ? (Math.cos(f * 0.045 + seed) >= 0 ? 1 : -1) as 1 | -1 : undefined,
       pace: who === 'jonathan' ? 1.9 : 1.55,
