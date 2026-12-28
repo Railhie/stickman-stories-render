@@ -325,9 +325,11 @@ function applyDrive(p: Pose, c: PersonP, dir: number, S: number) {
 }
 
 function viseme(f: number, s: number): Vis {
-  const k = Math.floor((f + s * 5) / 4), h = hash(k * 7.13 + s);
-  if (Math.floor((f + s * 11) / 3) % 6 === 5) return 'M';
-  return h < 0.12 ? 'M' : h < 0.55 ? 'A' : h < 0.8 ? 'E' : 'O';
+  // v4 Lata-calm: mouth follows narrator cadence (~word rate), mostly small/closed,
+  // brief open on stressed syllables. No constant big grin.
+  const k = Math.floor(f / 9), h = hash(k * 7.13 + s);
+  if (f % 9 >= 6) return 'M';
+  return h < 0.45 ? 'M' : h < 0.8 ? 'E' : h < 0.95 ? 'A' : 'O';
 }
 export function computePose(c: PersonP, f: number, view: View, dir: number, cam?: THREE.Vector3): Pose {
   const L = LOOKS[c.who], s = c.seed ?? (c.who.length * 1.37 + c.p[0] * 3.1 + c.p[2] * 1.7);
@@ -337,23 +339,20 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
     const q = ACTS[c.from.act]({...ctx, lf: 999}); q.expr = c.from.expr ?? p.expr;
     p = blend(q, p, sm(c.k ?? 1));
   }
-  if (c.talk) { p.vis = viseme(f, s); p.hd += 0.03 * Math.sin(f * 0.37 + s); p.hy += 0.005 * Math.abs(Math.sin(f * 0.5 + s)); p.brow += 0.012 * Math.pow(pos(Math.sin(f * 0.21 + s)), 3); }
-  { // MOTION v2 (Railhie 2026-12-28: 'parang hindi sila nagalaw'): nobody is ever still.
+  if (c.talk) { p.vis = viseme(f, s); p.hd += 0.01 * Math.sin(f * 0.12 + s); p.brow += 0.004 * Math.pow(pos(Math.sin(f * 0.08 + s)), 3); }
+  { // MOTION v4 LATA-CALM: gentle breathing/sway only. Gesture/expression held per beat.
     const t = f / 30, ph = TAU * t + s * 2.39, walking = /walk/i.test(c.act ?? '');
-    p.y += walking ? 0.01*Math.abs(Math.sin(ph*1.4)) : 0.035 * pos(Math.sin(ph * 1.35)); p.sq *= 1 + 0.045*Math.sin(ph*1.35+0.5);
-    p.x += 0.045 * Math.sin(ph * 0.8); p.tilt += 0.09 * Math.sin(ph * 0.8 + 0.6); p.lean += 0.06*Math.sin(ph*0.8);
-    p.hd += 0.17 * Math.sin(ph * 1.1 + 1.1); p.hy += 0.025 * Math.sin(ph * 2.2);
-    p.brow += 0.035 * pos(Math.sin(ph * 1.6 + 0.4));
-    p.look += 0.65 * Math.sin(ph * 0.65 + 2.0); p.lookY += 0.03 * Math.sin(ph * 1.4);
-    p.tsy *= 1 + 0.04 * Math.sin(ph * 1.5);
-    const sw1 = Math.sin(ph * 1.25), sw2 = Math.sin(ph * 1.25 + Math.PI);
-    p.aL = [p.aL[0] + 0.22 * sw1, p.aL[1] + 0.3 * pos(sw2), p.aL[2] + 0.18 * sw1];
-    p.aR = [p.aR[0] + 0.22 * sw2, p.aR[1] + 0.3 * pos(sw1), p.aR[2] - 0.18 * sw2];
-    if (!walking && !c.sit && !c.drive) { const ws2 = Math.sin(ph * 0.55);
-      p.lL = [p.lL[0] + 0.03 * ws2, p.lL[1] - 0.06 * pos(ws2), p.lL[2], Math.max(p.lL[3], 0.13 * pos(ws2))];
-      p.lR = [p.lR[0] - 0.03 * ws2, p.lR[1] - 0.06 * pos(-ws2), p.lR[2], Math.max(p.lR[3], 0.13 * pos(-ws2))]; }
-    if (!c.talk) { const k = Math.floor((f + s * 13) / 11), h = hash(k * 3.71 + s);
-      p.vis = h < 0.3 ? 'M' : h < 0.55 ? 'E' : h < 0.85 ? 'A' : 'O'; } // mouth keeps changing shape (narrator-only: no lip-sync claim)
+    p.y += walking ? 0.006*Math.abs(Math.sin(ph*0.9)) : 0.008 * pos(Math.sin(ph * 0.45));
+    p.sq *= 1 + 0.01*Math.sin(ph*0.45+0.5);
+    p.x += 0.012 * Math.sin(ph * 0.3); p.tilt += 0.02 * Math.sin(ph * 0.3 + 0.6);
+    p.hd += 0.04 * Math.sin(ph * 0.4 + 1.1); p.hy += 0.006 * Math.sin(ph * 0.8);
+    p.brow += 0.008 * pos(Math.sin(ph * 0.5 + 0.4));
+    p.look += 0.15 * Math.sin(ph * 0.25 + 2.0); p.lookY += 0.008 * Math.sin(ph * 0.5);
+    p.tsy *= 1 + 0.01 * Math.sin(ph * 0.5);
+    const sw1 = Math.sin(ph * 0.45), sw2 = Math.sin(ph * 0.45 + Math.PI);
+    p.aL = [p.aL[0] + 0.05 * sw1, p.aL[1] + 0.06 * pos(sw2), p.aL[2]];
+    p.aR = [p.aR[0] + 0.05 * sw2, p.aR[1] + 0.06 * pos(sw1), p.aR[2]];
+    if (!c.talk) p.vis = 'M'; // non-focal mouths closed, Lata-readable
     p.blink = p.blink || blinkAt(f, s + 4.7);
   }
   if (c.hold && cam) applyGrip(p, c, view, dir, cam, L.scale ?? 1);
@@ -402,7 +401,7 @@ function mat(p: PartTex, far = false) {
 }
 const Part: React.FC<{p: PartTex; x?: number; y?: number; z?: number; sx?: number; sy?: number; far?: boolean}> = ({p, x = 0, y = 0, z = 0, sx = 1, sy = 1, far}) =>
   <mesh geometry={unit} material={mat(p, far)} position={[(p.w / 2 - p.ax) * sx + x, (p.ay - p.h / 2) * sy + y, z]} scale={[p.w * sx, p.h * sy, 1]} layers={NOINK} />;
-const IF: React.FC<{t: InkFill; sy?: number; far?: boolean; z?: number}> = ({t, sy = 1, far, z = 0}) => <><Part p={t.ink} sy={sy} far={far} z={z} /><Part p={t.fill} sy={sy} far={far} z={z + 0.0015} /></>;
+const IF: React.FC<{t: InkFill; sx?: number; sy?: number; far?: boolean; z?: number}> = ({t, sx = 1, sy = 1, far, z = 0}) => <><Part p={t.ink} sx={sx} sy={sy} far={far} z={z} /><Part p={t.fill} sx={sx} sy={sy} far={far} z={z + 0.0015} /></>;
 
 const ZT: Record<View, {lL: number; lR: number; body: number; aL: number; aR: number; head: number}> = {
   front: {lL: 0, lR: 0.0004, body: 0.012, aL: 0.02, aR: 0.026, head: 0.036},
@@ -437,7 +436,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
       <IF t={thigh} sy={1 - l[3]} far={far} />
       <group position={[0, -SK.T * (1 - l[3]), 0]} rotation={[0, 0, s * l[1]]}>
         <IF t={shin} far={far} />
-        <group position={[0, -SK.S, 0]} rotation={[0, 0, -s * (l[0] + l[1]) + s * l[2]]}><IF t={foot} far={far} z={0.0002} /></group>
+        <group position={[0, -SK.S, 0]} rotation={[0, 0, -s * (l[0] + l[1]) + s * l[2]]}><IF t={foot} sx={c.who === 'jonathan' ? 2.7 : 1.7} sy={c.who === 'jonathan' ? 2.1 : 1.5} far={far} z={0.0002} /></group>
       </group>
     </group>);
   const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean) => {

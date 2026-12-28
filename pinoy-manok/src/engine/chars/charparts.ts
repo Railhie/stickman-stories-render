@@ -99,7 +99,7 @@ export const LOOKS: Record<Who, Look> = {
   nonoy: {skin: '#a8714a', hair: '#1a1210', hairStyle: 'kid', outfit: 'kid', main: '#d0532f', second: '#3d5a8a', accent: '#f2b234', scale: 0.62, headK: 1.12, shoe: '#2a2630'},
   jay: {skin: '#a8714a', hair: '#1a1210', hairStyle: 'kid', outfit: 'kid', main: '#1f8f9c', second: '#3d4a66', accent: '#f2b234', scale: 0.78, headK: 1.08, shoe: '#2a2630'},
   patrick: {skin: '#8a5a38', hair: '#1e1612', hairStyle: 'part', hat: 'cap', hatCol: '#f2b234', outfit: 'overalls', main: '#e8dcc2', second: '#4f6f8a', accent: '#d0532f', mustache: true, bigArms: true, wide: 1.12, shoe: '#3a2620'},
-  jonathan: {skin: '#b98258', hair: '#1a1210', hairStyle: 'kid', outfit: 'kid', main: '#f2b234', second: '#b2391f', accent: '#1f8f9c', scale: 0.6, headK: 1.14, shoe: '#2a2630'},
+  jonathan: {skin: '#b98258', hair: '#1a1210', hairStyle: 'kid', outfit: 'kid', main: '#f2b234', second: '#b2391f', accent: '#1f8f9c', scale: 0.6, headK: 1.14, shoe: '#a63d2a'},
   tatay: {skin: '#93603e', hair: '#1e1612', hairStyle: 'part', outfit: 'vest', main: '#5f8a6a', second: '#5f8a6a', accent: '#5f8a6a', pants: '#3d4a66', noTie: true, mustache: true, wide: 1.08, shoe: '#3a2620'},
   isra: {skin: '#b88458', hair: '#2a1a12', hairStyle: 'part', hat: 'shelm', hatCol: '#9a7444', hatBand: '#5a3a1e', outfit: 'tunic', main: '#4f6f9a', second: '#e0cfa8', accent: '#5a3a22', armor: 'leather', beard: '#2a1a12', scale: 1.0, shoe: '#4a2a18'},
   isra2: {skin: '#9a6640', hair: '#1e1410', hairStyle: 'part', hat: 'shelm', hatCol: '#8a6a40', hatBand: '#5a3a1e', outfit: 'tunic', main: '#7a8a4a', second: '#e0cfa8', accent: '#5a3a22', armor: 'leather', scale: 0.98, shoe: '#4a2a18'},

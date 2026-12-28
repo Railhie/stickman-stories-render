@@ -285,6 +285,91 @@ const Daan = () => <group>
   </group>)}
 </group>;
 
+// ---- Sapatos ni Bunso sets (Lata locked style: detailed lit 3D, original) ----
+export const Shoe = ({p, c = '#3a3a42', butas, s = 1, ry = 0}: {p: V3; c?: string; butas?: boolean; s?: number; ry?: number}) => <group position={p} scale={s} rotation={[0, ry, 0]}>
+  <B p={[0, 0.05, 0]} s={[0.24, 0.09, 0.62]} c="#f4f1ea" />
+  <O p={[0, 0.16, -0.05]} s={[0.24, 0.2, 0.58]} c={c} />
+  <O p={[0, 0.13, 0.24]} s={[0.22, 0.14, 0.22]} c={c} />
+  <B p={[0, 0.24, -0.22]} s={[0.2, 0.16, 0.18]} c={c} />
+  {range(3).map((i) => <B key={i} p={[0, 0.25 - i * 0.015, -0.02 + i * 0.11]} s={[0.16, 0.025, 0.045]} c="#ffffff" />)}
+  {butas && <group><O p={[0.02, 0.2, 0.3]} s={[0.13, 0.1, 0.1]} c="#f4f1ea" /><O p={[0.02, 0.23, 0.33]} s={[0.09, 0.07, 0.06]} c="#e8b08a" /></group>}
+</group>;
+const Rain = () => <group>{range(70).map((i) => { const x = -3.4 + (i * 0.37) % 6.8, y = 0.6 + ((i * 1.31) % 3.4);
+  return <Stick key={i} a={[x, y, -1.6 - (i % 5) * 0.35]} b={[x - 0.06, y - 0.34, -1.6 - (i % 5) * 0.35]} r={0.008} c="#bfe4ff" />; })}
+  {[-2.2, -0.9, 0.6, 1.9].map((x) => <C key={x} p={[x, 0.03, -0.9]} s={[1.15, 0.025, 0.55]} c="#7fb6d9" />)}</group>;
+const EskwelaUlan = () => <group>
+  <B p={[0, 2.2, -4.2]} s={[9, 4.4, 0.35]} c="#f2d8a0" />
+  <B p={[0, 4.15, -4.0]} s={[9.2, 0.35, 0.9]} c="#2f6f4f" />
+  {[-3.1, -1.05, 1.05, 3.1].map((x) => <group key={x}><B p={[x, 2.75, -3.98]} s={[1.35, 1.35, 0.08]} c="#f4ead6" />
+    <B p={[x, 2.75, -3.92]} s={[1.12, 1.12, 0.04]} c="#9fc8e8" />
+    <B p={[x, 2.75, -3.88]} s={[0.05, 1.12, 0.02]} c="#f4ead6" /><B p={[x, 2.75, -3.88]} s={[1.12, 0.05, 0.02]} c="#f4ead6" /></group>)}
+  <Sign p={[0, 3.62, -3.95]} w={3.6} h={0.58} text="ESKWELA" bg="#1f6a3a" />
+  {[-2.15, 2.15].map((x) => <group key={x}><B p={[x, 1.25, -3.1]} s={[0.34, 2.5, 0.34]} c="#c9a45e" />
+    <O p={[x, 2.62, -3.1]} s={[0.34, 0.34, 0.34]} c="#ffd98a" /></group>)}
+  <B p={[0, 2.42, -3.1]} s={[4.65, 0.16, 0.2]} c="#7a4a28" />
+  {range(11).map((i) => <B key={i} p={[-2.0 + i * 0.4, 1.05, -3.18]} s={[0.07, 2.1, 0.07]} c="#8d9096" />)}
+  <B p={[0, 0.55, -3.18]} s={[4.3, 0.09, 0.09]} c="#8d9096" />
+  <Rain />
+  </group>;
+const Classroom = () => <group>
+  <B p={[0, 2.3, -3.6]} s={[10, 4.6, 0.3]} c="#e8dcc0" />
+  <B p={[0, 0.03, -0.6]} s={[10, 0.06, 6.2]} c="#b07a44" />
+  {range(17).map((i) => <B key={i} p={[-4.8 + i * 0.6, 0.07, -0.6]} s={[0.03, 0.01, 6.2]} c="#7a4a28" />)}
+  <B p={[0, 2.75, -3.4]} s={[5.2, 2.1, 0.1]} c="#7a4a28" /><B p={[0, 2.75, -3.32]} s={[4.85, 1.8, 0.05]} c="#24503c" />
+  <Sign p={[-1.1, 3.25, -3.26]} w={2.2} h={0.42} text="ABC 123" bg="#24503c" fg="#ffffff" />
+  {range(4).map((i) => <B key={i} p={[-1.7 + (i % 2) * 1.9, 2.55 - Math.floor(i / 2) * 0.45, -3.26]} s={[1.55 - (i % 2) * 0.4, 0.06, 0.02]} c="#e8f2e8" />)}
+  {[-3.3, 3.3].map((x) => <group key={x} position={[x, 2.8, -3.4]}><B p={[0, 0, 0]} s={[1.25, 1.5, 0.08]} c="#f4ead6" />
+    <B p={[0, 0, 0.05]} s={[1.0, 1.25, 0.04]} c="#bfe4ff" /><B p={[0, 0, 0.08]} s={[0.05, 1.25, 0.02]} c="#f4ead6" /></group>)}
+  {[-2.45, 2.45].map((x) => <group key={x} position={[x, 0, -1.95]}>
+    <B p={[0, 0.72, 0]} s={[1.35, 0.09, 0.75]} c="#c9a45e" />
+    {[-0.55, 0.55].map((lx) => <B key={lx} p={[lx, 0.36, 0]} s={[0.09, 0.72, 0.65]} c="#7a4a28" />)}
+    <B p={[-0.3, 0.82, 0]} s={[0.5, 0.07, 0.36]} c="#d94f3a" /><B p={[0.32, 0.82, 0.05]} s={[0.42, 0.06, 0.3]} c="#2e8fc4" />
+    <C p={[0.05, 0.86, -0.2]} s={[0.12, 0.18, 0.12]} c="#ffd23f" /></group>)}
+  
+</group>;
+const Kwarto = ({gabi, kahon, bago}: {gabi?: boolean; kahon?: boolean; bago?: boolean}) => <group>
+  <B p={[0, 2.3, -3.5]} s={[10, 4.6, 0.3]} c={gabi ? '#6a5a7a' : '#e6c68e'} />
+  <B p={[0, 0.65, -3.32]} s={[10, 1.3, 0.06]} c="#9a6a3a" />
+  {range(25).map((i) => <B key={i} p={[-4.8 + i * 0.4, 0.65, -3.28]} s={[0.04, 1.3, 0.02]} c="#6b4426" />)}
+  <B p={[0, 0.03, -0.6]} s={[10, 0.06, 6.2]} c="#a8763e" />
+  {range(17).map((i) => <B key={'f' + i} p={[-4.8 + i * 0.6, 0.07, -0.6]} s={[0.03, 0.01, 6.2]} c="#7a4a28" />)}
+  <group position={[1.85, 2.65, -3.32]}><B p={[0, 0, 0]} s={[1.6, 1.4, 0.08]} c="#f4ead6" />
+    <B p={[0, 0, 0.05]} s={[1.35, 1.15, 0.04]} c={gabi ? '#2c4468' : '#bfe4ff'} />
+    {gabi ? <O p={[0.32, 0.28, 0.09]} s={[0.32, 0.32, 0.03]} c="#f6efdc" /> : <O p={[0.35, 0.3, 0.07]} s={[0.34, 0.34, 0.03]} c="#ffe9a0" />}
+    {[-0.9, 0.9].map((x) => <B key={x} p={[x, -0.05, 0.09]} s={[0.38, 1.65, 0.06]} c="#c4332e" />)}</group>
+  {/* banig higaan */}
+  <B p={[-0.9, 0.09, -1.75]} s={[3.1, 0.1, 1.35]} c="#d8b978" />
+  {range(8).map((i) => <B key={i} p={[-2.25 + i * 0.39, 0.15, -1.75]} s={[0.18, 0.02, 1.35]} c={i % 2 ? '#c8432a' : '#3fae5a'} />)}
+  <B p={[-2.15, 0.24, -1.75]} s={[0.62, 0.22, 0.85]} c="#f4ead6" />
+  <B p={[-0.55, 0.2, -1.75]} s={[1.7, 0.14, 1.2]} c="#2e8fc4" />
+  {gabi && <group>{/* tali panukat sa paa + lampara */}
+    <Stick a={[-0.15, 0.34, -1.35]} b={[0.55, 0.3, -1.15]} r={0.022} c="#ffd23f" />
+    {range(6).map((i) => <B key={i} p={[-0.02 + i * 0.11, 0.34, -1.31 + i * 0.035]} s={[0.025, 0.05, 0.025]} c="#c4332e" />)}
+    <group position={[2.35, 0, -2.0]}><Stick a={[0, 0, 0]} b={[0, 1.5, 0]} r={0.035} c="#5a3a22" />
+      <mesh geometry={new THREE.ConeGeometry(0.4, 0.42, 16, 1, true)} material={mat('#e8a51c')} position={[0, 1.66, 0]} castShadow />
+      <O p={[0, 1.52, 0]} s={[0.2, 0.24, 0.2]} c="#ffd98a" /></group></group>}
+  {(kahon || bago) && <group position={[0.95, 0, -1.15]}>
+    <B p={[0, 0.26, 0]} s={[1.15, 0.52, 0.8]} c="#e8456a" />
+    <B p={[0, 0.56, -0.42]} s={[1.15, 0.08, 0.55]} c="#c4335e" r={[-0.7, 0, 0]} />
+    <Sign p={[0, 0.28, 0.42]} w={0.85} h={0.3} text="SAPATOS" bg="#e8456a" fg="#ffffff" />
+    {bago && <group><Shoe p={[-0.34, 0.52, 0.12]} c="#e8456a" s={1.55} ry={0.18} /><Shoe p={[0.36, 0.52, 0.18]} c="#e8456a" s={1.55} ry={-0.12} />
+      {range(8).map((i) => <O key={i} p={[-0.6 + i * 0.17, 0.95 + (i % 3) * 0.14, 0.25]} s={[0.07, 0.07, 0.03]} c="#ffd23f" />)}</group>}
+  </group>}
+  {!kahon && !bago && <group><Shoe p={[1.35, 0.02, -0.75]} butas s={1.25} ry={0.3} /><Shoe p={[1.95, 0.02, -0.65]} butas s={1.25} ry={-0.2} /></group>}
+</group>;
+const Resibo = () => <group>
+  <B p={[0, 2.3, -3.5]} s={[10, 4.6, 0.3]} c="#e6c68e" />
+  <B p={[0, 0.03, -0.6]} s={[10, 0.06, 6.2]} c="#a8763e" />
+  <group position={[0.62, 0.95, -0.35]} rotation={[0, -0.18, 0.08]} scale={0.85}>
+    <B p={[0, 0, 0]} s={[1.05, 1.75, 0.04]} c="#fffdf4" />
+    <Sign p={[0, 0.66, 0.04]} w={0.9} h={0.32} text="RESIBO" bg="#fffdf4" fg="#2a2630" />
+    {range(6).map((i) => <B key={i} p={[0, 0.3 - i * 0.19, 0.04]} s={[0.82 - (i % 2) * 0.22, 0.05, 0.02]} c="#9a958c" />)}
+    <O p={[0.3, -0.68, 0.04]} s={[0.3, 0.3, 0.03]} c="#d0392f" />
+  </group>
+  <group position={[-1.55, 0, -1.3]}><B p={[0, 0.26, 0]} s={[1.15, 0.52, 0.8]} c="#e8456a" />
+    <Shoe p={[-0.32, 0.52, 0.12]} c="#e8456a" s={1.5} ry={0.18} /><Shoe p={[0.34, 0.52, 0.18]} c="#e8456a" s={1.5} ry={-0.12} /></group>
+</group>;
+
 export const Backdrop = ({kind}: {kind: string}) => {
   if (kind === 'tindahan_lechon') return <Tindahan name="LECHON MANOK" />;
   if (kind === 'tindahan_prito') return <Tindahan name="PRITONG MANOK" />;
@@ -296,6 +381,13 @@ export const Backdrop = ({kind}: {kind: string}) => {
   if (kind === 'bayarin') return <Bayarin />;
   if (kind === 'uwi') return <Uwi />;
   if (kind === 'daan') return <Daan />;
+  if (kind === 'eskwela_ulan') return <EskwelaUlan />;
+  if (kind === 'classroom') return <Classroom />;
+  if (kind === 'kwarto_gabi') return <Kwarto gabi />;
+  if (kind === 'kwarto_umaga') return <Kwarto />;
+  if (kind === 'kwarto_kahon') return <Kwarto kahon />;
+  if (kind === 'kwarto_bago') return <Kwarto bago />;
+  if (kind === 'resibo') return <Resibo />;
   return null;
 };
-export const INTERIOR_SETS = new Set(['hapag', 'hapag_manok', 'bayarin', 'uwi']);
+export const INTERIOR_SETS = new Set(['hapag', 'hapag_manok', 'bayarin', 'uwi', 'classroom', 'kwarto_gabi', 'kwarto_umaga', 'kwarto_kahon', 'kwarto_bago', 'resibo']);

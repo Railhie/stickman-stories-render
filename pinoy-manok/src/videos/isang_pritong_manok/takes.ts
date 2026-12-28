@@ -18,17 +18,17 @@ export const TAKES: Take[] = SCENE.beats.map((b: any, i: number) => {
   // CU/MCU (character 50-80% frame height, reference grammar) or tight pair MCU,
   // hard reframe every 1.1s, strong push + arc, settle pop at each cut.
   const cast: string[] = b.cast.map((c: any[]) => c[0]);
-  const az0 = i % 2 ? 10 : -10;
+  const az0 = i % 2 ? 6 : -6;
   const keys: any[] = [];
-  for (let t = 0, k = 0; t < DUR[i] - 0.3; t += 1.1, k++) {
+  for (let t = 0, k = 0; t < DUR[i] - 0.3; t += 2.3, k++) {
     const focal = cast[(i + k) % cast.length];
     const pair = cast.length > 1 ? [focal, cast[(i + k + 1) % cast.length]] : cast;
     const mode = k % 3;
     keys.push(mode === 2 && cast.length > 1
-      ? K(R['b' + i] + t, pair, 'MCU', k % 2 ? az0 : -az0, 6, 38, {push: 1.22, move: 'arc', dur: 0.45, settle: [0.12, 0.22]})
-      : K(R['b' + i] + t, [focal], 'MCU', k % 2 ? -az0 : az0, 7, 38, {push: 1.3, move: 'arc', dur: 0.45, settle: [0.14, 0.22]}));
+      ? K(R['b' + i] + t, pair, 'FS', k % 2 ? az0 : -az0, 4, 38, {push: 1.06, move: 'arc', dur: 0.9, settle: [0.03, 0.5]})
+      : K(R['b' + i] + t, [focal], 'FS', k % 2 ? -az0 : az0, 4, 38, {push: 1.06, move: 'arc', dur: 0.9, settle: [0.03, 0.5]}));
   }
-  if (!keys.length) keys.push(K(R['b' + i], [cast[0]], 'MCU', az0, 7, 38, {push: 1.3, move: 'arc', dur: 0.45}));
+  if (!keys.length) keys.push(K(R['b' + i], [cast[0]], 'FS', az0, 5, 38, {push: 1.06, move: 'arc', dur: 0.9}));
   return {name: 'b' + i, keys};
 });
 export const KICKS: Kick[] = [];
