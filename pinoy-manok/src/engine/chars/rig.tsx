@@ -95,11 +95,12 @@ const legFront = (ph: number, lift = 0.3): Leg => [0.035, 0, 0, lift * Math.pow(
 function idle(c: Ctx): Pose {
   const p = base(), t = c.t, s = c.s;
   const br = Math.sin((TAU * t) / 3.3 + s), ws = Math.sin((TAU * t) / 6.4 + s * 2.3);
-  p.tsy = 1 + 0.014 * br; p.sh = 0.005 * br; p.hy = 0.004 * br;
-  p.x = 0.01 * ws; p.tilt = -0.02 * ws; p.hd = 0.03 * Math.sin((TAU * t) / 4.7 + s * 1.7) + 0.02 * ws;
+  p.tsy = 1 + 0.03 * br; p.sh = 0.014 * br; p.hy = 0.012 * br; p.y = 0.016 * pos(br);
+  p.x = 0.035 * ws; p.tilt = -0.055 * ws; p.hd = 0.09 * Math.sin((TAU * t) / 2.9 + s * 1.7) + 0.05 * ws; p.brow = 0.012 * pos(Math.sin((TAU * t) / 2.3 + s)); p.lookY = 0.012 * Math.sin((TAU * t) / 3.7 + s * 2.1);
   const la = Math.sin((TAU * t) / 3.3 + s - 0.7);           // arms follow the breath with a lag
-  p.aL = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0]; p.aR = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0];
-  p.lL = [0.035, 0, 0, 0.035 * pos(ws)]; p.lR = [0.035, 0, 0, 0.035 * pos(-ws)];
+  const ga = Math.sin((TAU * t) / 1.9 + s * 1.3), gb = Math.sin((TAU * t) / 2.6 + s * 2.7);
+  p.aL = [0.16 + 0.14 * ga, 0.35 + 0.3 * pos(gb), 0.06 * ga]; p.aR = [0.16 + 0.14 * gb, 0.35 + 0.3 * pos(ga), -0.06 * gb]; p.hL = p.hR = 'open';
+  p.lL = [0.05, -0.04 * pos(ws), 0, 0.14 * pos(ws)]; p.lR = [0.05, -0.04 * pos(-ws), 0, 0.14 * pos(-ws)];
   if (c.view === 'side') { p.lL = [0.06, -0.06, 0, 0]; p.lR = [-0.05 + 0.02 * ws, -0.04, 0, 0]; p.aL = [-0.08, 0.15, 0]; p.aR = [0.06 + 0.02 * la, 0.18, 0]; }
   const g = Math.floor((c.f + s * 40) / 70); p.look = (hash(g + s) - 0.5) * 0.8 * (hash(g * 3 + s) > 0.5 ? 1 : 0);   // occasional glances
   p.blink = blinkAt(c.f, s);
@@ -324,7 +325,7 @@ function applyDrive(p: Pose, c: PersonP, dir: number, S: number) {
 }
 
 function viseme(f: number, s: number): Vis {
-  const k = Math.floor((f + s * 5) / 3), h = hash(k * 7.13 + s);
+  const k = Math.floor((f + s * 5) / 4), h = hash(k * 7.13 + s);
   if (Math.floor((f + s * 11) / 3) % 6 === 5) return 'M';
   return h < 0.12 ? 'M' : h < 0.55 ? 'A' : h < 0.8 ? 'E' : 'O';
 }
@@ -337,6 +338,24 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
     p = blend(q, p, sm(c.k ?? 1));
   }
   if (c.talk) { p.vis = viseme(f, s); p.hd += 0.03 * Math.sin(f * 0.37 + s); p.hy += 0.005 * Math.abs(Math.sin(f * 0.5 + s)); p.brow += 0.012 * Math.pow(pos(Math.sin(f * 0.21 + s)), 3); }
+  { // MOTION v2 (Railhie 2026-12-28: 'parang hindi sila nagalaw'): nobody is ever still.
+    const t = f / 30, ph = TAU * t + s * 2.39, walking = /walk/i.test(c.act ?? '');
+    p.y += walking ? 0.01*Math.abs(Math.sin(ph*1.4)) : 0.035 * pos(Math.sin(ph * 1.35)); p.sq *= 1 + 0.045*Math.sin(ph*1.35+0.5);
+    p.x += 0.045 * Math.sin(ph * 0.8); p.tilt += 0.09 * Math.sin(ph * 0.8 + 0.6); p.lean += 0.06*Math.sin(ph*0.8);
+    p.hd += 0.17 * Math.sin(ph * 1.1 + 1.1); p.hy += 0.025 * Math.sin(ph * 2.2);
+    p.brow += 0.035 * pos(Math.sin(ph * 1.6 + 0.4));
+    p.look += 0.65 * Math.sin(ph * 0.65 + 2.0); p.lookY += 0.03 * Math.sin(ph * 1.4);
+    p.tsy *= 1 + 0.04 * Math.sin(ph * 1.5);
+    const sw1 = Math.sin(ph * 1.25), sw2 = Math.sin(ph * 1.25 + Math.PI);
+    p.aL = [p.aL[0] + 0.22 * sw1, p.aL[1] + 0.3 * pos(sw2), p.aL[2] + 0.18 * sw1];
+    p.aR = [p.aR[0] + 0.22 * sw2, p.aR[1] + 0.3 * pos(sw1), p.aR[2] - 0.18 * sw2];
+    if (!walking && !c.sit && !c.drive) { const ws2 = Math.sin(ph * 0.55);
+      p.lL = [p.lL[0] + 0.03 * ws2, p.lL[1] - 0.06 * pos(ws2), p.lL[2], Math.max(p.lL[3], 0.13 * pos(ws2))];
+      p.lR = [p.lR[0] - 0.03 * ws2, p.lR[1] - 0.06 * pos(-ws2), p.lR[2], Math.max(p.lR[3], 0.13 * pos(-ws2))]; }
+    if (!c.talk) { const k = Math.floor((f + s * 13) / 11), h = hash(k * 3.71 + s);
+      p.vis = h < 0.3 ? 'M' : h < 0.55 ? 'E' : h < 0.85 ? 'A' : 'O'; } // mouth keeps changing shape (narrator-only: no lip-sync claim)
+    p.blink = p.blink || blinkAt(f, s + 4.7);
+  }
   if (c.hold && cam) applyGrip(p, c, view, dir, cam, L.scale ?? 1);
   if (c.basket && !c.hold) applyCarry(p, c, view, L.scale ?? 1);
   if (c.sit) { if (view === 'side') { p.lL = [-1.45, 1.4, 0, 0]; p.lR = [-1.4, 1.35, 0, 0]; } else { p.lL = [0.16, 0, 0, 0.82]; p.lR = [0.16, 0, 0, 0.82]; }

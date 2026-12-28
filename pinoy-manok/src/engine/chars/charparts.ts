@@ -888,9 +888,9 @@ export function mouthTex(m: MouthK, v: Vis): PartTex {
     }
     if (talkOpen) {
       // FACES: talking shapes stay small (A ~14 % HW); only 'grin' opens wide
-      if (v === 'A') openD(m === 'grin' ? 0.058 : 0.036, m === 'grin' ? 0.065 : 0.045, m === 'grin');
-      else if (v === 'E') openD(m === 'grin' ? 0.06 : 0.038, 0.026, m === 'grin');
-      else { g.beginPath(); ell(g, 0.003, 0.01, 0.019, 0.025); g.fillStyle = '#6a1e2a'; g.fill(); inkS(g, L); }
+      if (v === 'A') openD(0.062, 0.07, true);
+      else if (v === 'E') openD(0.064, 0.038, true);
+      else { g.beginPath(); ell(g, 0.003, 0.012, 0.032, 0.04); g.fillStyle = '#6a1e2a'; g.fill(); inkS(g, L); }
       return;
     }
     g.beginPath();
