@@ -1,11 +1,9 @@
 import SCENE from './scene.json';
 export const FPS = 30;
-// Narrator-only Part 1 retimed to Pedro voice (pause-trimmed 177.326s, voice end 177.006s + 0.6s tail).
-// Beat starts from silence-VAD speech-time alignment; see
-// your_files/isang-pritong-manok/voice/pedro-narrator-only-word-timings.json
-export const STARTS: number[] = [0.0, 1.837, 6.47, 14.547, 21.705, 26.133, 31.521, 34.997, 39.458, 45.952, 52.848, 56.932, 64.262, 67.83, 71.306, 75.218, 80.123, 82.854, 89.085, 94.202, 102.804, 109.299, 112.406, 116.834, 125.395, 133.734, 137.072, 144.804, 153.57, 158.113, 162.139, 164.698, 169.044];
-export const DUR: number[] = [1.837, 4.633, 8.077, 7.158, 4.428, 5.388, 3.476, 4.461, 6.494, 6.896, 4.084, 7.33, 3.568, 3.476, 3.912, 4.905, 2.731, 6.231, 5.117, 8.602, 6.495, 3.107, 4.428, 8.561, 8.339, 3.338, 7.732, 8.766, 4.543, 4.026, 2.559, 4.346, 8.562];
-const TOTAL_S = 177.606;
+// Part 2 narrator-only, Pedro trimmed 162.157s + 0.6s tail. Starts from word timings beats.
+export const STARTS: number[] = [0.0, 5.748, 7.189, 12.664, 14.805, 19.085, 21.664, 25.363, 29.296, 33.633, 35.688, 38.827, 42.106, 45.595, 47.924, 50.579, 56.794, 62.922, 68.11, 71.485, 73.534, 81.326, 84.052, 88.576, 90.064, 93.069, 95.668, 98.994, 102.366, 107.234, 109.002, 113.986, 117.498, 120.854, 125.321, 127.883, 131.723, 134.939, 137.314, 144.246, 147.048, 152.399, 154.307, 159.969];
+export const DUR: number[] = [5.748, 1.441, 5.475, 2.141, 4.28, 2.579, 3.699, 3.933, 4.337, 2.055, 3.139, 3.279, 3.489, 2.329, 2.655, 6.215, 6.128, 5.188, 3.375, 2.049, 7.792, 2.726, 4.524, 1.488, 3.005, 2.599, 3.326, 3.372, 4.868, 1.768, 4.984, 3.512, 3.356, 4.467, 2.562, 3.84, 3.216, 2.375, 6.932, 2.802, 5.351, 1.908, 5.662, 5.031];
+const TOTAL_S = 165.0;
 export const OLD_TOTAL = Math.ceil(TOTAL_S * 30);
 export const WORDS: [string, number, number][] = SCENE.beats.flatMap((b: any, i: number) => {
   const ws = b.caption.split(/\s+/), iv = Math.min(0.55, (DUR[i] - 0.35) / ws.length);
@@ -18,6 +16,6 @@ export const SHOT_START: Record<string, number> = Object.fromEntries(STARTS.map(
 export const SHOT_REAL: Record<string, number> = Object.fromEntries(STARTS.map((s, i) => ['b' + i, s]));
 export const WORDS_REAL = WORDS;
 export const END_REAL = TOTAL_S;
-export const VOICE_END = 177.006;
+export const VOICE_END = 162.157;
 export const WARP: [number, number][] = [[0, 0], [TOTAL_S, TOTAL_S]];
 export const warp = (t: number) => t;
