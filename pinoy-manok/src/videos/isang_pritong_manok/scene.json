@@ -1,397 +1,397 @@
 {
-  "title": "Sapatos ni Bunso",
-  "ground": "dirt",
-  "sky": [
-    "#2f66c4",
-    "#77aae6",
-    "#ffe3b8"
-  ],
-  "cloud": "rgba(255,238,218,.9)",
-  "fog": "#f1d9b8",
-  "sun": "#ffd59a",
-  "sunI": 2.3,
-  "ambI": 0.16,
-  "hemiI": 0.85,
-  "beats": [
-    {
-      "text": "Butas na ang sapatos ni Bunso, pero hindi siya nagrereklamo kahit kailan.",
-      "caption": "BUTAS ANG SAPATOS",
-      "set": "eskwela_ulan",
-      "cast": [
-        [
-          "jonathan",
-          0,
-          -0.7,
-          "point",
-          "sad"
-        ]
-      ],
-      "hero": [
-        0,
-        1.4,
-        -2.4,
-        0.85
-      ],
-      "size": "MCU"
-    },
-    {
-      "text": "Araw-araw, pumapasok siya sa eskwela kahit pumapasok na ang tubig sa paa niya tuwing umuulan.",
-      "caption": "TUBIG SA PAA",
-      "set": "eskwela_ulan",
-      "cast": [
-        [
-          "jonathan",
-          -0.4,
-          -0.7,
-          "walk",
-          "sad"
-        ],
-        [
-          "jay",
-          0.8,
-          -0.8,
-          "idle",
-          "worried"
-        ]
-      ],
-      "hero": [
-        0,
-        1.4,
-        -2.4,
-        0.85
-      ],
-      "size": "MCU"
-    },
-    {
-      "text": "Tinatawanan siya ng mga kaklase niya dahil nakikita na ang medyas niya, pero ngumingiti lang siya at sinasabing okay lang, sanay na siya.",
-      "caption": "OKAY LANG AKO",
-      "set": "classroom",
-      "cast": [
-        [
-          "jonathan",
-          0,
-          -0.7,
-          "present",
-          "happy"
-        ],
-        [
-          "jay",
-          -1.1,
-          -0.8,
-          "idle",
-          "surprised"
-        ]
-      ],
-      "hero": [
-        0,
-        1.4,
-        -2.4,
-        0.85
-      ],
-      "size": "MCU"
-    },
-    {
-      "text": "Hindi niya alam, nakikita pala ni Tatay ang lahat tuwing umaga.",
-      "caption": "NAKIKITA NI TATAY",
-      "set": "kwarto_umaga",
-      "cast": [
-        [
-          "patrick",
-          -0.7,
-          -0.8,
-          "think",
-          "worried"
-        ],
-        [
-          "jonathan",
-          0.7,
-          -0.7,
-          "idle",
-          "neutral"
-        ]
-      ],
-      "hero": [
-        0,
-        1.4,
-        -2.4,
-        0.85
-      ],
-      "size": "MCU"
-    },
-    {
-      "text": "Tuwing gabi, habang mahimbing na natutulog si Bunso, dahan-dahang sinusukat ni Tatay ang paa niya gamit ang isang pirasong tali.",
-      "caption": "SINUKAT NG TALI",
-      "set": "kwarto_gabi",
-      "cast": [
-        [
-          "patrick",
-          -0.6,
-          -0.8,
-          "point",
-          "neutral"
-        ],
-        [
-          "jonathan",
-          0.8,
-          -0.7,
-          "idle",
-          "happy"
-        ]
-      ],
-      "hero": [
-        0,
-        1.4,
-        -2.4,
-        0.85
-      ],
-      "size": "MCU"
-    },
-    {
-      "text": "Nag-overtime si Tatay sa construction kahit pagod na pagod na ang katawan niya,",
-      "caption": "NAG-OVERTIME SI TATAY",
-      "set": "construction",
-      "cast": [
-        [
-          "patrick",
-          0,
-          -0.8,
-          "present",
-          "worried"
-        ]
-      ],
-      "hero": [
-        0,
-        1.4,
-        -2.4,
-        0.85
-      ],
-      "size": "MCU"
-    },
-    {
-      "text": "at hindi muna siya kumakain ng tanghalian para lang makatipid ng pera.",
-      "caption": "HINDI KUMAIN NG TANGHALIAN",
-      "set": "construction",
-      "cast": [
-        [
-          "patrick",
-          0,
-          -0.8,
-          "think",
-          "sad"
-        ]
-      ],
-      "hero": [
-        0,
-        1.4,
-        -2.4,
-        0.85
-      ],
-      "size": "MCU"
-    },
-    {
-      "text": "Isang umaga, may kahon sa tabi ng higaan ni Bunso.",
-      "caption": "MAY KAHON",
-      "set": "kwarto_kahon",
-      "cast": [
-        [
-          "jonathan",
-          0,
-          -0.7,
-          "point",
-          "surprised"
-        ]
-      ],
-      "hero": [
-        0,
-        1.4,
-        -2.4,
-        0.85
-      ],
-      "size": "MCU"
-    },
-    {
-      "text": "Pagbukas niya, bagong sapatos!",
-      "caption": "BAGONG SAPATOS",
-      "set": "kwarto_bago",
-      "cast": [
-        [
-          "jonathan",
-          0,
-          -0.7,
-          "present",
-          "happy"
-        ],
-        [
-          "patrick",
-          1.1,
-          -0.9,
-          "idle",
-          "happy"
-        ]
-      ],
-      "hero": [
-        0,
-        1.4,
-        -2.4,
-        0.85
-      ],
-      "size": "MCU"
-    },
-    {
-      "text": "Napaiyak siya sa tuwa at mahigpit na niyakap si Tatay.",
-      "caption": "NIYAKAP SI TATAY",
-      "set": "kwarto_bago",
-      "cast": [
-        [
-          "jonathan",
-          -0.4,
-          -0.7,
-          "present",
-          "happy"
-        ],
-        [
-          "patrick",
-          0.6,
-          -0.8,
-          "present",
-          "happy"
-        ]
-      ],
-      "hero": [
-        0,
-        1.4,
-        -2.4,
-        0.85
-      ],
-      "size": "MCU"
-    },
-    {
-      "text": "Pero may nakita siyang resibo sa loob ng kahon.",
-      "caption": "MAY RESIBO",
-      "set": "resibo",
-      "cast": [
-        [
-          "jonathan",
-          -0.6,
-          -0.7,
-          "point",
-          "surprised"
-        ]
-      ],
-      "hero": [
-        0,
-        1.4,
-        -2.4,
-        0.85
-      ],
-      "size": "MCU"
-    },
-    {
-      "text": "Hindi pala binili ni Tatay ang sapatos na iyon. Saan niya ito nakuha?",
-      "caption": "SAAN NIYA NAKUHA",
-      "set": "kwarto_umaga",
-      "cast": [
-        [
-          "jonathan",
-          -0.6,
-          -0.7,
-          "think",
-          "worried"
-        ],
-        [
-          "patrick",
-          0.7,
-          -0.8,
-          "idle",
-          "neutral"
-        ]
-      ],
-      "hero": [
-        0,
-        1.4,
-        -2.4,
-        0.85
-      ],
-      "size": "MCU"
-    }
-  ],
-  "items": [
-    {
-      "type": "big_tree"
-    },
-    {
-      "type": "grass"
-    },
-    {
-      "type": "flowers"
-    },
-    {
-      "type": "house",
-      "p": [
-        -5.2,
-        0,
-        -6
-      ],
-      "ry": 0.45
-    },
-    {
-      "type": "house",
-      "p": [
-        6,
-        0,
-        -8.5
-      ],
-      "ry": -0.45
-    },
-    {
-      "type": "palm",
-      "p": [
-        -3.4,
-        0,
-        -8
-      ],
-      "ry": 0.45
-    },
-    {
-      "type": "palm",
-      "p": [
-        4.6,
-        0,
-        -9.5
-      ],
-      "ry": -0.5
-    },
-    {
-      "type": "bench",
-      "p": [
-        2.6,
-        0,
-        -3.3
-      ]
-    },
-    {
-      "type": "jar",
-      "p": [
-        3.4,
-        0,
-        -3.8
-      ]
-    },
-    {
-      "type": "clothesline",
-      "p": [
-        -5,
-        0,
-        -2.9
-      ]
-    },
-    {
-      "type": "pump",
-      "p": [
-        -2.9,
-        0,
-        -3.5
-      ]
-    }
-  ]
+ "title": "Sapatos ni Bunso",
+ "ground": "dirt",
+ "sky": [
+  "#2f66c4",
+  "#77aae6",
+  "#ffe3b8"
+ ],
+ "cloud": "rgba(255,238,218,.9)",
+ "fog": "#f1d9b8",
+ "sun": "#ffd59a",
+ "sunI": 2.3,
+ "ambI": 0.16,
+ "hemiI": 0.85,
+ "beats": [
+  {
+   "text": "Butas na ang sapatos ni Bunso, pero hindi siya nagrereklamo kahit kailan.",
+   "caption": "BUTAS ANG SAPATOS",
+   "set": "eskwela_ulan",
+   "cast": [
+    [
+     "jonathan",
+     0,
+     -0.7,
+     "point",
+     "sad"
+    ]
+   ],
+   "hero": [
+    0,
+    1.4,
+    -2.4,
+    0.85
+   ],
+   "size": "MCU"
+  },
+  {
+   "text": "Araw-araw, pumapasok siya sa eskwela kahit pumapasok na ang tubig sa paa niya tuwing umuulan.",
+   "caption": "TUBIG SA PAA",
+   "set": "eskwela_ulan",
+   "cast": [
+    [
+     "jonathan",
+     -0.33,
+     -0.7,
+     "walk",
+     "sad"
+    ],
+    [
+     "jay",
+     0.33,
+     -0.8,
+     "idle",
+     "worried"
+    ]
+   ],
+   "hero": [
+    0,
+    1.4,
+    -2.4,
+    0.85
+   ],
+   "size": "MCU"
+  },
+  {
+   "text": "Tinatawanan siya ng mga kaklase niya dahil nakikita na ang medyas niya, pero ngumingiti lang siya at sinasabing okay lang, sanay na siya.",
+   "caption": "OKAY LANG AKO",
+   "set": "classroom",
+   "cast": [
+    [
+     "jonathan",
+     0.3,
+     -0.7,
+     "present",
+     "happy"
+    ],
+    [
+     "jay",
+     -0.3,
+     -0.8,
+     "idle",
+     "surprised"
+    ]
+   ],
+   "hero": [
+    0,
+    1.4,
+    -2.4,
+    0.85
+   ],
+   "size": "MCU"
+  },
+  {
+   "text": "Hindi niya alam, nakikita pala ni Tatay ang lahat tuwing umaga.",
+   "caption": "NAKIKITA NI TATAY",
+   "set": "kwarto_umaga",
+   "cast": [
+    [
+     "patrick",
+     -0.39,
+     -0.8,
+     "think",
+     "worried"
+    ],
+    [
+     "jonathan",
+     0.39,
+     -0.7,
+     "idle",
+     "neutral"
+    ]
+   ],
+   "hero": [
+    0,
+    1.4,
+    -2.4,
+    0.85
+   ],
+   "size": "MCU"
+  },
+  {
+   "text": "Tuwing gabi, habang mahimbing na natutulog si Bunso, dahan-dahang sinusukat ni Tatay ang paa niya gamit ang isang pirasong tali.",
+   "caption": "SINUKAT NG TALI",
+   "set": "kwarto_gabi",
+   "cast": [
+    [
+     "patrick",
+     -0.39,
+     -0.8,
+     "point",
+     "neutral"
+    ],
+    [
+     "jonathan",
+     0.39,
+     -0.7,
+     "idle",
+     "happy"
+    ]
+   ],
+   "hero": [
+    0,
+    1.4,
+    -2.4,
+    0.85
+   ],
+   "size": "MCU"
+  },
+  {
+   "text": "Nag-overtime si Tatay sa construction kahit pagod na pagod na ang katawan niya,",
+   "caption": "NAG-OVERTIME SI TATAY",
+   "set": "construction",
+   "cast": [
+    [
+     "patrick",
+     0,
+     -0.8,
+     "present",
+     "worried"
+    ]
+   ],
+   "hero": [
+    0,
+    1.4,
+    -2.4,
+    0.85
+   ],
+   "size": "MCU"
+  },
+  {
+   "text": "at hindi muna siya kumakain ng tanghalian para lang makatipid ng pera.",
+   "caption": "HINDI KUMAIN NG TANGHALIAN",
+   "set": "construction",
+   "cast": [
+    [
+     "patrick",
+     0,
+     -0.8,
+     "think",
+     "sad"
+    ]
+   ],
+   "hero": [
+    0,
+    1.4,
+    -2.4,
+    0.85
+   ],
+   "size": "MCU"
+  },
+  {
+   "text": "Isang umaga, may kahon sa tabi ng higaan ni Bunso.",
+   "caption": "MAY KAHON",
+   "set": "kwarto_kahon",
+   "cast": [
+    [
+     "jonathan",
+     0,
+     -0.7,
+     "point",
+     "surprised"
+    ]
+   ],
+   "hero": [
+    0,
+    1.4,
+    -2.4,
+    0.85
+   ],
+   "size": "MCU"
+  },
+  {
+   "text": "Pagbukas niya, bagong sapatos!",
+   "caption": "BAGONG SAPATOS",
+   "set": "kwarto_bago",
+   "cast": [
+    [
+     "jonathan",
+     -0.25,
+     -0.7,
+     "present",
+     "happy"
+    ],
+    [
+     "patrick",
+     0.72,
+     -0.9,
+     "idle",
+     "happy"
+    ]
+   ],
+   "hero": [
+    0,
+    1.4,
+    -2.4,
+    0.85
+   ],
+   "size": "MCU"
+  },
+  {
+   "text": "Napaiyak siya sa tuwa at mahigpit na niyakap si Tatay.",
+   "caption": "NIYAKAP SI TATAY",
+   "set": "kwarto_bago",
+   "cast": [
+    [
+     "jonathan",
+     -0.28,
+     -0.7,
+     "present",
+     "happy"
+    ],
+    [
+     "patrick",
+     0.28,
+     -0.8,
+     "present",
+     "happy"
+    ]
+   ],
+   "hero": [
+    0,
+    1.4,
+    -2.4,
+    0.85
+   ],
+   "size": "MCU"
+  },
+  {
+   "text": "Pero may nakita siyang resibo sa loob ng kahon.",
+   "caption": "MAY RESIBO",
+   "set": "resibo",
+   "cast": [
+    [
+     "jonathan",
+     -0.6,
+     -0.7,
+     "point",
+     "surprised"
+    ]
+   ],
+   "hero": [
+    0,
+    1.4,
+    -2.4,
+    0.85
+   ],
+   "size": "MCU"
+  },
+  {
+   "text": "Hindi pala binili ni Tatay ang sapatos na iyon. Saan niya ito nakuha?",
+   "caption": "SAAN NIYA NAKUHA",
+   "set": "kwarto_umaga",
+   "cast": [
+    [
+     "jonathan",
+     -0.36,
+     -0.7,
+     "think",
+     "worried"
+    ],
+    [
+     "patrick",
+     0.36,
+     -0.8,
+     "idle",
+     "neutral"
+    ]
+   ],
+   "hero": [
+    0,
+    1.4,
+    -2.4,
+    0.85
+   ],
+   "size": "MCU"
+  }
+ ],
+ "items": [
+  {
+   "type": "big_tree"
+  },
+  {
+   "type": "grass"
+  },
+  {
+   "type": "flowers"
+  },
+  {
+   "type": "house",
+   "p": [
+    -5.2,
+    0,
+    -6
+   ],
+   "ry": 0.45
+  },
+  {
+   "type": "house",
+   "p": [
+    6,
+    0,
+    -8.5
+   ],
+   "ry": -0.45
+  },
+  {
+   "type": "palm",
+   "p": [
+    -3.4,
+    0,
+    -8
+   ],
+   "ry": 0.45
+  },
+  {
+   "type": "palm",
+   "p": [
+    4.6,
+    0,
+    -9.5
+   ],
+   "ry": -0.5
+  },
+  {
+   "type": "bench",
+   "p": [
+    2.6,
+    0,
+    -3.3
+   ]
+  },
+  {
+   "type": "jar",
+   "p": [
+    3.4,
+    0,
+    -3.8
+   ]
+  },
+  {
+   "type": "clothesline",
+   "p": [
+    -5,
+    0,
+    -2.9
+   ]
+  },
+  {
+   "type": "pump",
+   "p": [
+    -2.9,
+    0,
+    -3.5
+   ]
+  }
+ ]
 }

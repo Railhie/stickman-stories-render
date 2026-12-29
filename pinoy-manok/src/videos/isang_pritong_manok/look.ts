@@ -7,7 +7,7 @@ export const TOD: [number, Tod][] = [[0, 'golden']];
 export const INTERIOR = {shots: [] as string[], centre: [0, 0] as [number, number], pool: [0, 0, 0] as [number, number, number],
   lamp: [0, 2.3, 0] as [number, number, number], lampPt: [0, 2.25, 0] as [number, number, number], cool: [0, 2.2, 0] as [number, number, number], warm: [0, 2.7, 0] as [number, number, number]};
 export const MOOD = (_f: number) => 0;
-const base: StoryLight = {bg: '#7fb0e8', amb: '#dfe6ff', ambI: 0.16, skyFill: '#bcd2ff', groundFill: '#a9764a', hemiI: 0.85, sun: '#ffd59a', sunI: 2.3, sunOff: [-9, 8, 5], tint: '#fff0dd', shadows: true};
+const base: StoryLight = {bg: '#7fb0e8', amb: '#dfe6ff', ambI: 0.16, skyFill: '#bcd2ff', groundFill: '#a9764a', hemiI: 0.85, sun: '#ffd59a', sunI: 2.95, sunOff: [-9, 8, 5], tint: '#fff0dd', shadows: true};
 export function lightFor(_loc: Loc, _st: Stage): StoryLight { return base; }
 export function LIGHT(f: number, _rt: number): StoryLight {
   let i = 0; while (i + 1 < STARTS.length && STARTS[i + 1] * 30 <= f) i++;
@@ -21,4 +21,4 @@ export function LIGHT(f: number, _rt: number): StoryLight {
   return base;
 }
 export const SKIN = 'look';
-export const GRADE = 'contrast(1.1) saturate(0.85) brightness(1.0)';
+export const GRADE = 'contrast(1.12) saturate(1.08) brightness(1.0)';
