@@ -453,7 +453,7 @@ export const Caption: React.FC<{f: number; width: number; height: number}> = ({f
   const chars = words.map((w) => w[0]).join(' ').length;
   // Anton avg glyph ~0.46em + stroke; fit inside 88% of frame width, cap size for short cards.
   const fontSize = Math.min(118 * k, (width * 0.88) / (chars * 0.5));
-  return <div style={{position: 'absolute', left: 0, right: 0, top: height * (split ? 0.5 : 0.85), transform: 'translateY(-50%)',
+  return <div style={{position: 'absolute', left: 0, right: 0, top: height * (split ? 0.5 : 0.78), transform: 'translateY(-50%)',
     display: 'flex', justifyContent: 'center', alignItems: 'baseline', flexWrap: 'nowrap', whiteSpace: 'nowrap',
     padding: `0 ${40 * k}px`, lineHeight: 1.05}}>
     {words.map((w, i) => {
