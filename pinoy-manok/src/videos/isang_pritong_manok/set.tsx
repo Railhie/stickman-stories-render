@@ -16,7 +16,7 @@ import {stage, TREE, type Stage} from './stage';
 import {shotAt} from '../../engine/core/clock';
 import {Backdrop, INTERIOR_SETS} from './storysets';
 import {School, Shop, Street, TownHouse, Jeepney, Skyline, Landmark, Neighbors, Room} from './places';
-export const AUDIO: {voice: string | null; bed: string | null} = {voice: null, bed: null};  // frames only: no voice, no music
+export const AUDIO: {voice: string | null; bed: string | null} = {voice: null, bed: null};  // Fe frames v2 only: NO voice, NO background music (Railhie: no BGM for this video), no credits
 export const useSetData = () => null;
 type V3 = [number, number, number];
 type P = {d: unknown; f: number; st: Stage; cam: THREE.Vector3; vel: (THREE.Vector3 | null)[]; tod: Tod};

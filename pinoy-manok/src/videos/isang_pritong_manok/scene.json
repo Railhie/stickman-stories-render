@@ -1,5 +1,5 @@
 {
- "title": "Isang Pritong Manok — Part 2",
+ "title": "Fe del Mundo",
  "ground": "dirt",
  "sky": [
   "#2f66c4",
@@ -14,1505 +14,348 @@
  "hemiI": 0.85,
  "beats": [
   {
-   "text": "Masaya silang pamilya tuwing sama-sama silang kumakain, kahit simple lang ang ulam na nakahain sa mesa nila.",
-   "caption": "SIMPLE LANG ANG ULAM",
-   "set": "hapag",
+   "text": "Dalawang basket ng kawayan… naging incubator ng baby?",
+   "caption": "DALAWANG BASKET NG KAWAYAN",
+   "set": "hook_basket",
    "cast": [
     [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "neutral"
-    ]
-   ],
-   "hero": [
-    0,
-    0.85,
-    -1.55,
-    0.55
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Pero napaisip si Jay.",
-   "caption": "NAPAISIP SI JAY",
-   "set": "hapag",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "neutral"
-    ]
-   ],
-   "hero": [
-    0,
-    0.85,
-    -1.55,
-    0.55
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Paano kung tumulong na rin siya, para mabili na nila ang isang buong pritong manok na pangarap nila?",
-   "caption": "PAANO KUNG TUMULONG",
-   "set": "tindahan_prito",
-   "cast": [
-    [
-     "jay",
-     -1.0,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     -0.05,
-     -0.85,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     0.9,
-     -0.65,
-     "point",
-     "surprised"
-    ]
-   ],
-   "hero": [
-    0,
-    2.0,
-    -3.0,
-    1.0
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Kaya kinausap niya si Tatay Patrick.",
-   "caption": "KINAUSAP SI TATAY",
-   "set": "bayarin",
-   "cast": [
-    [
-     "patrick",
-     -0.55,
-     -0.8,
-     "think",
-     "worried"
-    ],
-    [
-     "jay",
-     0.65,
-     -0.8,
-     "idle",
-     "sad"
-    ]
-   ],
-   "hero": [
-    0,
-    1.9,
-    -3.1,
-    1.05
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Gusto na raw niyang magtrabaho, para makabili na sila ng gusto nila.",
-   "caption": "GUSTO NIYANG MAGTRABAHO",
-   "set": "bayarin",
-   "cast": [
-    [
-     "patrick",
-     -0.55,
-     -0.8,
-     "think",
-     "worried"
-    ],
-    [
-     "jay",
-     0.65,
-     -0.8,
-     "idle",
-     "sad"
-    ]
-   ],
-   "hero": [
-    0,
-    1.9,
-    -3.1,
-    1.05
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Ngumiti si Patrick, pero umiling siya.",
-   "caption": "UMILING SI PATRICK",
-   "set": "bayarin",
-   "cast": [
-    [
-     "patrick",
-     -0.7,
-     -0.8,
-     "point",
-     "worried"
-    ],
-    [
-     "jay",
-     0.55,
-     -0.8,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.75,
-     "idle",
-     "neutral"
-    ]
-   ],
-   "hero": [
-    0,
-    1.9,
-    -3.1,
-    1.05
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Hindi pa raw kaya ni Jay, dahil nasa elementarya pa lang siya.",
-   "caption": "ELEMENTARYA PA LANG",
-   "set": "bayarin",
-   "cast": [
-    [
-     "patrick",
-     -0.7,
-     -0.8,
-     "point",
-     "worried"
-    ],
-    [
-     "jay",
-     0.55,
-     -0.8,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.75,
-     "idle",
-     "neutral"
-    ]
-   ],
-   "hero": [
-    0,
-    1.9,
-    -3.1,
-    1.05
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Mag-aral lang daw nang mabuti ang anak niya, at siya na ang bahala.",
-   "caption": "MAG-ARAL KA MUNA",
-   "set": "bayarin",
-   "cast": [
-    [
-     "patrick",
-     -0.7,
-     -0.8,
-     "point",
-     "worried"
-    ],
-    [
-     "jay",
-     0.55,
-     -0.8,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.75,
-     "idle",
-     "neutral"
-    ]
-   ],
-   "hero": [
-    0,
-    1.9,
-    -3.1,
-    1.05
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Nangako siyang kapag kumita na siya, bibili sila ng isang buong pritong manok.",
-   "caption": "NANGAKO SI TATAY",
-   "set": "tindahan_pasko",
-   "cast": [
-    [
-     "patrick",
-     -0.55,
-     -0.85,
+     "fe",
+     -0.46,
+     -0.32,
      "present",
-     "happy"
-    ],
-    [
-     "jonathan",
-     0.55,
-     -0.7,
-     "idle",
-     "surprised"
-    ],
-    [
-     "jay",
-     1.3,
-     -0.7,
-     "idle",
-     "happy"
-    ]
-   ],
-   "hero": [
-    0,
-    2.0,
-    -3.0,
-    1.0
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Huwag kang mag-alala, anak.",
-   "caption": "HUWAG KANG MAG-ALALA",
-   "set": "tindahan_prito",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "sad"
-    ],
-    [
-     "jonathan",
-     -0.05,
-     -0.65,
-     "present",
-     "worried"
-    ],
-    [
-     "patrick",
-     0.95,
-     -0.85,
-     "idle",
-     "sad"
-    ]
-   ],
-   "hero": [
-    0,
-    2.0,
-    -3.0,
-    1.0
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Makakabili rin tayo, at matitikman din natin iyon.",
-   "caption": "MAKAKABILI RIN TAYO",
-   "set": "hapag_manok",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "present",
-     "happy"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "happy"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "cheer",
-     "grin"
-    ]
-   ],
-   "hero": [
-    -0.25,
-    1.05,
-    -1.55,
-    0.58
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Napangiti si Jay, at nawala ang bigat sa dibdib niya.",
-   "caption": "NAPANGITI SI JAY",
-   "set": "hapag",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "sad"
-    ]
-   ],
-   "hero": [
-    0,
-    0.85,
-    -1.55,
-    0.55
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Isang araw, Disyembre disi-otso, kakauwi lang ni Patrick.",
-   "caption": "DISYEMBRE DISI-OTSO",
-   "set": "uwi",
-   "cast": [
-    [
-     "patrick",
-     -0.35,
-     -0.8,
-     "slump",
-     "tired"
-    ],
-    [
-     "jay",
-     0.75,
-     -0.75,
-     "idle",
-     "worried"
-    ]
-   ],
-   "hero": null,
-   "size": "FS"
-  },
-  {
-   "text": "Agad siyang binati nina Jay at Jonathan.",
-   "caption": "BINATI SI PATRICK",
-   "set": "daan",
-   "cast": [
-    [
-     "jay",
-     -0.35,
-     -0.65,
-     "tiredWalk",
-     "sad"
-    ],
-    [
-     "patrick",
-     0.75,
-     -1.15,
-     "walk",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.45,
-     -1.1,
-     "walk",
-     "happy"
-    ]
-   ],
-   "hero": null,
-   "size": "FS"
-  },
-  {
-   "text": "Tuwang-tuwa sila sa dalang supot ng tatay nila.",
-   "caption": "MAY DALANG SUPOT",
-   "set": "palengke",
-   "cast": [
-    [
-     "jay",
-     -1.0,
-     -0.8,
-     "walk",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0,
-     -0.9,
-     "walk",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     0.95,
-     -0.8,
-     "walk",
-     "happy"
-    ]
-   ],
-   "hero": null,
-   "size": "FS"
-  },
-  {
-   "text": "Tinanong ni Jonathan kung ano ang laman noon, pero ngumiti lang si Patrick at sinabing mamaya na nila alamin.",
-   "caption": "ANO ANG LAMAN",
-   "set": "palengke",
-   "cast": [
-    [
-     "jay",
-     -1.0,
-     -0.8,
-     "walk",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0,
-     -0.9,
-     "walk",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     0.95,
-     -0.8,
-     "walk",
-     "happy"
-    ]
-   ],
-   "hero": null,
-   "size": "FS"
-  },
-  {
-   "text": "Pinaghahanda muna niya ng pagkain ang mga anak, at mabilis namang sumunod si Jay kahit excited na excited na siya.",
-   "caption": "MAGHANDA NG PAGKAIN",
-   "set": "hapag",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "sad"
-    ]
-   ],
-   "hero": [
-    0,
-    0.85,
-    -1.55,
-    0.55
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Pagbukas ni Patrick sa dala niyang ulam, halos hindi huminga ang magkapatid sa excited.",
-   "caption": "BINUKSAN ANG ULAM",
-   "set": "hapag",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "sad"
-    ]
-   ],
-   "hero": [
-    0,
-    0.85,
-    -1.55,
-    0.55
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Akala nila, isang buong pritong manok na ang nabili niya.",
-   "caption": "AKALA NILA MANOK",
-   "set": "hapag_manok",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "present",
-     "happy"
-    ],
-    [
-     "jonathan",
-     1.05,
-     -0.7,
-     "cheer",
-     "grin"
-    ]
-   ],
-   "hero": [
-    -0.25,
-    1.05,
-    -1.55,
-    0.58
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Pero isang pritong isda pala iyon.",
-   "caption": "PRITONG ISDA PALA",
-   "set": "hapag",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "sad"
-    ]
-   ],
-   "hero": [
-    0,
-    0.85,
-    -1.55,
-    0.55
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Kumain pa rin sila nang sama-sama, pero sa loob-loob ni Jay, akala talaga niya ay matitikman na nila ang pritong manok ngayong gabi.",
-   "caption": "KAIN PA RIN SILA",
-   "set": "hapag",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "shrug",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "shrug",
-     "neutral"
-    ]
-   ],
-   "hero": [
-    0,
-    0.85,
-    -1.55,
-    0.55
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Kinabukasan, pumasok ulit si Patrick sa trabaho.",
-   "caption": "PUMASOK SA TRABAHO",
-   "set": "construction",
-   "cast": [
-    [
-     "patrick",
-     0.1,
-     -0.85,
-     "walk",
      "proud"
     ],
     [
-     "jay",
-     -1.0,
-     -0.8,
-     "wave",
-     "happy"
-    ],
-    [
-     "jonathan",
-     1.1,
-     -0.75,
-     "wave",
-     "happy"
-    ]
-   ],
-   "hero": null,
-   "size": "FS"
-  },
-  {
-   "text": "Si Jonathan ay paulit-ulit na nagtatanong kung kailan sila makakakain ng pritong manok.",
-   "caption": "KAILAN KAYA KAMI",
-   "set": "hapag",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "sad"
+     "nanay",
+     0.46,
+     -0.46,
+     "present",
+     "surprised"
     ]
    ],
    "hero": [
     0,
-    0.85,
-    -1.55,
-    0.55
+    0.95,
+    -0.48,
+    0.8
    ],
    "size": "FS"
   },
   {
-   "text": "Pinakalma siya ni Jay.",
-   "caption": "PINAKALMA NI JAY",
-   "set": "hapag",
+   "text": "Sa mga baryong walang kuryente, ang bagong silang na baby na kulang sa buwan ay nilalamig,",
+   "caption": "WALANG KURYENTE SA BARYO",
+   "set": "barrio_gabi",
    "cast": [
     [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "sad"
-    ]
-   ],
-   "hero": [
-    0,
-    0.85,
-    -1.55,
-    0.55
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Makakakain din daw sila niyan, magtiis lang muna sila.",
-   "caption": "MAGTIIS MUNA TAYO",
-   "set": "hapag",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "sad"
-    ]
-   ],
-   "hero": [
-    0,
-    0.85,
-    -1.55,
-    0.55
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Alas-singko ng hapon, nakauwi si Patrick.",
-   "caption": "ALAS-SINGKO NG HAPON",
-   "set": "uwi",
-   "cast": [
-    [
-     "patrick",
-     -0.35,
-     -0.8,
+     "nanay",
+     -0.46,
+     -0.32,
      "slump",
-     "tired"
+     "sad"
     ],
     [
-     "jay",
-     0.75,
-     -0.75,
-     "idle",
+     "aling",
+     0.46,
+     -0.46,
+     "shrug",
      "worried"
     ]
    ],
-   "hero": null,
+   "hero": [
+    0,
+    0.95,
+    -0.48,
+    0.8
+   ],
    "size": "FS"
   },
   {
-   "text": "Pagod na pagod siya, at hindi maipinta ang mukha niya.",
-   "caption": "PAGOD NA PAGOD",
-   "set": "uwi",
+   "text": "at walang makinang magpapainit sa kanya. Umiiyak ang nanay, pero wala siyang magawa.",
+   "caption": "UMIIYAK ANG NANAY",
+   "set": "barrio_iyak",
    "cast": [
     [
-     "patrick",
-     -0.35,
-     -0.8,
+     "nanay",
+     -0.46,
+     -0.32,
      "slump",
-     "tired"
+     "sad"
     ],
     [
-     "jay",
-     0.75,
-     -0.75,
-     "idle",
+     "aling",
+     0.46,
+     -0.46,
+     "think",
      "worried"
     ]
    ],
-   "hero": null,
-   "size": "FS"
-  },
-  {
-   "text": "Nang makita siya ni Jay, parang umiiyak ang tatay niya.",
-   "caption": "PARANG UMIYAK SIYA",
-   "set": "uwi",
-   "cast": [
-    [
-     "patrick",
-     -0.35,
-     -0.8,
-     "slump",
-     "tired"
-    ],
-    [
-     "jay",
-     0.75,
-     -0.75,
-     "idle",
-     "worried"
-    ]
-   ],
-   "hero": null,
-   "size": "FS"
-  },
-  {
-   "text": "Tinanong ni Jay kung kumain na ba ito, pero sagot lang ni Patrick ay busog pa raw siya.",
-   "caption": "BUSOG PA RAW",
-   "set": "hapag",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "sad"
-    ]
-   ],
    "hero": [
     0,
-    0.85,
-    -1.55,
-    0.55
+    0.95,
+    -0.48,
+    0.8
    ],
    "size": "FS"
   },
   {
-   "text": "Lalo tuloy nag-alala si Jay.",
-   "caption": "NAG-ALALA SI JAY",
-   "set": "hapag",
+   "text": "Si Doktor Fe del Mundo, isang Filipinang doktor ng mga bata, ay ayaw tanggapin iyon.",
+   "caption": "SI DOKTOR FE DEL MUNDO",
+   "set": "fe_intro",
    "cast": [
     [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "sad"
-    ]
-   ],
-   "hero": [
-    0,
-    0.85,
-    -1.55,
-    0.55
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Kinabukasan, pumasok ulit si Patrick, habang sina Jay at Jonathan ay naglilinis ng bahay.",
-   "caption": "NAGLILINIS NG BAHAY",
-   "set": "barrio",
-   "cast": [
-    [
-     "jay",
-     -0.95,
-     -0.8,
-     "present",
-     "happy"
-    ],
-    [
-     "patrick",
-     0,
-     -0.85,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     0.9,
-     -0.8,
-     "wave",
-     "grin"
-    ]
-   ],
-   "hero": null,
-   "size": "FS"
-  },
-  {
-   "text": "Gabi na nang umuwi siya, pawis na pawis at halatang pagod.",
-   "caption": "PAWIS NA PAWIS",
-   "set": "uwi",
-   "cast": [
-    [
-     "patrick",
-     -0.35,
-     -0.8,
-     "slump",
-     "tired"
-    ],
-    [
-     "jay",
-     0.75,
-     -0.75,
-     "idle",
-     "worried"
-    ]
-   ],
-   "hero": null,
-   "size": "FS"
-  },
-  {
-   "text": "Pero tinanong pa rin niya kung kumusta ang dalawa niyang anak.",
-   "caption": "KUMUSTA KAYO MGA ANAK",
-   "set": "daan",
-   "cast": [
-    [
-     "jay",
-     -0.35,
-     -0.65,
-     "tiredWalk",
-     "sad"
-    ],
-    [
-     "patrick",
-     0.75,
-     -1.15,
-     "walk",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.45,
-     -1.1,
-     "walk",
-     "happy"
-    ]
-   ],
-   "hero": null,
-   "size": "FS"
-  },
-  {
-   "text": "Okay naman daw sila, at tinanong din nila kung okay lang ang tatay nila.",
-   "caption": "OKAY NAMAN PO",
-   "set": "hapag",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "sad"
-    ]
-   ],
-   "hero": [
-    0,
-    0.85,
-    -1.55,
-    0.55
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Naghain sina Jay at Jonathan para sa hapunan.",
-   "caption": "NAGHAIN NG HAPUNAN",
-   "set": "hapag",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "sad"
-    ]
-   ],
-   "hero": [
-    0,
-    0.85,
-    -1.55,
-    0.55
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Pero nagtataka sila, dahil parang walang ulam na dala si Patrick.",
-   "caption": "WALANG ULAM NA DALA",
-   "set": "hapag",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "idle",
-     "neutral"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "neutral"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "idle",
-     "sad"
-    ]
-   ],
-   "hero": [
-    0,
-    0.85,
-    -1.55,
-    0.55
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Ang meron lang ay isang platong nakalagay sa gitna ng mesa.",
-   "caption": "PLATO SA GITNA",
-   "set": "hapag_manok",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "present",
-     "happy"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "happy"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "cheer",
-     "grin"
-    ]
-   ],
-   "hero": [
-    -0.25,
-    1.05,
-    -1.55,
-    0.58
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Tinanong ni Jay kung para saan ang plato.",
-   "caption": "PARA SAAN ANG PLATO",
-   "set": "hapag_manok",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "present",
-     "happy"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "happy"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "cheer",
-     "grin"
-    ]
-   ],
-   "hero": [
-    -0.25,
-    1.05,
-    -1.55,
-    0.58
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Ngumiti si Patrick, at sinabi niyang binilhan niya sila ng isang buong pritong manok, ang matagal na nilang pangarap.",
-   "caption": "ISANG PRITONG MANOK",
-   "set": "hapag_manok",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "present",
-     "happy"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "happy"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "cheer",
-     "grin"
-    ]
-   ],
-   "hero": [
-    -0.25,
-    1.05,
-    -1.55,
-    0.58
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Halos mapatalon sa tuwa ang magkapatid nang marinig iyon.",
-   "caption": "NAPATALON SA TUWA",
-   "set": "hapag_manok",
-   "cast": [
-    [
-     "jay",
-     -1.05,
-     -0.7,
-     "present",
-     "happy"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "happy"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "cheer",
-     "grin"
-    ]
-   ],
-   "hero": [
-    -0.25,
-    1.05,
-    -1.55,
-    0.58
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Sa wakas, makakakain na rin sila ng pritong manok, at masaya silang kumain nang sama-sama.",
-   "caption": "SA WAKAS NAKAKAIN",
-   "set": "hapag_manok",
-   "cast": [
-    [
-     "jay",
-     -1.0,
-     -0.7,
-     "cheer",
-     "grin"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "cheer",
-     "grin"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "cheer",
-     "grin"
-    ]
-   ],
-   "hero": [
-    -0.25,
-    1.05,
-    -1.55,
-    0.58
-   ],
-   "size": "FS"
-  },
-  {
-   "text": "Pero may tanong sa isip ni Jay.",
-   "caption": "MAY TANONG SI JAY",
-   "set": "hapag_manok",
-   "cast": [
-    [
-     "jonathan",
-     -0.6,
-     -0.65,
+     "fe",
+     -0.46,
+     -0.32,
      "point",
-     "grin"
+     "proud"
     ],
     [
-     "jay",
-     0.65,
-     -0.7,
-     "idle",
-     "happy"
+     "nanay",
+     0.46,
+     -0.46,
+     "present",
+     "worried"
     ]
    ],
    "hero": [
-    -0.25,
-    1.05,
-    -1.55,
-    0.58
+    0,
+    0.95,
+    -0.48,
+    0.8
    ],
    "size": "FS"
   },
   {
-   "text": "Paano nakabili si Patrick ng ganitong ulam, gayong wala silang budget para sa isang buong pritong manok?",
-   "caption": "PAANO NAKABILI SI TATAY",
-   "set": "hapag_manok",
+   "text": "Kumuha siya ng dalawang basket na kawayan, isang malaki at isang maliit.",
+   "caption": "ISANG MALAKI, ISANG MALIIT",
+   "set": "basket_dalawa",
    "cast": [
     [
-     "jay",
-     -1.05,
-     -0.7,
+     "fe",
+     -0.46,
+     -0.32,
+     "point",
+     "happy"
+    ],
+    [
+     "nanay",
+     0.46,
+     -0.46,
      "present",
-     "happy"
-    ],
-    [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "happy"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "cheer",
-     "grin"
+     "surprised"
     ]
    ],
    "hero": [
-    -0.25,
-    1.05,
-    -1.55,
-    0.58
+    0,
+    0.95,
+    -0.48,
+    0.8
    ],
    "size": "FS"
   },
   {
-   "text": "Ano kaya ang ginawa ni Tatay Patrick?",
-   "caption": "ANO KAYA ANG GINAWA",
-   "set": "hapag_manok",
+   "text": "Inilagay niya ang maliit sa loob ng malaki, nilagyan ng mga boteng may mainit na tubig sa pagitan,",
+   "caption": "BOTENG MAY MAINIT NA TUBIG",
+   "set": "basket_nested",
    "cast": [
     [
-     "jay",
-     -1.05,
-     -0.7,
+     "fe",
+     -0.46,
+     -0.32,
      "present",
      "happy"
     ],
     [
-     "patrick",
-     0.62,
-     -1.95,
-     "idle",
-     "happy"
-    ],
-    [
-     "jonathan",
-     1.25,
-     -0.7,
-     "cheer",
-     "grin"
+     "nanay",
+     0.46,
+     -0.46,
+     "point",
+     "surprised"
     ]
    ],
    "hero": [
-    -0.25,
-    1.05,
-    -1.55,
-    0.58
+    0,
+    0.95,
+    -0.48,
+    0.8
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "at tinakpan ito para manatiling mainit ang baby.",
+   "caption": "TINAKPAN PARA MAINIT",
+   "set": "basket_takip",
+   "cast": [
+    [
+     "fe",
+     -0.46,
+     -0.32,
+     "present",
+     "happy"
+    ],
+    [
+     "nanay",
+     0.46,
+     -0.46,
+     "cradle",
+     "happy"
+    ]
+   ],
+   "hero": [
+    0,
+    0.95,
+    -0.48,
+    0.8
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Walang kuryente, pero may init. Walang mamahaling makina, pero may pag-asa.",
+   "caption": "WALANG KURYENTE, MAY PAG-ASA",
+   "set": "pagasa",
+   "cast": [
+    [
+     "nanay",
+     -0.46,
+     -0.32,
+     "cradle",
+     "happy"
+    ],
+    [
+     "fe",
+     0.46,
+     -0.46,
+     "proud",
+     "happy"
+    ]
+   ],
+   "hero": [
+    0,
+    0.95,
+    -0.48,
+    0.8
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Hindi doon natapos si Fe. Ibinenta niya ang sarili niyang bahay at isinangla ang kanyang ari-arian",
+   "caption": "IBINENTA NIYA ANG BAHAY",
+   "set": "bahay_benta",
+   "cast": [
+    [
+     "fe",
+     -0.46,
+     -0.32,
+     "think",
+     "proud"
+    ],
+    [
+     "aling",
+     0.46,
+     -0.46,
+     "present",
+     "surprised"
+    ]
+   ],
+   "hero": [
+    0,
+    0.95,
+    -0.48,
+    0.8
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "para itayo noong 1957 ang kauna-unahang ospital para sa mga bata sa Pilipinas.",
+   "caption": "OSPITAL NG MGA BATA, 1957",
+   "set": "ospital_1957",
+   "cast": [
+    [
+     "fe",
+     -0.46,
+     -0.32,
+     "present",
+     "proud"
+    ],
+    [
+     "nanay",
+     0.46,
+     -0.46,
+     "cheer",
+     "happy"
+    ]
+   ],
+   "hero": [
+    0,
+    0.95,
+    -0.48,
+    0.8
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Noong 1980, siya ang naging kauna-unahang babaeng National Scientist ng bansa.",
+   "caption": "NATIONAL SCIENTIST, 1980",
+   "set": "scientist_1980",
+   "cast": [
+    [
+     "feold",
+     -0.46,
+     -0.32,
+     "proud",
+     "proud"
+    ],
+    [
+     "aling",
+     0.46,
+     -0.46,
+     "cheer",
+     "happy"
+    ]
+   ],
+   "hero": [
+    0,
+    0.95,
+    -0.48,
+    0.8
+   ],
+   "size": "FS"
+  },
+  {
+   "text": "Basket lang ang hawak niya noon. Bakit halos hindi pa rin siya kilala ng maraming Pilipino ngayon?",
+   "caption": "BAKIT HINDI SIYA KILALA?",
+   "set": "ending",
+   "cast": [
+    [
+     "feold",
+     -0.46,
+     -0.32,
+     "shrug",
+     "worried"
+    ],
+    [
+     "nanay",
+     0.46,
+     -0.46,
+     "shrug",
+     "worried"
+    ]
+   ],
+   "hero": [
+    0,
+    0.95,
+    -0.48,
+    0.8
    ],
    "size": "FS"
   }
  ],
  "items": [
   {
-   "type": "big_tree"
-  },
-  {
    "type": "grass"
   },
   {
    "type": "flowers"
-  },
-  {
-   "type": "house",
-   "p": [
-    -5.2,
-    0,
-    -6
-   ],
-   "ry": 0.45
-  },
-  {
-   "type": "house",
-   "p": [
-    6,
-    0,
-    -8.5
-   ],
-   "ry": -0.45
-  },
-  {
-   "type": "palm",
-   "p": [
-    -3.4,
-    0,
-    -8
-   ],
-   "ry": 0.45
-  },
-  {
-   "type": "palm",
-   "p": [
-    4.6,
-    0,
-    -9.5
-   ],
-   "ry": -0.5
-  },
-  {
-   "type": "bench",
-   "p": [
-    2.6,
-    0,
-    -3.3
-   ]
-  },
-  {
-   "type": "jar",
-   "p": [
-    3.4,
-    0,
-    -3.8
-   ]
-  },
-  {
-   "type": "clothesline",
-   "p": [
-    -5,
-    0,
-    -2.9
-   ]
-  },
-  {
-   "type": "pump",
-   "p": [
-    -2.9,
-    0,
-    -3.5
-   ]
   }
  ]
 }
